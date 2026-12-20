@@ -1,0 +1,357 @@
+{
+  "generatedAtUtc": "2026-12-06T02:21:47.702252+00:00",
+  "primaryBackend": "HEOS::Water (CoolProp 8.1.0)",
+  "crossCheckBackend": "IAPWS97 (iapws 1.5.5)",
+  "overallPass": true,
+  "publishedSteamTableChecks": [
+    {
+      "label": "Sat liquid 10 kPa T_sat (\u00b0C)",
+      "ref": 45.81,
+      "actual": 45.80633,
+      "tol": 0.02,
+      "citation": "Cengel & Boles, Thermodynamics 9th ed., Table A-5",
+      "absDiff": 0.003671,
+      "pass": true
+    },
+    {
+      "label": "Sat liquid 10 kPa h_f (kJ/kg)",
+      "ref": 191.81,
+      "actual": 191.80594,
+      "tol": 0.1,
+      "citation": "Cengel & Boles, Thermodynamics 9th ed., Table A-5",
+      "absDiff": 0.004055,
+      "pass": true
+    },
+    {
+      "label": "Sat vapor 10 kPa h_g (kJ/kg)",
+      "ref": 2583.9,
+      "actual": 2583.85867,
+      "tol": 0.5,
+      "citation": "Cengel & Boles, Thermodynamics 9th ed., Table A-5",
+      "absDiff": 0.041328,
+      "pass": true
+    },
+    {
+      "label": "Sat vapor 10 kPa s_g (kJ/(kg\u00b7K))",
+      "ref": 8.1488,
+      "actual": 8.14882,
+      "tol": 0.002,
+      "citation": "Cengel & Boles, Thermodynamics 9th ed., Table A-5",
+      "absDiff": 2e-05,
+      "pass": true
+    },
+    {
+      "label": "Sat 100 kPa T_sat (\u00b0C)",
+      "ref": 99.61,
+      "actual": 99.60593,
+      "tol": 0.02,
+      "citation": "Cengel & Boles, Thermodynamics 9th ed., Table A-5",
+      "absDiff": 0.004071,
+      "pass": true
+    },
+    {
+      "label": "Sat 8 MPa T_sat (\u00b0C)",
+      "ref": 295.01,
+      "actual": 295.00773,
+      "tol": 0.05,
+      "citation": "Cengel & Boles, Thermodynamics 9th ed., Table A-5",
+      "absDiff": 0.002273,
+      "pass": true
+    },
+    {
+      "label": "Superheated 8 MPa 500\u00b0C h (kJ/kg)",
+      "ref": 3399.5,
+      "actual": 3399.49165,
+      "tol": 1.0,
+      "citation": "Cengel & Boles, Thermodynamics 9th ed., Table A-6",
+      "absDiff": 0.008348,
+      "pass": true
+    },
+    {
+      "label": "Superheated 8 MPa 500\u00b0C s (kJ/(kg\u00b7K))",
+      "ref": 6.7266,
+      "actual": 6.72659,
+      "tol": 0.002,
+      "citation": "Cengel & Boles, Thermodynamics 9th ed., Table A-6",
+      "absDiff": 1.4e-05,
+      "pass": true
+    },
+    {
+      "label": "Superheated 15 MPa 600\u00b0C h (kJ/kg)",
+      "ref": 3583.1,
+      "actual": 3583.13176,
+      "tol": 1.0,
+      "citation": "Cengel & Boles, Thermodynamics 9th ed., Table A-6",
+      "absDiff": 0.031761,
+      "pass": true
+    },
+    {
+      "label": "Superheated 15 MPa 600\u00b0C s (kJ/(kg\u00b7K))",
+      "ref": 6.6796,
+      "actual": 6.67959,
+      "tol": 0.002,
+      "citation": "Cengel & Boles, Thermodynamics 9th ed., Table A-6",
+      "absDiff": 1e-05,
+      "pass": true
+    }
+  ],
+  "coolpropVsIapws97Benchmarks": [
+    {
+      "case": "default_ideal",
+      "maxAbsDh_kJ_kg": 0.11848,
+      "maxAbsDs_kJ_kgK": 0.000206,
+      "maxAbsDT_C": 0.00122,
+      "absDEta_pctPts": 0.000242,
+      "pass": true
+    },
+    {
+      "case": "default_real",
+      "maxAbsDh_kJ_kg": 0.11848,
+      "maxAbsDs_kJ_kgK": 0.000234,
+      "maxAbsDT_C": 0.00125,
+      "absDEta_pctPts": 0.000209,
+      "pass": true
+    },
+    {
+      "case": "high_pressure_ideal",
+      "maxAbsDh_kJ_kg": 0.09271,
+      "maxAbsDs_kJ_kgK": 4.6e-05,
+      "maxAbsDT_C": 0.0013,
+      "absDEta_pctPts": 0.001242,
+      "pass": true
+    },
+    {
+      "case": "high_pressure_real",
+      "maxAbsDh_kJ_kg": 0.09271,
+      "maxAbsDs_kJ_kgK": 7.3e-05,
+      "maxAbsDT_C": 0.0013,
+      "absDEta_pctPts": 0.001097,
+      "pass": true
+    },
+    {
+      "case": "low_pressure_superheated_exhaust",
+      "maxAbsDh_kJ_kg": 0.03648,
+      "maxAbsDs_kJ_kgK": 0.000109,
+      "maxAbsDT_C": 0.01303,
+      "absDEta_pctPts": 3.7e-05,
+      "pass": true
+    },
+    {
+      "case": "high_condenser_pressure",
+      "maxAbsDh_kJ_kg": 0.14537,
+      "maxAbsDs_kJ_kgK": 0.000274,
+      "maxAbsDT_C": 0.00018,
+      "absDEta_pctPts": 0.001429,
+      "pass": true
+    },
+    {
+      "case": "near_domain_edge_high_p",
+      "maxAbsDh_kJ_kg": 0.23482,
+      "maxAbsDs_kJ_kgK": 0.000266,
+      "maxAbsDT_C": 0.00127,
+      "absDEta_pctPts": 0.001802,
+      "pass": true
+    }
+  ],
+  "gridHoldoutInterpolation": {
+    "sampleCount": 80,
+    "tolerances": {
+      "maxAbsDT_C": 0.1,
+      "maxAbsDh_kJ_kg": 0.5,
+      "maxAbsDs_kJ_kgK": 0.0015,
+      "maxAbsDx4": 0.0005,
+      "maxAbsDEta_pctPts": 0.05,
+      "maxAbsDWnet_kJ_kg": 0.5
+    },
+    "measured": {
+      "T_C": {
+        "max": 0.008763,
+        "rms": 0.000591
+      },
+      "h_kJ_kg": {
+        "max": 0.003426,
+        "rms": 0.000399
+      },
+      "s_kJ_kgK": {
+        "max": 8e-06,
+        "rms": 1e-06
+      },
+      "x4": {
+        "max": 1e-06,
+        "rms": 0.0
+      },
+      "eta_pctPts": {
+        "max": 9e-06,
+        "rms": 3e-06
+      },
+      "w_net_kJ_kg": {
+        "max": 0.001465,
+        "rms": 0.000213
+      }
+    },
+    "worstEnthalpyPoint": {
+      "state": "3",
+      "inputs": {
+        "pBoilerMPa": 1.3469,
+        "tInletC": 205.67,
+        "pCondKPa": 94.537,
+        "etaTurbine": 0.647,
+        "etaPump": 0.729
+      },
+      "exact_h": 2821.703,
+      "grid_h": 2821.6995,
+      "absErr_h": 0.00343
+    },
+    "pass": true
+  },
+  "defaultIdealReference": {
+    "inputs": {
+      "pBoilerMPa": 8.0,
+      "tInletC": 480.0,
+      "pCondKPa": 10.0,
+      "mDotKgS": 10.0,
+      "etaTurbine": 1.0,
+      "etaPump": 1.0
+    },
+    "states": {
+      "1": {
+        "P_kPa": 10.0,
+        "T_C": 45.80632892379731,
+        "h": 191.8059445588864,
+        "s": 0.6491956051940292,
+        "x": 0.0,
+        "phase": "saturated-liquid"
+      },
+      "2s": {
+        "P_kPa": 8000.0,
+        "T_C": 46.07108436763997,
+        "h": 199.8643437221165,
+        "s": 0.6491956051940292,
+        "x": null,
+        "phase": "compressed-liquid"
+      },
+      "2": {
+        "P_kPa": 8000.0,
+        "T_C": 46.07108436764099,
+        "h": 199.8643437221165,
+        "s": 0.6491956051940141,
+        "x": null,
+        "phase": "compressed-liquid"
+      },
+      "3": {
+        "P_kPa": 8000.0,
+        "T_C": 480.0,
+        "h": 3349.645165921834,
+        "s": 6.661263743552312,
+        "x": null,
+        "phase": "superheated-vapor"
+      },
+      "4s": {
+        "P_kPa": 10.0,
+        "T_C": 45.80632892379731,
+        "h": 2109.393127209397,
+        "s": 6.661263743552312,
+        "x": 0.8016492114992454,
+        "phase": "two-phase"
+      },
+      "4": {
+        "P_kPa": 10.0,
+        "T_C": 45.80632892379731,
+        "h": 2109.393127209397,
+        "s": 6.661263743552311,
+        "x": 0.8016492114992453,
+        "phase": "two-phase"
+      }
+    },
+    "metrics": {
+      "q_in": 3149.7808221997175,
+      "q_out": 1917.5871826505104,
+      "w_p": 8.058399163230092,
+      "w_t": 1240.2520387124373,
+      "w_net": 1232.193639549207,
+      "energy_balance_residual": 0.0,
+      "eta_th": 0.3911998037656087,
+      "bwr": 0.006497388362768496,
+      "W_net_kW": 12321.93639549207,
+      "W_t_kW": 12402.520387124372,
+      "W_p_kW": 80.58399163230092,
+      "Q_in_kW": 31497.808221997177,
+      "Q_out_kW": 19175.871826505103
+    }
+  },
+  "defaultRealReference": {
+    "inputs": {
+      "pBoilerMPa": 8.0,
+      "tInletC": 480.0,
+      "pCondKPa": 10.0,
+      "mDotKgS": 10.0,
+      "etaTurbine": 0.85,
+      "etaPump": 0.8
+    },
+    "states": {
+      "1": {
+        "P_kPa": 10.0,
+        "T_C": 45.80632892379731,
+        "h": 191.8059445588864,
+        "s": 0.6491956051940292,
+        "x": 0.0,
+        "phase": "saturated-liquid"
+      },
+      "2s": {
+        "P_kPa": 8000.0,
+        "T_C": 46.07108436763997,
+        "h": 199.8643437221165,
+        "s": 0.6491956051940292,
+        "x": null,
+        "phase": "compressed-liquid"
+      },
+      "2": {
+        "P_kPa": 8000.0,
+        "T_C": 46.55510248365135,
+        "h": 201.87894351292402,
+        "s": 0.6555018099527851,
+        "x": null,
+        "phase": "compressed-liquid"
+      },
+      "3": {
+        "P_kPa": 8000.0,
+        "T_C": 480.0,
+        "h": 3349.645165921834,
+        "s": 6.661263743552312,
+        "x": null,
+        "phase": "superheated-vapor"
+      },
+      "4s": {
+        "P_kPa": 10.0,
+        "T_C": 45.80632892379731,
+        "h": 2109.393127209397,
+        "s": 6.661263743552312,
+        "x": 0.8016492114992454,
+        "phase": "two-phase"
+      },
+      "4": {
+        "P_kPa": 10.0,
+        "T_C": 45.80632892379731,
+        "h": 2295.4309330162623,
+        "s": 7.2445342070498695,
+        "x": 0.8794224995580361,
+        "phase": "two-phase"
+      }
+    },
+    "metrics": {
+      "q_in": 3147.76622240891,
+      "q_out": 2103.624988457376,
+      "w_p": 10.072998954037615,
+      "w_t": 1054.2142329055719,
+      "w_net": 1044.1412339515343,
+      "energy_balance_residual": -2.2737367544323206e-13,
+      "eta_th": 0.33170863405239737,
+      "bwr": 0.009554982886424257,
+      "W_net_kW": 10441.412339515344,
+      "W_t_kW": 10542.142329055718,
+      "W_p_kW": 100.72998954037615,
+      "Q_in_kW": 31477.6622240891,
+      "Q_out_kW": 21036.249884573757
+    }
+  }
+}

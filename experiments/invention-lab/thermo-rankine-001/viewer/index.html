@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>THERMO-RANKINE-001 · Interactive 3D Rankine Cycle Power Plant</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23081118'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23ff9642' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%2368d8c5'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <a href="#controls-heading" class="skip-link visually-hidden">Skip to thermodynamic controls</a>
+
+    <main id="app" data-state="loading">
+      <section class="stage" aria-label="Interactive 3D Rankine cycle power plant viewport">
+        <canvas id="plant-canvas" aria-label="Interactive cutaway 3D steam power plant showing pump, boiler, turbine, generator, and condenser"></canvas>
+        <div id="callout-layer" class="callouts" aria-hidden="true"></div>
+
+        <header class="hud-top">
+          <div class="badge">THERMO-RANKINE-001 · CoolProp HEOS::Water (IAPWS-95)</div>
+          <div class="hud-views" role="group" aria-label="Camera presets">
+            <button type="button" data-view="overview" aria-pressed="true">Overview</button>
+            <button type="button" data-view="boiler" aria-pressed="false">Boiler</button>
+            <button type="button" data-view="turbine" aria-pressed="false">Turbine &amp; Gen</button>
+            <button type="button" data-view="condenser" aria-pressed="false">Condenser</button>
+            <button type="button" data-view="pump" aria-pressed="false">Pump</button>
+          </div>
+        </header>
+
+        <footer class="hud-bottom">
+          <div class="playback-bar" role="group" aria-label="Animation and process walkthrough controls">
+            <button type="button" id="play-toggle">Pause</button>
+            <button type="button" id="step-prev" aria-label="Previous thermodynamic process">◀ Prev</button>
+            <button type="button" id="step-next" aria-label="Next thermodynamic process">Step ▶</button>
+            <label class="speed-control" for="speed-select">
+              <span class="visually-hidden">Animation speed</span>
+              <select id="speed-select" aria-label="Animation speed">
+                <option value="0.5">0.5×</option>
+                <option value="1" selected>1.0×</option>
+                <option value="1.8">1.8×</option>
+              </select>
+            </label>
+            <button type="button" id="labels-toggle" aria-pressed="true">Labels: On</button>
+            <button type="button" id="reset-btn">Reset</button>
+          </div>
+          <div class="stage-legend" aria-label="Flow phase color key">
+            <span><i class="dot dot-liq"></i>Liquid (1→2)</span>
+            <span><i class="dot dot-hot"></i>Superheated (3)</span>
+            <span><i class="dot dot-wet"></i>Exhaust (4)</span>
+          </div>
+        </footer>
+      </section>
+
+      <aside class="panel" aria-label="Rankine cycle telemetry, T-s diagram, and operating controls">
+        <div class="panel-head">
+          <p class="eyebrow">Invention Lab · Thermodynamics Exhibit</p>
+          <h1>Rankine Steam Power Cycle</h1>
+          <p class="lede">
+            Explore how boiler pressure, superheat temperature, condenser vacuum, mass flow, and real-world turbine/pump irreversibilities govern power output and thermal efficiency.
+          </p>
+        </div>
+
+        <div id="validation-alert" class="alert-box" role="alert" hidden></div>
+
+        <dl class="kpi-grid" aria-label="Live cycle performance summary">
+          <div class="kpi-card">
+            <dt>Thermal Efficiency η<sub>th</sub></dt>
+            <dd id="kpi-eta">—</dd>
+            <span class="kpi-sub" id="kpi-eta-delta">Ideal baseline</span>
+          </div>
+          <div class="kpi-card">
+            <dt>Net Shaft Power Ẇ<sub>net</sub></dt>
+            <dd id="kpi-wnet">—</dd>
+            <span class="kpi-sub" id="kpi-wnet-delta">Generator losses excluded</span>
+          </div>
+          <div class="kpi-card">
+            <dt>Heat Added Q̇<sub>in</sub></dt>
+            <dd id="kpi-qin">—</dd>
+            <span class="kpi-sub" id="kpi-qin-spec">— kJ/kg</span>
+          </div>
+          <div class="kpi-card">
+            <dt>Heat Rejected Q̇<sub>out</sub></dt>
+            <dd id="kpi-qout">—</dd>
+            <span class="kpi-sub" id="kpi-qout-spec">— kJ/kg</span>
+          </div>
+        </dl>
+
+        <section class="card ts-card">
+          <div class="row-between">
+            <h2>Temperature–Entropy (T–s) Diagram</h2>
+            <label class="inline-check">
+              <input type="checkbox" id="ideal-overlay-toggle" checked />
+              <span>Ideal overlay</span>
+            </label>
+          </div>
+          <figure class="ts-figure">
+            <svg id="ts-svg" role="img" aria-label="Synchronized Temperature-Entropy diagram"></svg>
+            <figcaption id="ts-caption" class="micro">
+              Loading validated CoolProp HEOS::Water saturation dome…
+            </figcaption>
+          </figure>
+        </section>
+
+        <section class="card controls-card">
+          <div class="row-between">
+            <h2 id="controls-heading" tabindex="-1">Operating Conditions</h2>
+            <div class="mode-pills" role="group" aria-label="Ideal versus real cycle mode">
+              <button type="button" id="mode-ideal" aria-pressed="true">Ideal (100%)</button>
+              <button type="button" id="mode-real" aria-pressed="false">Real (85% / 80%)</button>
+            </div>
+          </div>
+
+          <div class="preset-row">
+            <label for="preset-select">Scenario Preset</label>
+            <select id="preset-select"></select>
+          </div>
+
+          <div class="control-list">
+            <div class="control-item">
+              <div class="control-top">
+                <label for="p-boiler-range">Boiler Pressure P<sub>2</sub> = P<sub>3</sub></label>
+                <div class="num-wrap">
+                  <input id="p-boiler-num" type="number" min="0.5" max="20" step="0.1" value="8" aria-label="Boiler pressure in MPa" />
+                  <span class="unit">MPa</span>
+                </div>
+              </div>
+              <input id="p-boiler-range" type="range" min="0.5" max="20" step="0.1" value="8" />
+              <p class="control-hint" id="p-boiler-hint">T<sub>sat</sub> = 295.0 °C (subcritical domain 0.5–20 MPa)</p>
+            </div>
+
+            <div class="control-item">
+              <div class="control-top">
+                <label for="t-inlet-range">Turbine Inlet Temp T<sub>3</sub></label>
+                <div class="num-wrap">
+                  <input id="t-inlet-num" type="number" min="165" max="620" step="1" value="480" aria-label="Turbine inlet temperature in degrees Celsius" />
+                  <span class="unit">°C</span>
+                </div>
+              </div>
+              <input id="t-inlet-range" type="range" min="165" max="620" step="1" value="480" />
+              <p class="control-hint" id="t-inlet-hint">Must exceed T<sub>sat</sub> + 10 °C (superheated vapor)</p>
+            </div>
+
+            <div class="control-item">
+              <div class="control-top">
+                <label for="p-cond-range">Condenser Pressure P<sub>4</sub> = P<sub>1</sub></label>
+                <div class="num-wrap">
+                  <input id="p-cond-num" type="number" min="5" max="100" step="0.5" value="10" aria-label="Condenser pressure in kPa" />
+                  <span class="unit">kPa</span>
+                </div>
+              </div>
+              <input id="p-cond-range" type="range" min="5" max="100" step="0.5" value="10" />
+              <p class="control-hint" id="p-cond-hint">T<sub>sat</sub> = 45.8 °C (vacuum domain 5–100 kPa)</p>
+            </div>
+
+            <div class="control-item">
+              <div class="control-top">
+                <label for="mdot-range">Mass Flow Rate ṁ</label>
+                <div class="num-wrap">
+                  <input id="mdot-num" type="number" min="1" max="100" step="0.5" value="10" aria-label="Mass flow rate in kg per second" />
+                  <span class="unit">kg/s</span>
+                </div>
+              </div>
+              <input id="mdot-range" type="range" min="1" max="100" step="0.5" value="10" />
+            </div>
+
+            <div class="control-item">
+              <div class="control-top">
+                <label for="eta-t-range">Turbine Isentropic Efficiency η<sub>t</sub></label>
+                <div class="num-wrap">
+                  <input id="eta-t-num" type="number" min="50" max="100" step="1" value="100" aria-label="Turbine isentropic efficiency in percent" />
+                  <span class="unit">%</span>
+                </div>
+              </div>
+              <input id="eta-t-range" type="range" min="50" max="100" step="1" value="100" />
+            </div>
+
+            <div class="control-item">
+              <div class="control-top">
+                <label for="eta-p-range">Pump Isentropic Efficiency η<sub>p</sub></label>
+                <div class="num-wrap">
+                  <input id="eta-p-num" type="number" min="50" max="100" step="1" value="100" aria-label="Pump isentropic efficiency in percent" />
+                  <span class="unit">%</span>
+                </div>
+              </div>
+              <input id="eta-p-range" type="range" min="50" max="100" step="1" value="100" />
+            </div>
+          </div>
+        </section>
+
+        <section class="card table-card">
+          <div class="row-between">
+            <h2 id="state-table-caption">Thermodynamic States (1–4)</h2>
+            <span class="micro">Quality x shown only in two-phase</span>
+          </div>
+          <div tabindex="0" role="region" aria-labelledby="state-table-caption" class="table-wrapper">
+            <table class="state-table">
+              <caption class="visually-hidden">Thermodynamic properties at Rankine cycle states 1 through 4</caption>
+              <thead>
+                <tr>
+                  <th scope="col">State</th>
+                  <th scope="col">P</th>
+                  <th scope="col">T (°C)</th>
+                  <th scope="col">h (kJ/kg)</th>
+                  <th scope="col">s (kJ/kg·K)</th>
+                  <th scope="col">x</th>
+                </tr>
+              </thead>
+              <tbody id="state-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card energy-card">
+          <h2>Energy Flow &amp; Ideal vs. Real Comparison</h2>
+          <div class="energy-grid" id="energy-summary"></div>
+          <div id="comparison-banner" class="comparison-box"></div>
+        </section>
+
+        <section class="card process-card">
+          <div class="row-between">
+            <h2>Component &amp; Process Explorer</h2>
+            <span class="micro">Click 3D parts or step</span>
+          </div>
+          <div class="step-pills" role="group" aria-label="Rankine process steps">
+            <button type="button" data-step="all" aria-pressed="true">Full Cycle</button>
+            <button type="button" data-step="1-2" aria-pressed="false">1→2 Pump</button>
+            <button type="button" data-step="2-3" aria-pressed="false">2→3 Boiler</button>
+            <button type="button" data-step="3-4" aria-pressed="false">3→4 Turbine</button>
+            <button type="button" data-step="4-1" aria-pressed="false">4→1 Condenser</button>
+          </div>
+          <div id="inspector-body" class="inspector-body"></div>
+        </section>
+
+        <footer class="panel-footer">
+          <p id="status-line" role="status">Loading validated steam property tables…</p>
+          <p class="micro">
+            <strong>Scientific Basis &amp; Limitations:</strong> Water/steam properties precomputed from CoolProp <code>HEOS::Water</code> (IAPWS-95) and independently cross-checked against <code>IAPWS-IF97</code> and textbook steam tables (<a href="./assets/validation-report.json" target="_blank" rel="noreferrer">validation report ↗</a>). 3D particle motion is illustrative (not CFD). Shaft power excludes generator electrical/mechanical losses, piping pressure drops, and heat leaks.
+          </p>
+        </footer>
+      </aside>
+    </main>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

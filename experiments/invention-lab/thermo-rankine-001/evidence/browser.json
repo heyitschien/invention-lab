@@ -1,0 +1,39 @@
+{
+  "url": "http://127.0.0.1:55375/",
+  "timestampUtc": "2026-12-06T02:32:41.425Z",
+  "desktop": {
+    "pass": true,
+    "canvas": {
+      "width": 950,
+      "height": 900
+    },
+    "defaultEtaPct": 39.12,
+    "realEtaPct": 33.17,
+    "invalidInputRejected": true,
+    "screenshots": [
+      "evidence/desktop-default.png",
+      "evidence/desktop-real-compare.png",
+      "evidence/desktop-turbine-focus.png"
+    ]
+  },
+  "mobile": {
+    "pass": true,
+    "canvas": {
+      "width": 390,
+      "height": 489.515625
+    },
+    "overflowX": false,
+    "screenshots": [
+      "evidence/mobile-default.png",
+      "evidence/mobile-full.png"
+    ]
+  },
+  "reducedMotion": {
+    "pass": true,
+    "reducedMotion": true,
+    "playing": false,
+    "playLabel": "Play"
+  },
+  "consoleErrors": [],
+  "pageErrors": []
+}
