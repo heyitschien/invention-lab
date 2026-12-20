@@ -100,3 +100,15 @@ export function shortcutAction(ev) {
     default: return null;
   }
 }
+
+/** Nearest verified minute on this day (or null when the day has no data). */
+export function snapToVerified(day, minutePst) {
+  const mins = verifiedMinutesForDay(day);
+  if (!mins.length) return null;
+  return mins.reduce((a, b) => (Math.abs(b - minutePst) < Math.abs(a - minutePst) ? b : a));
+}
+
+/** Next verified minute strictly after minutePst (or null at the end). */
+export function nextVerified(day, minutePst) {
+  return verifiedMinutesForDay(day).find((m) => m > minutePst) ?? null;
+}

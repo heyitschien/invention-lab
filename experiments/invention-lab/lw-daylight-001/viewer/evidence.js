@@ -310,3 +310,28 @@ export async function loadVerifiedBundle({
     },
   };
 }
+
+
+/**
+ * M3.7 hourly Radiance pilot (issue #67). Optional layer: returns null when absent.
+ * Fail-closed per layer: a hash or shape mismatch throws, and the caller keeps noon-only data.
+ */
+export async function loadHourlyBundle({ expectedManifestSha = __LW_HOURLY_MANIFEST_SHA256__, sensorCount = EXPECTED_SENSOR_COUNT } = {}) {
+  if (!expectedManifestSha) return null;
+  const manifestBytes = await fetchBytes('./data/hourly/hourly_manifest.json');
+  demand((await sha256Hex(manifestBytes)) === expectedManifestSha, 'Hourly manifest SHA-256 mismatch');
+  const manifest = JSON.parse(new TextDecoder().decode(manifestBytes));
+  const resultsBytes = await fetchBytes('./data/hourly/hourly_results.json');
+  demand((await sha256Hex(resultsBytes)) === manifest.files['hourly_results.json'], 'Hourly results SHA-256 mismatch');
+  const results = JSON.parse(new TextDecoder().decode(resultsBytes));
+  const gates = results.gates ?? {};
+  demand(['noon_parity_vs_committed', 'sun_vs_committed_ephemeris', 'convergence_spot_checks'].every((g) => gates[g]?.passed === true), 'Hourly verification gates not all passed');
+  demand(JSON.stringify(Object.keys(results.cases).sort()) === JSON.stringify([...manifest.case_ids].sort()), 'Hourly case list mismatch');
+  for (const [id, c] of Object.entries(results.cases)) {
+    for (const sid of REQUIRED_WINDOW_STATES) {
+      const st = c.states?.[sid];
+      demand(st?.direct_only?.sensor_lux?.length === sensorCount && st?.standard_total?.sensor_lux?.length === sensorCount, `Hourly case ${id}/${sid} incomplete`);
+    }
+  }
+  return results;
+}

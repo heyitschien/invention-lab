@@ -48,9 +48,9 @@
 
           <div id="scenario-bar" class="scenario-bar" role="group" aria-label="Scenario">
             <div class="sb-group" role="group" aria-label="Date">
-              <button type="button" class="sb-btn" data-date="mar21" aria-pressed="true" title="Mar 21 · calculated Radiance light at 12:00">Equinox <small>Mar 21 ✓</small></button>
-              <button type="button" class="sb-btn" data-date="jun21" aria-pressed="false" title="Jun 21 · sun position and shadows only (no Radiance data)">Summer <small>Jun 21 · sun only</small></button>
-              <button type="button" class="sb-btn" data-date="dec21" aria-pressed="false" title="Dec 21 · calculated Radiance light at 12:00">Winter <small>Dec 21 ✓</small></button>
+              <button type="button" class="sb-btn" data-date="mar21" aria-pressed="true" title="Mar 21">Equinox <small>Mar 21</small></button>
+              <button type="button" class="sb-btn" data-date="jun21" aria-pressed="false" title="Jun 21">Summer <small>Jun 21</small></button>
+              <button type="button" class="sb-btn" data-date="dec21" aria-pressed="false" title="Dec 21">Winter <small>Dec 21</small></button>
             </div>
             <div class="sb-time">
               <div class="sb-time-head">
@@ -81,8 +81,9 @@
               <button type="button" id="jump-to-data" class="chip-btn jump-btn" hidden>Jump to data</button>
               <span class="sb-inline"><span>Sun path</span><button type="button" id="toggle-solar-path" class="toggle-btn" aria-pressed="false">Off</button></span>
               <button type="button" id="copy-link" class="chip-btn" title="Copy a link to this exact view">Copy link</button>
+              <span id="sb-legend" class="sb-legend">Dots = hours with Radiance light data · Scientific snaps to them · never interpolated</span>
             </div>
-            <p id="sb-legend" class="sb-legend">✓ = calculated Radiance light at 12:00 · ticks on the time bar mark data · other times show sun &amp; shadows only</p>
+            
           </div>
 
           <div id="url-notice" class="stage-overlay url-notice" role="status" hidden></div>
@@ -243,7 +244,7 @@
 
               <div id="sci-jump-card" class="jump-card" role="status" hidden>
                 <strong id="sci-jump-title">No calculated light data at this moment</strong>
-                <span id="sci-jump-text">Radiance results exist only at 12:00 PST on Mar 21 and Dec 21. Shadows and sun position stay live.</span>
+                <span id="sci-jump-text">Shadows and sun position stay live; Radiance numbers are never interpolated.</span>
                 <div id="sci-jump-actions" class="jump-actions"></div>
               </div>
               <section id="sci-metrics-section" class="panel-section">
@@ -308,7 +309,7 @@
               <h2>Sun &amp; Data Status</h2>
               <p id="obs-day-bounds" class="section-hint">Sunrise — · Solar Noon — · Sunset — (PST, no DST)</p>
               <div id="obs-status-box" class="obs-status-box" aria-live="polite">Verified Radiance Noon · Mar 21, 12:00 PST</div>
-              <p class="section-hint">Exact 5-min Ladybug samples (illustrative 5.6 m celestial sphere; non-occluding). Radiance lux is shown <strong>only</strong> for Mar 21 &amp; Dec 21 at 12:00 PST.</p>
+              <p class="section-hint">Exact 5-min Ladybug samples (illustrative 5.6 m celestial sphere; non-occluding). Radiance lux is shown <strong>only</strong> at times with a calculated run (ticks on the time bar).</p>
             </section>
           <!-- Interactive Educational Sunlight Reach Panel (shared across modes) -->
           <section class="panel-section sunlight-edu-section" aria-labelledby="sunlight-edu-heading">

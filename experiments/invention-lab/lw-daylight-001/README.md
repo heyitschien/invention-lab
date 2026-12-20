@@ -50,3 +50,22 @@ PLAYWRIGHT_BROWSERS_PATH=0 "$LAB_NODE" experiments/invention-lab/lw-daylight-001
 # 6. Serve built interactive Living Room viewer locally on port 4183
 "$LAB_NODE" experiments/invention-lab/lw-daylight-001/serve.mjs
 ```
+
+## M3.7 hourly Radiance pilot (issue #67)
+
+`hourly.py` reruns the exact LW-DAYLIGHT-001 model (same room, CAD poses, sensors, CIE clear sky + single Ladybug sun, and `direct_only` / `standard` profiles) at every whole hour, for Mar 21, Jun 21 and Dec 21. It writes a separate hashed dataset to `public/data/hourly/` and never touches the frozen noon bundle.
+
+```sh
+set -a; . "$HOME/.config/invention-lab/env"; set +a
+"$LAB_OPTICS_PYTHON" experiments/invention-lab/lw-daylight-001/hourly.py run --work-dir <fresh empty dir> --start 8 --end 16
+"$LAB_OPTICS_PYTHON" experiments/invention-lab/lw-daylight-001/hourly.py finalize   # re-derive ratios + re-hash only
+```
+
+Fail-closed gates: noon parity vs the committed verified results, sun vector vs the committed ephemeris (≤ 0.05°), single-sun sky, and standard-vs-refined convergence spot checks at the first and last hour of each date. The viewer loads the dataset only when its build-pinned manifest hash, file hashes, gates and shapes all verify. Committed noon cases stay authoritative. Times between runs still show no Radiance values (never interpolated).
+
+### Status (2026-12-20)
+
+- Shipped data: **hourly**, 08:00–16:00 PST, Mar 21 / Jun 21 / Dec 21 (27 cases × 4 slat states). All gates pass.
+- Viewer (M3.6 Phase 1 UI + M3.7): in Scientific the time bar snaps to data hours, Play steps hour by hour, and off-hour times show no values.
+- 15-minute attempt (`run --step-min 15`): **rejected fail-closed** by the convergence spot check. Jun 21 08:00 at 25° had a median Δ of 5.02%, over the 5% tolerance (5 of 6 checks passed), and nothing was written. The owner chose to keep hourly. If sub-hourly is revisited, use a higher-quality solver profile; do not retry for a luckier sample or loosen the gate.
+- Merge order: PR #70 (Phase 1 UI) first, then PR #71 (hourly). Remaining UI work: Phase 2 issues #61, #62, #63 and #66; Phase 3 reflectance #68.

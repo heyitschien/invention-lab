@@ -431,3 +431,41 @@ test('M3.6 shortcuts: mapped keys, ignored while typing, on tabs, or with modifi
   assert.equal(shortcutAction(ev('ArrowLeft', { tagName: 'BUTTON', getAttribute: () => 'tab' })), null);
   assert.equal(shortcutAction(ev('1', { tagName: 'BODY' }, { metaKey: true })), null);
 });
+
+test('M3.7 hourly pilot dataset: hashes, gates, coverage and shape are intact', () => {
+  const dir = resolve(here, 'public/data/hourly');
+  const manifest = JSON.parse(readFileSync(resolve(dir, 'hourly_manifest.json'), 'utf8'));
+  for (const [name, sha] of Object.entries(manifest.files)) {
+    assert.equal(createHash('sha256').update(readFileSync(resolve(dir, name))).digest('hex'), sha, `${name} hash`);
+  }
+  const results = JSON.parse(readFileSync(resolve(dir, 'hourly_results.json'), 'utf8'));
+  for (const g of ['noon_parity_vs_committed', 'sun_vs_committed_ephemeris', 'convergence_spot_checks']) {
+    assert.equal(results.gates[g].passed, true, g);
+    assert.ok(results.gates[g].checks.every((c) => c.passed !== false), `${g} checks`);
+  }
+  const [start, end] = results.window_hours_pst;
+  const step = results.step_minutes ?? 60;
+  for (const dateId of REQUIRED_EPHEMERIS_DATES) {
+    const mins = Object.values(results.cases).filter((c) => c.date_id === dateId).map((c) => c.minute_pst).sort((a, b) => a - b);
+    assert.deepEqual(mins, Array.from({ length: ((end - start) * 60) / step + 1 }, (_, i) => start * 60 + i * step), `${dateId} times`);
+  }
+  for (const c of Object.values(results.cases)) {
+    for (const sid of REQUIRED_WINDOW_STATES) {
+      assert.equal(c.states[sid].standard_total.sensor_lux.length, EXPECTED_SENSOR_COUNT);
+      assert.equal(c.states[sid].direct_only.sensor_lux.length, EXPECTED_SENSOR_COUNT);
+    }
+  }
+});
+
+import { nextVerified, snapToVerified } from './viewer/ux-state.js';
+
+test('M3.7 time-bar snapping picks the nearest / next verified hour and never invents one', () => {
+  const day = { samples: Array.from({ length: 288 }, (_, i) => ({ verified_radiance_sky_id: i * 5 >= 480 && i * 5 <= 960 && (i * 5) % 60 === 0 ? `h${i}` : null })) };
+  assert.equal(snapToVerified(day, 800), 780);
+  assert.equal(snapToVerified(day, 815), 840);
+  assert.equal(snapToVerified(day, 300), 480);
+  assert.equal(snapToVerified(day, 1200), 960);
+  assert.equal(nextVerified(day, 780), 840);
+  assert.equal(nextVerified(day, 960), null);
+  assert.equal(snapToVerified({ samples: [] }, 720), null);
+});
