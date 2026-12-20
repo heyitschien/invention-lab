@@ -94,6 +94,9 @@ async function waitReady(page) {
   return page.evaluate(() => document.getElementById('app')?.dataset.ready);
 }
 
+// M3.6: HTML overlays (scenario bar, cards, legend) sit over the canvas; hide them so pixel checks judge only the 3D render.
+const CANVAS_ONLY_STYLE = '.scenario-bar, .stage-overlay, .camera-bar, .shortcut-sheet { visibility: hidden !important; }';
+
 async function measureCanvasRegionLuminance(page, pngBuffer, normRect = { x: 0.25, y: 0.3, w: 0.45, h: 0.4 }) {
   const b64 = pngBuffer.toString('base64');
   return page.evaluate(async ({ b64Str, rect }) => {
@@ -235,7 +238,7 @@ export async function browserQA(dist, evidence) {
     // Click empty scene canvas AND a non-control heading inside #app to prove zero root bubbling
     const cBox = await page.locator('#scene-canvas').boundingBox();
     await page.mouse.click(cBox.x + 40, cBox.y + cBox.height - 90);
-    await page.click('#observatory-heading');
+    await page.locator('.inspector [role="tabpanel"]:not([hidden]) h2').first().click();
     await page.waitForTimeout(180);
 
     const drag1350Check = await page.evaluate(() => ({
@@ -322,6 +325,7 @@ export async function browserQA(dist, evidence) {
     );
 
     // Real mouse drag on custom altitude slider (#analytical-alt-slider)
+    await page.evaluate(() => { document.getElementById('learn-drawer').open = true; }); // M3.6: reference sections live in the Learn & Verify drawer
     await page.click('#custom-solar-details > summary');
     const altSlider = page.locator('#analytical-alt-slider');
     await altSlider.scrollIntoViewIfNeeded();
@@ -350,7 +354,7 @@ export async function browserQA(dist, evidence) {
     // Restore BOTH verified noons via real button clicks and verify exact Radiance metrics!
     await page.click('button[data-units="metric"]');
     await page.click('button[data-state="nominal_025"]');
-    await page.click('button[data-sky="la_equinox_noon_pst"]');
+    await page.click('button[data-date="mar21"]'); await page.click('#obs-btn-noon');
     await page.waitForTimeout(250);
     const restoredEq = await page.evaluate(() => ({
       ready: document.getElementById('app').dataset.ready,
@@ -371,7 +375,7 @@ export async function browserQA(dist, evidence) {
     );
     await page.screenshot({ path: join(evidence, 'desktop-scientific-restored.png') });
 
-    await page.click('button[data-sky="la_winter_noon_pst"]');
+    await page.click('button[data-date="dec21"]'); await page.click('#obs-btn-noon');
     await page.waitForTimeout(200);
     const restoredWin = await page.evaluate(() => ({
       matched: document.getElementById('app').dataset.matched,
@@ -521,7 +525,7 @@ export async function browserQA(dist, evidence) {
       window.__lwDaylight.setOpaqueWindow(false);
     });
     await page.waitForTimeout(300);
-    const northIsoPng = await canvasLocator.screenshot();
+    const northIsoPng = await canvasLocator.screenshot({ style: CANVAS_ONLY_STYLE });
     // Sample interior room floor/furnishings strictly inside walls (excluding view out the open glass onto the sunlit outdoor gravel)
     const northIsoLuma = await measureCanvasRegionLuminance(page, northIsoPng, { x: 0.32, y: 0.48, w: 0.42, h: 0.36 });
     demand(
@@ -596,7 +600,7 @@ export async function browserQA(dist, evidence) {
       window.__lwDaylight.setAnalyticalOverlay(true);
     });
     await page.waitForTimeout(350);
-    const eqOpenPng = await canvasLocator.screenshot();
+    const eqOpenPng = await canvasLocator.screenshot({ style: CANVAS_ONLY_STYLE });
     const eqOpenLuma = await measureCanvasRegionLuminance(page, eqOpenPng, { x: 0.2, y: 0.25, w: 0.55, h: 0.5 });
     await page.screenshot({ path: join(evidence, 'desktop-direct-footprint-equinox.png') });
 
@@ -610,7 +614,7 @@ export async function browserQA(dist, evidence) {
       `Winter sun direction mismatch: ${winSunDiag.alignment.angularErrorDeg} deg`,
     );
     physicsVisualChecks.winter_sun_alignment_deg = Number(winSunDiag.alignment.angularErrorDeg.toFixed(6));
-    const winOpenPng = await canvasLocator.screenshot();
+    const winOpenPng = await canvasLocator.screenshot({ style: CANVAS_ONLY_STYLE });
     const winOpenLuma = await measureCanvasRegionLuminance(page, winOpenPng, { x: 0.2, y: 0.25, w: 0.55, h: 0.5 });
     await page.screenshot({ path: join(evidence, 'desktop-direct-footprint-winter.png') });
 
@@ -619,7 +623,7 @@ export async function browserQA(dist, evidence) {
       window.__lwDaylight.setOpaqueWindow(true);
     });
     await page.waitForTimeout(350);
-    const opaquePlanPng = await canvasLocator.screenshot();
+    const opaquePlanPng = await canvasLocator.screenshot({ style: CANVAS_ONLY_STYLE });
     const opaquePlanLuma = await measureCanvasRegionLuminance(page, opaquePlanPng, { x: 0.25, y: 0.35, w: 0.45, h: 0.38 });
     await page.screenshot({ path: join(evidence, 'desktop-opaque-negative-control.png') });
 
@@ -627,7 +631,7 @@ export async function browserQA(dist, evidence) {
       window.__lwDaylight.setCameraPreset('living');
     });
     await page.waitForTimeout(300);
-    const opaqueLivingPng = await canvasLocator.screenshot();
+    const opaqueLivingPng = await canvasLocator.screenshot({ style: CANVAS_ONLY_STYLE });
     const opaqueLivingLuma = await measureCanvasRegionLuminance(page, opaqueLivingPng, { x: 0.15, y: 0.25, w: 0.7, h: 0.55 });
 
     demand(
@@ -690,7 +694,7 @@ export async function browserQA(dist, evidence) {
     );
     negativeResults.unmatched_custom_solar_angle_lockout = { passed: true, observed: customSolarCheck };
 
-    await page.click('button[data-sky="la_equinox_noon_pst"]');
+    await page.click('button[data-date="mar21"]'); await page.click('#obs-btn-noon');
     await page.waitForTimeout(150);
 
     // --- 1d. Switch to Engineering mode + 60 deg pose ---
@@ -714,7 +718,7 @@ export async function browserQA(dist, evidence) {
 
     // --- 1e. Switch to Scientific mode (Restored Verified Equinox Noon, 25 deg) + Metric / US Unit Toggle ---
     await page.click('#tab-scientific');
-    await page.click('button[data-sky="la_equinox_noon_pst"]');
+    await page.click('button[data-date="mar21"]'); await page.click('#obs-btn-noon');
     await page.click('button[data-state="nominal_025"]');
     await page.waitForTimeout(350);
     const sciEq25 = await page.evaluate(() => ({
@@ -780,7 +784,7 @@ export async function browserQA(dist, evidence) {
     );
 
     // Switch to Winter Noon + 25 deg + Direct-Only layer toggle check
-    await page.click('button[data-sky="la_winter_noon_pst"]');
+    await page.click('button[data-date="dec21"]'); await page.click('#obs-btn-noon');
     await page.click('button[data-state="nominal_025"]');
     await page.click('button[data-layer="direct_only"]');
     await page.waitForTimeout(250);
@@ -795,6 +799,7 @@ export async function browserQA(dist, evidence) {
     await page.screenshot({ path: join(evidence, 'desktop-scientific-winter.png') });
 
     await page.evaluate(() => {
+      document.getElementById('learn-drawer').open = true;
       document.getElementById('sunlight-edu-heading')?.scrollIntoView({ block: 'start' });
     });
     await page.waitForTimeout(200);
