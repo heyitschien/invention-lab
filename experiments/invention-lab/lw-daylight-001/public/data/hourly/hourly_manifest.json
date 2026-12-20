@@ -1,0 +1,36 @@
+{
+  "id": "LW-DAYLIGHT-001-HOURLY",
+  "case_ids": [
+    "la_dec21_0800_pst",
+    "la_dec21_0900_pst",
+    "la_dec21_1000_pst",
+    "la_dec21_1100_pst",
+    "la_dec21_1200_pst",
+    "la_dec21_1300_pst",
+    "la_dec21_1400_pst",
+    "la_dec21_1500_pst",
+    "la_dec21_1600_pst",
+    "la_jun21_0800_pst",
+    "la_jun21_0900_pst",
+    "la_jun21_1000_pst",
+    "la_jun21_1100_pst",
+    "la_jun21_1200_pst",
+    "la_jun21_1300_pst",
+    "la_jun21_1400_pst",
+    "la_jun21_1500_pst",
+    "la_jun21_1600_pst",
+    "la_mar21_0800_pst",
+    "la_mar21_0900_pst",
+    "la_mar21_1000_pst",
+    "la_mar21_1100_pst",
+    "la_mar21_1200_pst",
+    "la_mar21_1300_pst",
+    "la_mar21_1400_pst",
+    "la_mar21_1500_pst",
+    "la_mar21_1600_pst"
+  ],
+  "files": {
+    "hourly_results.json": "c74476a8f615afed950fac72fd32e7e44b3824a089be7329729d6d154160a7ed",
+    "hourly_grid.csv": "2c1254d98c9c7e888a9d25534a9f1af5e14597945bdf7c105ff628a132a8ebff"
+  }
+}

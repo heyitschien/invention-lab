@@ -447,21 +447,21 @@ export async function browserQA(dist, evidence) {
       return { ...snap, markerVsLightDeg: Number(markerVsLightDeg.toFixed(6)) };
     }
 
-    // Equinox Morning (09:00 PST): East sun -> footprint shifts West (xShiftFar_m < -0.5), Radiance Unavailable
+    // Equinox Morning (09:00 PST): East sun -> footprint shifts West (xShiftFar_m < -0.5), hourly Radiance available (M3.7)
     const obsMorning = await inspectObservatorySample('mar21', 9 * 60, 'mar21_0900', 'desktop-observatory-morning.png');
     demand(
       obsMorning.obs.observatoryVisible &&
         obsMorning.obs.sunMarkerVisible &&
         obsMorning.obs.markerPosition[0] > 1.5 &&
         obsMorning.fp.xShiftFar_m < -0.5 &&
-        obsMorning.matched === 'false' &&
-        obsMorning.meanText === 'Unavailable',
+        obsMorning.matched === 'true' && // M3.7: 09:00 has an hourly Radiance run
+        obsMorning.meanText !== 'Unavailable',
       `Morning observatory check failed: ${JSON.stringify(obsMorning)}`,
     );
     observatoryChecks.mar21_0900 = {
       markerVsLightDeg: obsMorning.markerVsLightDeg,
       xShiftFarM: Number(obsMorning.fp.xShiftFar_m.toFixed(3)),
-      radianceLocked: obsMorning.meanText === 'Unavailable',
+      hourlyRadiance: obsMorning.meanText !== 'Unavailable',
     };
 
     // Equinox Noon (12:00 PST): Verified Radiance match!
@@ -476,26 +476,26 @@ export async function browserQA(dist, evidence) {
       meanText: obsNoon.meanText,
     };
 
-    // Equinox Afternoon (15:00 PST): West sun -> footprint shifts East (xShiftFar_m > +0.5), Radiance Unavailable
+    // Equinox Afternoon (15:00 PST): West sun -> footprint shifts East (xShiftFar_m > +0.5), hourly Radiance available (M3.7)
     const obsAfternoon = await inspectObservatorySample('mar21', 15 * 60, 'mar21_1500', 'desktop-observatory-afternoon.png');
     demand(
       obsAfternoon.obs.sunMarkerVisible &&
         obsAfternoon.obs.markerPosition[0] < -1.5 &&
         obsAfternoon.fp.xShiftFar_m > 0.5 &&
-        obsAfternoon.matched === 'false' &&
-        obsAfternoon.meanText === 'Unavailable',
+        obsAfternoon.matched === 'true' && // M3.7: 15:00 has an hourly Radiance run
+        obsAfternoon.meanText !== 'Unavailable',
       `Afternoon observatory check failed: ${JSON.stringify(obsAfternoon)}`,
     );
     observatoryChecks.mar21_1500 = {
       markerVsLightDeg: obsAfternoon.markerVsLightDeg,
       xShiftFarM: Number(obsAfternoon.fp.xShiftFar_m.toFixed(3)),
-      radianceLocked: obsAfternoon.meanText === 'Unavailable',
+      hourlyRadiance: obsAfternoon.meanText !== 'Unavailable',
     };
 
     // Summer Solstice Noon (Jun 21 12:00 PST): Must NEVER show Radiance numbers!
     const obsSummerNoon = await inspectObservatorySample('jun21', 12 * 60, 'jun21_1200');
     demand(
-      obsSummerNoon.obs.sunMarkerVisible && obsSummerNoon.matched === 'false' && obsSummerNoon.meanText === 'Unavailable',
+      obsSummerNoon.obs.sunMarkerVisible && obsSummerNoon.matched === 'true' && obsSummerNoon.meanText !== 'Unavailable', // M3.7 hourly
       `Summer noon Radiance lockout failed: ${JSON.stringify(obsSummerNoon)}`,
     );
     observatoryChecks.jun21_1200 = {

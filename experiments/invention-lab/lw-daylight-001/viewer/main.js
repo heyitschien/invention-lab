@@ -3,6 +3,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import {
   loadVerifiedBundle,
+  loadHourlyBundle,
   REQUIRED_EPHEMERIS_DATES,
   REQUIRED_SKY_CASES,
   REQUIRED_WINDOW_STATES,
@@ -439,7 +440,6 @@ function isMatchedScientificConfig() {
   if (state.opaqueWindowOn) return false;
   const solar = getActiveSolarSpec();
   if (!solar.isVerifiedRadiance || !solar.verifiedRadianceSkyId) return false;
-  if (!REQUIRED_SKY_CASES.includes(solar.verifiedRadianceSkyId)) return false;
   if (!REQUIRED_WINDOW_STATES.includes(state.windowState)) return false;
   return Boolean(bundle.results.sky_cases?.[solar.verifiedRadianceSkyId]?.states?.[state.windowState]);
 }
@@ -636,7 +636,7 @@ function updateObservatoryControlsUI() {
     box.textContent = `North-Side Sun · ${day.short_label} ${solar.timePst} PST (α=${solar.altitudeDeg.toFixed(1)}°, ψ=${solar.azimuthDeg.toFixed(1)}°) — 0 direct south-window entry · Radiance Unavailable`;
   } else if (solar.isVerifiedRadiance) {
     box.dataset.kind = 'verified';
-    box.textContent = `Verified Radiance Noon · ${day.short_label} ${solar.timePst} PST (α=${solar.altitudeDeg.toFixed(1)}°, ψ=${solar.azimuthDeg.toFixed(1)}°)`;
+    box.textContent = `${isHourlySky(solar.verifiedRadianceSkyId) ? 'Radiance · Hourly Pilot' : 'Verified Radiance Noon'} · ${day.short_label} ${solar.timePst} PST (α=${solar.altitudeDeg.toFixed(1)}°, ψ=${solar.azimuthDeg.toFixed(1)}°)`;
   } else {
     box.dataset.kind = 'astronomy';
     box.textContent = `Astronomy Verified · Radiance Unavailable · ${day.short_label} ${solar.timePst} PST (α=${solar.altitudeDeg.toFixed(1)}°, ψ=${solar.azimuthDeg.toFixed(1)}°)`;
@@ -891,7 +891,7 @@ function updateEducationalSunlightPanel() {
       ? `Ladybug ${solar.timePst} PST · Idealized`
       : 'Idealized Model Only';
   $('sky-source-pill').textContent = solar.isVerifiedRadiance
-    ? 'Radiance Verified'
+    ? isHourlySky(solar.verifiedRadianceSkyId) ? 'Radiance · hourly pilot' : 'Radiance Verified'
     : solar.source === 'ephemeris'
       ? `Astronomy Verified · No Radiance`
       : 'Custom Angle · No Radiance';
@@ -990,7 +990,7 @@ function updateEducationalSunlightPanel() {
         ? 'Custom sun angle has no Radiance run (never interpolated).'
         : state.freeAngleDeg !== null
           ? 'Free CAD angle has no Radiance run (never interpolated).'
-          : `${solar.dateLabel} ${solar.timePst} PST has no precomputed Radiance run (only Mar 21 & Dec 21 at 12:00 PST).`;
+          : `${solar.dateLabel} ${solar.timePst} PST has no precomputed Radiance run (${radianceCoverageText()}).`;
   } else {
     const stData = bundle.results.sky_cases[solar.verifiedRadianceSkyId].states[state.windowState];
     const cmp = compareFootprintToRadianceSensors({
@@ -1039,7 +1039,7 @@ function updateScientificOverlayAndReadouts() {
     $('sensor-readout').textContent = 'Radiance workplane sensor readings unavailable for current configuration.';
 
     const tbody = $('comparison-table-body');
-    tbody.innerHTML = '<tr><td colspan="4">Unavailable — select Mar 21 or Dec 21 at 12:00 PST for verified Radiance states.</td></tr>';
+    tbody.innerHTML = `<tr><td colspan="4">Unavailable — calculated Radiance states exist for ${radianceCoverageText()}.</td></tr>`;
 
     if (state.opaqueWindowOn) {
       const shutterMax = bundle?.results?.negative_controls?.opaque_shuttered_aperture?.max_lux ?? 0.0017;
@@ -1057,7 +1057,7 @@ function updateScientificOverlayAndReadouts() {
     } else {
       $('unmatched-title').textContent = `Astronomy Verified (${solar.timePst} PST) — Radiance Unavailable`;
       $('unmatched-reason').textContent =
-        `${solar.dateLabel} at ${solar.timePst} PST uses verified Ladybug astronomy for visual shadows and analytical footprint only. Precomputed Radiance lux exists strictly for Mar 21 & Dec 21 at 12:00 PST (never interpolated).`;
+        `${solar.dateLabel} at ${solar.timePst} PST uses verified Ladybug astronomy for visual shadows and analytical footprint only. Precomputed Radiance lux exists for ${radianceCoverageText()} (never interpolated).`;
     }
     return;
   }
@@ -1677,7 +1677,7 @@ function updateDataAvailabilityUI() {
       ? `No calculated light data at ${solar.timePst} PST`
       : `No calculated light data on ${day?.short_label ?? state.dateId}`;
     $('sci-jump-text').textContent = sameDate
-      ? `On this date Radiance results exist only at ${targets.map((t) => formatMinute(t.minutePst)).join(', ')} PST. Shadows and sun position stay live; numbers are never interpolated.`
+      ? `On ${day?.short_label ?? 'this date'} Radiance results exist at ${dayCoverageText(day)} PST. Shadows and sun position stay live; numbers are never interpolated.`
       : 'This date has sun position and shadows only. Pick a date with calculated Radiance results:';
     $('sci-jump-actions').replaceChildren(
       ...targets.map((t) => {
@@ -1767,9 +1767,47 @@ document.addEventListener('keydown', (ev) => {
   ev.preventDefault();
 });
 
+// M3.7 hourly pilot: committed noon cases stay authoritative; hourly cases fill other whole hours.
+const hourlySkyIds = new Set();
+function mergeHourlyCases(hourly) {
+  let added = 0;
+  for (const [id, c] of Object.entries(hourly.cases)) {
+    const sample = bundle.ephemeris.dates[c.date_id]?.samples?.[c.minute_pst / 5];
+    if (!sample || sample.verified_radiance_sky_id) continue; // keep committed verified noon
+    bundle.results.sky_cases[id] = { ...c, tier: 'hourly_pilot' };
+    sample.verified_radiance_sky_id = id;
+    hourlySkyIds.add(id);
+    added += 1;
+  }
+  app.dataset.hourly = String(added);
+}
+function isHourlySky(id) {
+  return hourlySkyIds.has(id);
+}
+function dayCoverageText(day) {
+  const mins = verifiedMinutesForDay(day);
+  if (!mins.length) return 'no times';
+  if (mins.length <= 2) return mins.map(formatMinute).join(' & ');
+  return `every hour ${formatMinute(mins[0])}–${formatMinute(mins[mins.length - 1])}`;
+}
+function radianceCoverageText() {
+  const parts = Object.values(bundle?.ephemeris?.dates ?? {})
+    .map((d) => ({ d, mins: verifiedMinutesForDay(d) }))
+    .filter((x) => x.mins.length)
+    .map((x) => `${x.d.short_label} ${dayCoverageText(x.d)} PST`);
+  return parts.length ? parts.join('; ') : 'no dates';
+}
+
 async function init() {
   try {
     bundle = await loadVerifiedBundle();
+    try {
+      const hourly = await loadHourlyBundle();
+      if (hourly) mergeHourlyCases(hourly);
+    } catch (err) {
+      console.warn('Hourly Radiance pilot rejected; showing verified noon data only.', err);
+      app.dataset.hourly = 'rejected';
+    }
     const { manifest, roomGeometry, results, ephemeris, ephemManifest, glbBytes, verifiedHashes } = bundle;
 
     slatsRemovedHiddenSet = new Set(roomGeometry.simulation_component_contract.slats_removed_hidden_part_ids);
