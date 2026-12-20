@@ -35,7 +35,7 @@ import {
 import { renderSunlightDiagram } from './sunlight-panel.js';
 import { createSolarObservatory } from './solar-observatory.js';
 import { SEVEN_LESSONS } from './lessons.js';
-import { jumpTargets, formatMinute, parseSoftViewParams, serializeViewState, shortcutAction, verifiedMinutesForDay } from './ux-state.js';
+import { nextVerified, snapToVerified, jumpTargets, formatMinute, parseSoftViewParams, serializeViewState, shortcutAction, verifiedMinutesForDay } from './ux-state.js';
 
 const $ = (id) => document.getElementById(id);
 const app = $('app');
@@ -387,6 +387,19 @@ function togglePlayback() {
   if (btn) {
     btn.setAttribute('aria-pressed', 'true');
     btn.textContent = '❚❚ Pause';
+  }
+  if (isDataSnapActive()) {
+    const first = snapToVerified(day, 0);
+    if (state.minutePst >= (verifiedMinutesForDay(day).at(-1) ?? 0)) setMinutePst(first, { fromPlayback: true });
+    playbackTimerId = setInterval(() => {
+      const nextData = nextVerified(getActiveEphemerisDay(), state.minutePst);
+      if (nextData === null) {
+        stopPlayback();
+        return;
+      }
+      setMinutePst(nextData, { fromPlayback: true });
+    }, reducedMotion ? 1600 : 900);
+    return;
   }
   playbackTimerId = setInterval(() => {
     const next = state.minutePst + stepMin;
@@ -1229,6 +1242,10 @@ function setMode(nextMode) {
   if (!['architectural', 'engineering', 'scientific'].includes(nextMode)) return;
   stopPlayback();
   state.mode = nextMode;
+  if (nextMode === 'scientific' && state.customSolar === null) {
+    const snapped = snapToVerified(getActiveEphemerisDay(), state.minutePst);
+    if (snapped !== null) state.minutePst = snapped;
+  }
   if (nextMode !== 'engineering' && state.freeAngleDeg !== null) {
     state.freeAngleDeg = null;
     syncWindowStateButtons();
@@ -1509,8 +1526,14 @@ document.querySelectorAll(SEL.camBtns).forEach((b) => b.addEventListener('click'
 
 $('toggle-solar-path').addEventListener('click', () => setSolarPathOn(!state.solarPathOn));
 
+// M3.7: in Scientific the time bar snaps to hours that have Radiance data (no on/off flicker).
+function isDataSnapActive() {
+  return state.mode === 'scientific' && state.customSolar === null && snapToVerified(getActiveEphemerisDay(), state.minutePst) !== null;
+}
 $('solar-time-slider').addEventListener('input', (e) => {
-  setMinutePst(Number(e.target.value));
+  const raw = Number(e.target.value);
+  const snapped = state.mode === 'scientific' ? snapToVerified(getActiveEphemerisDay(), raw) : null;
+  setMinutePst(snapped ?? raw);
 });
 
 $('obs-btn-sunrise').addEventListener('click', () => {
@@ -1644,15 +1667,19 @@ function updateDataAvailabilityUI() {
 
   // Tick marks on the time bar wherever calculated Radiance data exists for this date.
   const marks = $('time-marks');
+  const vmins = verifiedMinutesForDay(day);
   marks.replaceChildren(
-    ...verifiedMinutesForDay(day).map((m) => {
+    ...vmins.map((m, i) => {
       const t = document.createElement('span');
       t.className = 'time-mark';
-      t.style.left = `${(m / 1435) * 100}%`;
+      t.style.setProperty('--f', String(m / 1435));
       t.title = `${formatMinute(m)} · calculated light data`;
+      if (i === 0 || i === vmins.length - 1 || m === 720) t.dataset.label = formatMinute(m);
+      if (m === state.minutePst && state.customSolar === null) t.classList.add('active');
       return t;
     }),
   );
+  app.dataset.dataSnap = String(isDataSnapActive());
   app.dataset.dateHasData = String(verifiedMinutesForDay(day).length > 0);
 
   // Off-data only because of date/time (not shutter, custom angle or free slat angle).

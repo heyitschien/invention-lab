@@ -455,3 +455,16 @@ test('M3.7 hourly pilot dataset: hashes, gates, coverage and shape are intact', 
     }
   }
 });
+
+import { nextVerified, snapToVerified } from './viewer/ux-state.js';
+
+test('M3.7 time-bar snapping picks the nearest / next verified hour and never invents one', () => {
+  const day = { samples: Array.from({ length: 288 }, (_, i) => ({ verified_radiance_sky_id: i * 5 >= 480 && i * 5 <= 960 && (i * 5) % 60 === 0 ? `h${i}` : null })) };
+  assert.equal(snapToVerified(day, 800), 780);
+  assert.equal(snapToVerified(day, 815), 840);
+  assert.equal(snapToVerified(day, 300), 480);
+  assert.equal(snapToVerified(day, 1200), 960);
+  assert.equal(nextVerified(day, 780), 840);
+  assert.equal(nextVerified(day, 960), null);
+  assert.equal(snapToVerified({ samples: [] }, 720), null);
+});
