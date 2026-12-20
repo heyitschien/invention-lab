@@ -350,7 +350,7 @@ export async function browserQA(dist, evidence) {
     // Restore BOTH verified noons via real button clicks and verify exact Radiance metrics!
     await page.click('button[data-units="metric"]');
     await page.click('button[data-state="nominal_025"]');
-    await page.click('button[data-sky="la_equinox_noon_pst"]');
+    await page.click('button[data-date="mar21"]'); await page.click('#obs-btn-noon');
     await page.waitForTimeout(250);
     const restoredEq = await page.evaluate(() => ({
       ready: document.getElementById('app').dataset.ready,
@@ -371,7 +371,7 @@ export async function browserQA(dist, evidence) {
     );
     await page.screenshot({ path: join(evidence, 'desktop-scientific-restored.png') });
 
-    await page.click('button[data-sky="la_winter_noon_pst"]');
+    await page.click('button[data-date="dec21"]'); await page.click('#obs-btn-noon');
     await page.waitForTimeout(200);
     const restoredWin = await page.evaluate(() => ({
       matched: document.getElementById('app').dataset.matched,
@@ -690,7 +690,7 @@ export async function browserQA(dist, evidence) {
     );
     negativeResults.unmatched_custom_solar_angle_lockout = { passed: true, observed: customSolarCheck };
 
-    await page.click('button[data-sky="la_equinox_noon_pst"]');
+    await page.click('button[data-date="mar21"]'); await page.click('#obs-btn-noon');
     await page.waitForTimeout(150);
 
     // --- 1d. Switch to Engineering mode + 60 deg pose ---
@@ -714,7 +714,7 @@ export async function browserQA(dist, evidence) {
 
     // --- 1e. Switch to Scientific mode (Restored Verified Equinox Noon, 25 deg) + Metric / US Unit Toggle ---
     await page.click('#tab-scientific');
-    await page.click('button[data-sky="la_equinox_noon_pst"]');
+    await page.click('button[data-date="mar21"]'); await page.click('#obs-btn-noon');
     await page.click('button[data-state="nominal_025"]');
     await page.waitForTimeout(350);
     const sciEq25 = await page.evaluate(() => ({
@@ -780,7 +780,7 @@ export async function browserQA(dist, evidence) {
     );
 
     // Switch to Winter Noon + 25 deg + Direct-Only layer toggle check
-    await page.click('button[data-sky="la_winter_noon_pst"]');
+    await page.click('button[data-date="dec21"]'); await page.click('#obs-btn-noon');
     await page.click('button[data-state="nominal_025"]');
     await page.click('button[data-layer="direct_only"]');
     await page.waitForTimeout(250);

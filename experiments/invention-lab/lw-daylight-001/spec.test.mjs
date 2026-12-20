@@ -388,3 +388,46 @@ test('walkthrough defines 7 core lessons plus Observatory mini-lesson with valid
     if (lesson.action.windowState) assert.ok(REQUIRED_WINDOW_STATES.includes(lesson.action.windowState));
   });
 });
+
+import {
+  jumpTargets,
+  parseSoftViewParams,
+  serializeViewState,
+  shortcutAction,
+  verifiedMinutesForDay,
+} from './viewer/ux-state.js';
+
+test('M3.6 data-aware time: verified minutes and jump targets come from the committed ephemeris', () => {
+  const ephem = JSON.parse(readFileSync(resolve(here, 'public/data/solar_ephemeris.json'), 'utf8'));
+  assert.deepEqual(verifiedMinutesForDay(ephem.dates.mar21), [720]);
+  assert.deepEqual(verifiedMinutesForDay(ephem.dates.dec21), [720]);
+  assert.deepEqual(verifiedMinutesForDay(ephem.dates.jun21), []);
+  assert.deepEqual(jumpTargets(ephem.dates, 'mar21', 780), [{ dateId: 'mar21', minutePst: 720 }]);
+  const jun = jumpTargets(ephem.dates, 'jun21', 600);
+  assert.deepEqual(jun.map((t) => `${t.dateId}@${t.minutePst}`).sort(), ['dec21@720', 'mar21@720']);
+});
+
+test('M3.6 URL state: defaults omitted, soft params validated, invalid values reported', () => {
+  const defaults = { mode: 'architectural', dateId: 'mar21', minutePst: 720, windowState: 'nominal_025', unitSystem: 'metric', layer: 'standard_total' };
+  assert.equal(serializeViewState({ ...defaults, camera: 'living' }, defaults), '');
+  assert.equal(
+    serializeViewState({ ...defaults, mode: 'scientific', dateId: 'dec21', minutePst: 780, windowState: 'pose_060', camera: 'observatory', layer: 'direct_only' }, defaults),
+    'mode=scientific&date=dec21&minute=780&state=pose_060&cam=observatory&layer=direct_only',
+  );
+  assert.equal(serializeViewState({ ...defaults, mode: 'scientific', camera: 'plan' }, defaults), 'mode=scientific');
+  const ok = parseSoftViewParams(new URLSearchParams('cam=plan&layer=diffuse_reflected'));
+  assert.deepEqual(ok, { camera: 'plan', layer: 'diffuse_reflected', ignored: [] });
+  const bad = parseSoftViewParams(new URLSearchParams('cam=roof&layer=bogus'));
+  assert.deepEqual(bad, { camera: null, layer: null, ignored: ['cam=roof', 'layer=bogus'] });
+});
+
+test('M3.6 shortcuts: mapped keys, ignored while typing, on tabs, or with modifiers', () => {
+  const ev = (key, target = { tagName: 'BODY' }, extra = {}) => ({ key, target, ...extra });
+  assert.deepEqual(shortcutAction(ev('3')), { type: 'mode', value: 'scientific' });
+  assert.deepEqual(shortcutAction(ev('ArrowRight')), { type: 'time', value: 60 });
+  assert.deepEqual(shortcutAction(ev(' ')), { type: 'play' });
+  assert.equal(shortcutAction(ev(' ', { tagName: 'BUTTON' })), null);
+  assert.equal(shortcutAction(ev('1', { tagName: 'INPUT' })), null);
+  assert.equal(shortcutAction(ev('ArrowLeft', { tagName: 'BUTTON', getAttribute: () => 'tab' })), null);
+  assert.equal(shortcutAction(ev('1', { tagName: 'BODY' }, { metaKey: true })), null);
+});

@@ -46,7 +46,58 @@
         <main class="stage" aria-label="Interactive 3D Living Room viewport">
           <canvas id="scene-canvas" aria-label="Three.js Living Room daylight canvas"></canvas>
 
+          <div id="scenario-bar" class="scenario-bar" role="group" aria-label="Scenario">
+            <div class="sb-group" role="group" aria-label="Date">
+              <button type="button" class="sb-btn" data-date="mar21" aria-pressed="true" title="Mar 21 · calculated Radiance light at 12:00">Equinox <small>Mar 21 ✓</small></button>
+              <button type="button" class="sb-btn" data-date="jun21" aria-pressed="false" title="Jun 21 · sun position and shadows only (no Radiance data)">Summer <small>Jun 21 · sun only</small></button>
+              <button type="button" class="sb-btn" data-date="dec21" aria-pressed="false" title="Dec 21 · calculated Radiance light at 12:00">Winter <small>Dec 21 ✓</small></button>
+            </div>
+            <div class="sb-time">
+              <div class="sb-time-head">
+                <label for="solar-time-slider">Time (PST)</label>
+                <output id="solar-time-output" for="solar-time-slider">12:00 PST</output>
+              </div>
+              <div class="sb-track">
+                <input id="solar-time-slider" type="range" min="0" max="1435" step="5" value="720" aria-describedby="sb-legend" />
+                <div id="time-marks" class="time-marks" aria-hidden="true"></div>
+              </div>
+              <div class="sb-steps" role="group" aria-label="Time stepping and playback">
+                <button type="button" class="chip-btn" id="obs-btn-sunrise">Sunrise</button>
+                <button type="button" class="chip-btn" id="obs-btn-prev">−1h</button>
+                <button type="button" class="chip-btn" id="obs-btn-noon">12:00</button>
+                <button type="button" class="chip-btn" id="obs-btn-next">+1h</button>
+                <button type="button" class="chip-btn" id="obs-btn-sunset">Sunset</button>
+                <button type="button" class="chip-btn play-btn" id="obs-btn-play" aria-pressed="false">▶ Play</button>
+              </div>
+            </div>
+            <div class="sb-group" role="group" aria-label="Window slat state">
+              <button type="button" class="sb-btn" data-state="slats_removed" aria-pressed="false" title="Slats removed · 35 opaque parts + glass">No slats <small>frame only</small></button>
+              <button type="button" class="sb-btn" data-state="pose_000" aria-pressed="false">0° <small class="choice-meta" data-gap-mm="76">76 mm clear gap</small></button>
+              <button type="button" class="sb-btn" data-state="nominal_025" aria-pressed="true">25° <small class="choice-meta" data-gap-mm="51">51 mm clear gap</small></button>
+              <button type="button" class="sb-btn" data-state="pose_060" aria-pressed="false">60° <small class="choice-meta" data-gap-mm="26">26 mm clear gap</small></button>
+            </div>
+            <div class="sb-status">
+              <span id="sky-source-pill" class="mini-tag tag-science">Radiance Verified</span>
+              <button type="button" id="jump-to-data" class="chip-btn jump-btn" hidden>Jump to data</button>
+              <span class="sb-inline"><span>Sun path</span><button type="button" id="toggle-solar-path" class="toggle-btn" aria-pressed="false">Off</button></span>
+              <button type="button" id="copy-link" class="chip-btn" title="Copy a link to this exact view">Copy link</button>
+            </div>
+            <p id="sb-legend" class="sb-legend">✓ = calculated Radiance light at 12:00 · ticks on the time bar mark data · other times show sun &amp; shadows only</p>
+          </div>
+
+          <div id="url-notice" class="stage-overlay url-notice" role="status" hidden></div>
+          <div id="shortcut-sheet" class="shortcut-sheet" role="dialog" aria-label="Keyboard shortcuts" hidden>
+            <strong>Keyboard shortcuts</strong>
+            <dl>
+              <div><dt>1 / 2 / 3</dt><dd>Architectural / Engineering / Scientific</dd></div>
+              <div><dt>← / →</dt><dd>Time −1 h / +1 h</dd></div>
+              <div><dt>Space</dt><dd>Play / pause the day</dd></div>
+              <div><dt>?</dt><dd>Show / hide this sheet</dd></div>
+            </dl>
+          </div>
+
           <div class="stage-overlay top-left">
+            <button type="button" class="overlay-collapse" data-collapse="mode-disclosure" aria-expanded="true" title="Hide / show this note">ⓘ</button>
             <div id="mode-disclosure" class="disclosure-card">
               <strong>Architectural Preview (Visual-Only)</strong>
               <span>Japandi furniture &amp; real-time Three.js lighting are visual-only. Switch to <em>Scientific</em> for calculated Radiance lux.</span>
@@ -62,6 +113,7 @@
 
           <div id="lux-legend" class="stage-overlay bottom-left" hidden>
             <div class="legend-card">
+              <button type="button" class="overlay-collapse" data-collapse="lux-legend" aria-expanded="true" title="Hide / show legend">–</button>
               <div class="legend-header">
                 <span id="legend-title">Converged Illuminance (lux)</span>
                 <span id="legend-sub" class="legend-sub">Workplane Z = 0.80 m · 285 sensors</span>
@@ -90,94 +142,6 @@
         </main>
 
         <aside class="inspector" aria-label="Experiment controls and scientific telemetry">
-          <section class="panel-section">
-            <div class="section-head-row">
-              <h2>Verified Solar Scenario</h2>
-              <span id="sky-source-pill" class="mini-tag tag-science">Radiance Verified</span>
-            </div>
-            <p class="section-hint">Los Angeles, CA (34.05° N, 118.24° W · UTC-8 PST · Single CIE clear-sky sun)</p>
-            <div class="btn-grid cols-2" role="group" aria-label="Calculated seasonal scenarios">
-              <button type="button" class="choice-btn" data-sky="la_equinox_noon_pst" aria-pressed="true">
-                <span class="choice-title">Equinox Noon</span>
-                <span class="choice-meta">Mar 21 · 56.5° alt</span>
-              </button>
-              <button type="button" class="choice-btn" data-sky="la_winter_noon_pst" aria-pressed="false">
-                <span class="choice-title">Winter Noon</span>
-                <span class="choice-meta">Dec 21 · 32.5° alt</span>
-              </button>
-            </div>
-          </section>
-
-          <section id="solar-observatory-section" class="panel-section observatory-section" aria-labelledby="observatory-heading">
-            <div class="section-head-row">
-              <h2 id="observatory-heading">Interactive Solar Observatory</h2>
-              <span id="obs-engine-tag" class="mini-tag tag-analytical">Ladybug · PST</span>
-            </div>
-            <div class="toggle-row">
-              <label for="toggle-solar-path">3D Solar Path &amp; Visible Sun</label>
-              <button type="button" id="toggle-solar-path" class="toggle-btn" aria-pressed="false">Off</button>
-            </div>
-            <div class="btn-grid cols-3" role="group" aria-label="Ephemeris date presets">
-              <button type="button" class="choice-btn compact" data-date="mar21" aria-pressed="true">
-                <span class="choice-title">Equinox</span>
-                <span class="choice-meta">Mar 21 ✓</span>
-              </button>
-              <button type="button" class="choice-btn compact" data-date="jun21" aria-pressed="false">
-                <span class="choice-title">Summer</span>
-                <span class="choice-meta">Jun 21 · ast</span>
-              </button>
-              <button type="button" class="choice-btn compact" data-date="dec21" aria-pressed="false">
-                <span class="choice-title">Winter</span>
-                <span class="choice-meta">Dec 21 ✓</span>
-              </button>
-            </div>
-            <div class="slider-block">
-              <div class="slider-head">
-                <label for="solar-time-slider">Time of Day (Fixed UTC-8 PST)</label>
-                <output id="solar-time-output" for="solar-time-slider">12:00 PST</output>
-              </div>
-              <input id="solar-time-slider" type="range" min="0" max="1435" step="5" value="720" />
-              <p id="obs-day-bounds" class="section-hint">Sunrise — · Solar Noon — · Sunset — (PST, no DST)</p>
-            </div>
-            <div class="obs-controls-row" role="group" aria-label="Time stepping and playback">
-              <button type="button" class="chip-btn" id="obs-btn-sunrise">Sunrise</button>
-              <button type="button" class="chip-btn" id="obs-btn-prev">−1h</button>
-              <button type="button" class="chip-btn" id="obs-btn-noon">12:00</button>
-              <button type="button" class="chip-btn" id="obs-btn-next">+1h</button>
-              <button type="button" class="chip-btn" id="obs-btn-sunset">Sunset</button>
-              <button type="button" class="chip-btn play-btn" id="obs-btn-play" aria-pressed="false">▶ Play</button>
-            </div>
-            <div id="obs-status-box" class="obs-status-box" aria-live="polite">
-              Verified Radiance Noon · Mar 21, 12:00 PST
-            </div>
-            <p class="section-hint">
-              Exact 5-min Ladybug samples (illustrative 5.6 m celestial sphere; non-occluding). Radiance lux is shown <strong>only</strong> for Mar 21 &amp; Dec 21 at 12:00 PST.
-            </p>
-          </section>
-
-          <section class="panel-section">
-            <h2>Verified CAD Window State</h2>
-            <p class="section-hint">Frozen 51-part CAD Living Window · 13 slats (−θ about +X)</p>
-            <div class="btn-grid cols-2" role="group" aria-label="Calculated window states">
-              <button type="button" class="choice-btn" data-state="slats_removed" aria-pressed="false">
-                <span class="choice-title">Slats Removed</span>
-                <span class="choice-meta">35 opaque parts + glass</span>
-              </button>
-              <button type="button" class="choice-btn" data-state="pose_000" aria-pressed="false">
-                <span class="choice-title">0° Horizontal</span>
-                <span class="choice-meta" data-gap-mm="76">76 mm clear gap</span>
-              </button>
-              <button type="button" class="choice-btn" data-state="nominal_025" aria-pressed="true">
-                <span class="choice-title">25° Nominal</span>
-                <span class="choice-meta" data-gap-mm="51">51 mm clear gap</span>
-              </button>
-              <button type="button" class="choice-btn" data-state="pose_060" aria-pressed="false">
-                <span class="choice-title">60° Steep</span>
-                <span class="choice-meta" data-gap-mm="26">26 mm clear gap</span>
-              </button>
-            </div>
-          </section>
-
           <!-- Mode-specific tab panels (initial hidden state rendered in HTML per tabs guidance) -->
           <div id="panel-architectural" role="tabpanel" aria-labelledby="tab-architectural">
             <div class="panel-inner">
@@ -277,7 +241,12 @@
                 </div>
               </section>
 
-              <section class="panel-section">
+              <div id="sci-jump-card" class="jump-card" role="status" hidden>
+                <strong id="sci-jump-title">No calculated light data at this moment</strong>
+                <span id="sci-jump-text">Radiance results exist only at 12:00 PST on Mar 21 and Dec 21. Shadows and sun position stay live.</span>
+                <div id="sci-jump-actions" class="jump-actions"></div>
+              </div>
+              <section id="sci-metrics-section" class="panel-section">
                 <div class="section-head-row">
                   <h2>Calculated Workplane Metrics</h2>
                   <span id="sci-unit-note" class="mini-tag tag-science">SI · lux</span>
@@ -333,6 +302,14 @@
             </div>
           </div>
 
+          <details id="learn-drawer" class="panel-section learn-drawer">
+            <summary><span>Learn &amp; Verify</span><small>Sun status · sunlight reach · walkthrough · provenance</small></summary>
+            <section class="panel-section observatory-section" aria-label="Sun and data status">
+              <h2>Sun &amp; Data Status</h2>
+              <p id="obs-day-bounds" class="section-hint">Sunrise — · Solar Noon — · Sunset — (PST, no DST)</p>
+              <div id="obs-status-box" class="obs-status-box" aria-live="polite">Verified Radiance Noon · Mar 21, 12:00 PST</div>
+              <p class="section-hint">Exact 5-min Ladybug samples (illustrative 5.6 m celestial sphere; non-occluding). Radiance lux is shown <strong>only</strong> for Mar 21 &amp; Dec 21 at 12:00 PST.</p>
+            </section>
           <!-- Interactive Educational Sunlight Reach Panel (shared across modes) -->
           <section class="panel-section sunlight-edu-section" aria-labelledby="sunlight-edu-heading">
             <div class="section-head-row">
@@ -442,6 +419,7 @@
               <div><dt>Frozen GLB SHA</dt><dd id="prov-glb">—</dd></div>
             </dl>
           </section>
+          </details>
         </aside>
       </div>
     </div>

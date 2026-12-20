@@ -34,6 +34,7 @@ import {
 import { renderSunlightDiagram } from './sunlight-panel.js';
 import { createSolarObservatory } from './solar-observatory.js';
 import { SEVEN_LESSONS } from './lessons.js';
+import { jumpTargets, formatMinute, parseSoftViewParams, serializeViewState, shortcutAction, verifiedMinutesForDay } from './ux-state.js';
 
 const $ = (id) => document.getElementById(id);
 const app = $('app');
@@ -207,6 +208,7 @@ const state = {
   freeAngleDeg: null, // non-null when Engineering slider moves off verified poses
   customSolar: null, // null when ephemeris active; { altitudeDeg, azimuthDeg } during manual exploration
 };
+const DEFAULT_VIEW = { ...state };
 
 // Neutral diffuse materials matching Radiance simulation assumptions for Scientific mode
 const SCI_MAT_FRAME = new THREE.MeshStandardMaterial({ color: 0x7b7b7b, roughness: 1.0, metalness: 0.0 });
@@ -427,6 +429,7 @@ function setCameraPreset(name) {
     b.setAttribute('aria-pressed', String(b.dataset.cam === name));
   });
   app.dataset.cam = name;
+  scheduleUrlWrite();
 }
 
 function isMatchedScientificConfig() {
@@ -1166,6 +1169,8 @@ function syncAllSolarViews() {
   updateVisualSunlight();
   updateScientificOverlayAndReadouts();
   updateEducationalSunlightPanel();
+  updateDataAvailabilityUI();
+  scheduleUrlWrite();
 }
 
 function syncModeSceneVisibility() {
@@ -1243,6 +1248,7 @@ function syncWindowStateButtons() {
   $('free-angle-slider').value = String(ang);
   $('free-angle-output').textContent = `${Number(ang).toFixed(1)}°`;
   app.dataset.state = state.freeAngleDeg !== null ? `unmatched_${state.freeAngleDeg}` : state.windowState;
+  scheduleUrlWrite();
 }
 
 function syncSkyButtons() {
@@ -1327,6 +1333,7 @@ function selectLayer(layerId) {
   app.dataset.layer = layerId;
   document.querySelectorAll(SEL.layerBtns).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.layer === layerId)));
   updateScientificOverlayAndReadouts();
+  scheduleUrlWrite();
 }
 
 function setUnitSystem(unitSystem) {
@@ -1627,6 +1634,139 @@ function animate() {
 animate();
 
 // --- Bootstrap Verified Bundle + Verified Solar Ephemeris + Frozen 51-Part CAD GLB ---
+// ---------------------------------------------------------------------------
+// M3.6 Phase 1: data availability, shareable URL state, overlays, shortcuts
+// ---------------------------------------------------------------------------
+function updateDataAvailabilityUI() {
+  if (fatalErrorActive || !bundle) return;
+  const solar = getActiveSolarSpec();
+  const day = getActiveEphemerisDay();
+
+  // Tick marks on the time bar wherever calculated Radiance data exists for this date.
+  const marks = $('time-marks');
+  marks.replaceChildren(
+    ...verifiedMinutesForDay(day).map((m) => {
+      const t = document.createElement('span');
+      t.className = 'time-mark';
+      t.style.left = `${(m / 1435) * 100}%`;
+      t.title = `${formatMinute(m)} · calculated light data`;
+      return t;
+    }),
+  );
+  app.dataset.dateHasData = String(verifiedMinutesForDay(day).length > 0);
+
+  // Off-data only because of date/time (not shutter, custom angle or free slat angle).
+  const offTime = state.customSolar === null && !solar.isVerifiedRadiance;
+  const targets = offTime ? jumpTargets(bundle.ephemeris.dates, state.dateId, state.minutePst) : [];
+  const label = (t) =>
+    t.dateId === state.dateId ? `Jump to ${formatMinute(t.minutePst)}` : `${bundle.ephemeris.dates[t.dateId]?.short_label ?? t.dateId} · ${formatMinute(t.minutePst)}`;
+
+  const jumpBtn = $('jump-to-data');
+  jumpBtn.hidden = !offTime || targets.length === 0;
+  if (targets[0]) {
+    jumpBtn.textContent = targets[0].dateId === state.dateId ? `Jump to ${formatMinute(targets[0].minutePst)} data` : 'Jump to a date with data';
+    jumpBtn.onclick = () => jumpToData(targets[0]);
+  }
+
+  const card = $('sci-jump-card');
+  card.hidden = !offTime;
+  $('sci-metrics-section').hidden = offTime;
+  if (offTime) {
+    const sameDate = targets.length && targets[0].dateId === state.dateId;
+    $('sci-jump-title').textContent = sameDate
+      ? `No calculated light data at ${solar.timePst} PST`
+      : `No calculated light data on ${day?.short_label ?? state.dateId}`;
+    $('sci-jump-text').textContent = sameDate
+      ? `On this date Radiance results exist only at ${targets.map((t) => formatMinute(t.minutePst)).join(', ')} PST. Shadows and sun position stay live; numbers are never interpolated.`
+      : 'This date has sun position and shadows only. Pick a date with calculated Radiance results:';
+    $('sci-jump-actions').replaceChildren(
+      ...targets.map((t) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip-btn jump-btn';
+        b.textContent = label(t);
+        b.addEventListener('click', () => jumpToData(t));
+        return b;
+      }),
+    );
+  }
+}
+
+function jumpToData(target) {
+  if (target.dateId !== state.dateId) selectDate(target.dateId);
+  setMinutePst(target.minutePst);
+}
+
+let urlWriteTimer = null;
+function scheduleUrlWrite() {
+  if (fatalErrorActive || app.dataset.ready !== 'true') return;
+  clearTimeout(urlWriteTimer);
+  urlWriteTimer = setTimeout(() => {
+    if (fatalErrorActive) return;
+    const qs = serializeViewState(state, DEFAULT_VIEW);
+    const next = `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`;
+    if (next !== `${window.location.pathname}${window.location.search}${window.location.hash}`) {
+      history.replaceState(null, '', next);
+    }
+  }, 200);
+}
+
+let urlNoticeTimer = null;
+function showUrlNotice(text) {
+  const el = $('url-notice');
+  el.textContent = text;
+  el.hidden = false;
+  clearTimeout(urlNoticeTimer);
+  urlNoticeTimer = setTimeout(() => { el.hidden = true; }, 6000);
+}
+
+$('copy-link').addEventListener('click', async () => {
+  const btn = $('copy-link');
+  try {
+    await navigator.clipboard.writeText(window.location.href);
+    btn.textContent = 'Copied ✓';
+  } catch {
+    btn.textContent = 'Copy failed';
+  }
+  setTimeout(() => { btn.textContent = 'Copy link'; }, 1800);
+});
+
+// Collapsible overlays (state remembered for this browser session).
+document.querySelectorAll('.overlay-collapse').forEach((btn) => {
+  const key = `lw-collapse-${btn.dataset.collapse}`;
+  const host = btn.closest('.stage-overlay');
+  const apply = (collapsed) => {
+    host.classList.toggle('collapsed', collapsed);
+    btn.setAttribute('aria-expanded', String(!collapsed));
+  };
+  const stored = sessionStorage.getItem(key);
+  apply(stored !== null ? stored === '1' : btn.dataset.collapse === 'lux-legend' && window.matchMedia('(max-width: 900px)').matches);
+  btn.addEventListener('click', () => {
+    const collapsed = !host.classList.contains('collapsed');
+    sessionStorage.setItem(key, collapsed ? '1' : '0');
+    apply(collapsed);
+  });
+});
+
+// Keep stage overlays below the scenario bar.
+const scenarioBar = $('scenario-bar');
+new ResizeObserver(() => {
+  canvas.parentElement.style.setProperty('--sb-h', `${scenarioBar.offsetHeight}px`);
+}).observe(scenarioBar);
+
+// Keyboard shortcuts.
+document.addEventListener('keydown', (ev) => {
+  const action = shortcutAction(ev);
+  if (!action || fatalErrorActive) return;
+  const sheet = $('shortcut-sheet');
+  if (action.type === 'mode') setMode(action.value);
+  else if (action.type === 'time') setMinutePst(state.minutePst + action.value);
+  else if (action.type === 'play') togglePlayback();
+  else if (action.type === 'help') sheet.hidden = !sheet.hidden;
+  else if (action.type === 'close') { if (sheet.hidden) return; sheet.hidden = true; }
+  ev.preventDefault();
+});
+
 async function init() {
   try {
     bundle = await loadVerifiedBundle();
@@ -1758,7 +1898,12 @@ async function init() {
     syncWindowStateButtons();
     syncModeSceneVisibility();
     setCameraPreset(state.mode === 'engineering' ? 'window' : state.mode === 'scientific' ? 'plan' : 'living');
+    const soft = parseSoftViewParams(params);
+    if (soft.layer) selectLayer(soft.layer);
+    if (soft.camera) setCameraPreset(soft.camera);
+    if (soft.ignored.length) showUrlNotice(`Ignored unknown link values: ${soft.ignored.join(', ')}`);
     app.dataset.ready = 'true';
+    scheduleUrlWrite();
 
     // Expose read-only + controlled inspection API for Playwright QA
     window.__lwDaylight = {
