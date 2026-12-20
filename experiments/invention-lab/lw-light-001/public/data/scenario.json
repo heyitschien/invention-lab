@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "reference-m1",
+  "description": "Canonical LW-LIGHT-001 Milestone 1 direct-beam sweep across frozen 0/25/60 deg CAD STEP poses, normal-horizontal and oblique azimuth angles, convergence study, and negative/edge controls.",
+  "slat_angles_deg": [0, 25, 60],
+  "normal_elevations_deg": [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85],
+  "oblique_azimuths_deg": [30, 45],
+  "oblique_elevations_deg": [15, 30, 45, 60],
+  "convergence_check_theta_deg": 25,
+  "convergence_check_elevations_deg": [0, 25, 45, 60],
+  "edge_cases": [
+    { "name": "night_below_horizon", "alpha_deg": -10.0, "gamma_deg": 0.0, "theta_deg": 25.0, "expected_status": "night" },
+    { "name": "night_just_below", "alpha_deg": -0.5, "gamma_deg": 0.0, "theta_deg": 0.0, "expected_status": "night" },
+    { "name": "sun_behind_window_pos", "alpha_deg": 30.0, "gamma_deg": 120.0, "theta_deg": 25.0, "expected_status": "behind_window" },
+    { "name": "sun_behind_window_neg", "alpha_deg": 45.0, "gamma_deg": -135.0, "theta_deg": 60.0, "expected_status": "behind_window" },
+    { "name": "grazing_zenith", "alpha_deg": 90.0, "gamma_deg": 0.0, "theta_deg": 25.0, "expected_status": "grazing" },
+    { "name": "grazing_azimuth_pos", "alpha_deg": 30.0, "gamma_deg": 90.0, "theta_deg": 25.0, "expected_status": "grazing" },
+    { "name": "grazing_azimuth_neg", "alpha_deg": 30.0, "gamma_deg": -90.0, "theta_deg": 0.0, "expected_status": "grazing" }
+  ],
+  "footprint_grid": [54, 53],
+  "footprint_normal_elevations_deg": [0, 15, 25, 45, 60, 75],
+  "footprint_oblique_pairs": [
+    { "alpha_deg": 30, "gamma_deg": 30 },
+    { "alpha_deg": 45, "gamma_deg": 45 }
+  ]
+}

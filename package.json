@@ -19,7 +19,11 @@
     "lw-shade-002:unit": "node --test experiments/invention-lab/lw-shade-002/spec.test.mjs",
     "lw-shade-002:build": "vite build --config experiments/invention-lab/lw-shade-002/vite.config.mjs",
     "lw-shade-002:test": "PLAYWRIGHT_BROWSERS_PATH=0 node experiments/invention-lab/lw-shade-002/browser.mjs",
-    "lw-shade-002:serve": "node experiments/invention-lab/lw-shade-002/serve.mjs"
+    "lw-shade-002:serve": "node experiments/invention-lab/lw-shade-002/serve.mjs",
+    "lw-light-001:unit": "node --test experiments/invention-lab/lw-light-001/spec.test.mjs",
+    "lw-light-001:build": "vite build --config experiments/invention-lab/lw-light-001/vite.config.mjs",
+    "lw-light-001:test": "PLAYWRIGHT_BROWSERS_PATH=0 node experiments/invention-lab/lw-light-001/browser.mjs experiments/invention-lab/lw-light-001/dist experiments/invention-lab/lw-light-001/evidence",
+    "lw-light-001:serve": "node experiments/invention-lab/lw-light-001/serve.mjs"
   },
   "dependencies": {
     "three": "^0.187.0"
