@@ -44,6 +44,7 @@ CAD defines dimensions; it does not automatically supply physics. A solver may n
 - **Simulation contract:** source commit/hash, geometry mapping, solver and dependency versions, mesh resolution, loads/initial and boundary conditions, material properties, convergence/accuracy criteria, baseline, outputs (CSV/JSON/VTK or other documented native format), units, limitations.
 - **Evidence contract:** independent validator checks actual artifacts against frozen requirements where possible; run IDs and hashes bind results to inputs. Negative controls must actually fail the checker. Keep builder-generated receipts distinct from independently reproduced measurements. Bounds alone do not prove mesh equivalence; sampled collision checks do not prove continuous clearance.
 - **Presentation:** use CAD-derived meshes for geometry; visualize measured or simulated outputs as overlays, fields, plots, animations and parameter comparisons. Separate conceptual effects from calculated results. No silent geometry edits in Blender.
+- **Scientific visualization principle:** **The visualization is an expression of the mathematical model, not an independent interpretation of it.** CAD defines geometry, astronomy engines (e.g., Ladybug) define solar vectors, and numerical solvers (e.g., Radiance) define calculated physical quantities strictly within their sampled domain; Three.js expresses those verified quantities alongside clearly labeled illustrative graphics and never fabricates or interpolates uncomputed solver results.
 
 ## 3. Human, agents and scientific instruments
 

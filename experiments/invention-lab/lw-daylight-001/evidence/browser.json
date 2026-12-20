@@ -1,0 +1,191 @@
+{
+  "id": "LW-DAYLIGHT-001",
+  "milestone": "M3.5",
+  "passed": true,
+  "desktop_console_errors": 0,
+  "mobile_console_errors": 0,
+  "mobile_overflow_px": 0,
+  "cad_parts_loaded": 51,
+  "slats_removed_visible_parts": 38,
+  "lessons_count": 8,
+  "subpath_mount_verified": true,
+  "preview_package": {
+    "file_count": 12,
+    "total_bytes": 4976702,
+    "max_file": "frozen/shade_full.glb",
+    "max_file_bytes": 3391372,
+    "cloudflare_25mib_limit_ok": true
+  },
+  "physics_visual_checks": {
+    "equinox_sun_alignment_deg": 0,
+    "winter_sun_alignment_deg": 0,
+    "open_equinox_plan_luma": {
+      "meanLuma": 15.69,
+      "maxLuma": 203.93,
+      "brightPixelFraction": 0.1096
+    },
+    "open_winter_plan_luma": {
+      "meanLuma": 18.93,
+      "maxLuma": 197.89,
+      "brightPixelFraction": 0.1395
+    },
+    "opaque_shutter_plan_cutaway_luma": {
+      "meanLuma": 0,
+      "maxLuma": 0,
+      "brightPixelFraction": 0
+    },
+    "opaque_shutter_living_luma": {
+      "meanLuma": 0,
+      "maxLuma": 0,
+      "brightPixelFraction": 0
+    },
+    "us_customary_conversion": {
+      "unitsAttr": "us",
+      "mean": "94.9 fc",
+      "reach": "1.78 ft (1' 9\") → 4.08 ft (4' 1\")",
+      "legendSub": "Workplane Z = 2.62 ft · 285 sensors",
+      "siFarYAfter": 1.243784239290154
+    }
+  },
+  "observatory_checks": {
+    "real_mouse_drag_and_dom_regression": {
+      "passed": true,
+      "mar21_1350_ready": "true",
+      "mar21_1350_error_hidden": true,
+      "app_aria_pressed": null,
+      "jun21_playback_advanced_to_min": 850,
+      "unmatched_scientific_stale_free": true,
+      "custom_alt_drag_safe": true,
+      "restored_equinox_mean": "1,022 lux",
+      "restored_winter_mean": "2,775 lux"
+    },
+    "mar21_0900": {
+      "markerVsLightDeg": 0,
+      "xShiftFarM": -2.248,
+      "radianceLocked": true
+    },
+    "mar21_1200": {
+      "markerVsLightDeg": 0,
+      "matched": true,
+      "meanText": "1,763 lux"
+    },
+    "mar21_1500": {
+      "markerVsLightDeg": 0.000001,
+      "xShiftFarM": 2.246,
+      "radianceLocked": true
+    },
+    "jun21_1200": {
+      "markerVsLightDeg": 0,
+      "altitudeDeg": 79.33,
+      "radianceLocked": true
+    },
+    "jun21_0600_north_side_isolation": {
+      "passed": true,
+      "sunMarkerVisible": true,
+      "entersSouthAperture": false,
+      "interiorLuma": {
+        "meanLuma": 0,
+        "maxLuma": 0,
+        "brightPixelFraction": 0
+      }
+    },
+    "dec21_0730_low_angle": {
+      "altitudeDeg": 5.59,
+      "hitsNorthWall": true,
+      "markerVsLightDeg": 0.000001
+    },
+    "dec21_2200_night": {
+      "passed": true,
+      "sunMarkerVisible": false,
+      "lightVisible": false,
+      "altitudeDeg": -63.46
+    }
+  },
+  "screenshots": [
+    "desktop-architectural.png",
+    "desktop-observatory-1350-drag.png",
+    "desktop-observatory-morning.png",
+    "desktop-observatory-noon.png",
+    "desktop-observatory-afternoon.png",
+    "desktop-observatory-summer-north.png",
+    "desktop-observatory-night.png",
+    "desktop-direct-footprint-equinox.png",
+    "desktop-direct-footprint-winter.png",
+    "desktop-opaque-negative-control.png",
+    "desktop-engineering.png",
+    "desktop-scientific.png",
+    "desktop-scientific-restored.png",
+    "desktop-scientific-winter.png",
+    "desktop-educational-panel.png",
+    "mobile-emulation.png"
+  ],
+  "negative_tests": {
+    "opaque_window_cutaway_visual_isolation": {
+      "passed": true,
+      "plan_cutaway_luma": {
+        "meanLuma": 0,
+        "maxLuma": 0,
+        "brightPixelFraction": 0
+      },
+      "living_view_luma": {
+        "meanLuma": 0,
+        "maxLuma": 0,
+        "brightPixelFraction": 0
+      }
+    },
+    "unmatched_custom_solar_angle_lockout": {
+      "passed": true,
+      "observed": {
+        "matched": "false",
+        "meanText": "Unavailable",
+        "radTrace": "Unavailable (unmatched)",
+        "hitsNorthWall": true,
+        "bannerHidden": false
+      }
+    },
+    "unmatched_free_angle_lockout": {
+      "passed": true,
+      "observed": {
+        "matched": "false",
+        "bannerHidden": false,
+        "meanText": "Unavailable"
+      }
+    },
+    "invalid_url_selection": {
+      "passed": true,
+      "observed": {
+        "bannerHidden": false,
+        "msg": "Invalid URL window state parameter: \"pose_090\""
+      }
+    },
+    "missing_asset_404": {
+      "passed": true,
+      "observed": {
+        "bannerHidden": false,
+        "msg": "./data/illuminance_results.json: HTTP 404"
+      }
+    },
+    "stale_manifest_hash": {
+      "passed": true,
+      "observed": {
+        "bannerHidden": false,
+        "msg": "Stale or tampered data/manifest.json (expected 533b6f0f0a13, got 7190a9bcbe50)"
+      }
+    },
+    "tampered_solar_ephemeris_hash": {
+      "passed": true,
+      "observed": {
+        "bannerHidden": false,
+        "msg": "data/solar_ephemeris.json SHA-256 mismatch (stale or tampered ephemeris)"
+      },
+      "post_click_fail_closed": {
+        "ready": "error",
+        "bannerHidden": false,
+        "integrity": "Verification Failed",
+        "legendHidden": true,
+        "meanText": "Unavailable",
+        "workspaceInert": true
+      }
+    }
+  }
+}

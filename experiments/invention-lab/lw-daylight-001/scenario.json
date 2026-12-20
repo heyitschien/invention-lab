@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "id": "LW-DAYLIGHT-001",
+  "milestone": "M3.1+M3.2",
+  "title": "Living Room Daylight Laboratory — CAD-Derived Living Window Optical Study",
+  "status": "PRELIMINARY_M3_REFERENCE_EXPERIMENT",
+  "coordinate_contract": {
+    "optical_frame": "Right-handed meters: +X East (room width -2.0..+2.0 m), +Y North/Indoors (room depth 0.0..5.0 m), -Y South/Outdoors (window exterior normal), +Z Up (room height 0.0..2.7 m)",
+    "cad_to_room_transform": {
+      "units_scale_mm_to_m": 0.001,
+      "x_offset_m": -0.6,
+      "y_offset_m": 0.0,
+      "z_offset_m": 0.6,
+      "formula": "[X_cad*0.001 - 0.60, Y_cad*0.001, Z_cad*0.001 + 0.60]"
+    },
+    "room_to_threejs_viewer": {
+      "formula": "[X_room, Z_room, -Y_room]",
+      "units": "m",
+      "shade_full_glb_position_threejs_m": [-0.6, 0.6, 0.0],
+      "note": "LW-SHADE-002 shade_full.glb already maps CAD [X,Y,Z] mm -> Three.js [X,Z,-Y]/1000 m with origin at CAD (0,0,0); translating GLB by (-0.60, +0.60, 0.0) in Three.js places frame bottom at Z_room=0.60 m centered on Y_room=0.0 south wall."
+    }
+  },
+  "cad_source": {
+    "experiment": "experiments/invention-lab/lw-shade-002",
+    "frozen_tag": "invention-lab-v1.0",
+    "frozen_commit": "b1a2d6c79b5a74db34a0f0212d9888db55037448",
+    "expected_part_count": 51,
+    "expected_slat_count": 13,
+    "slat_chord_mm": 60.0,
+    "slat_thickness_mm": 4.0,
+    "slat_pitch_mm": 80.0,
+    "slat_rotation_convention": "-theta about +X centered at (Y_cad=-98 mm, Z_cad=z_i)",
+    "excluded_glazing_parts": [
+      "window.glazing_outer",
+      "window.glazing_inner",
+      "window.glazing_spacer"
+    ],
+    "pinned_hashes": {
+      "experiments/invention-lab/lw-shade-002/public/assets/pose_000.step": "59a9d30231ac870574faec2535c55cc7f7aa0e4a6e12063c9a1198a8a22e8c62",
+      "experiments/invention-lab/lw-shade-002/public/assets/nominal_025.step": "3edc70ff428277844b7dafda050af087f9732d8bfc0e8e0657d389f6470dc499",
+      "experiments/invention-lab/lw-shade-002/public/assets/pose_060.step": "603a580b526a2349c9a8e618c77ae344650a5de96d54a0c9864586ccbf8e5be4",
+      "experiments/invention-lab/lw-shade-002/public/assets/shade_full.glb": "35ade8f96658194da73e0feeb15bdc965d0b34c527546013e43f4f5d9a53b86f",
+      "experiments/invention-lab/lw-shade-002/public/assets/spec.json": "f77981fbd8ecc4da8ab254ff2e63371d03313ae4feb885f8a9ba6fafdc4193f2",
+      "experiments/invention-lab/lw-shade-002/public/assets/cad.json": "88cffa9bad2659dcb3ebe1a8290ed8f37e60e6e3ec813c2adb077be4041fc475"
+    }
+  },
+  "room": {
+    "width_x_m": 4.0,
+    "depth_y_m": 5.0,
+    "height_z_m": 2.7,
+    "x_range_m": [-2.0, 2.0],
+    "y_range_m": [0.0, 5.0],
+    "z_range_m": [0.0, 2.7],
+    "window_frame_bottom_z_m": 0.6,
+    "window_frame_top_z_m": 2.1,
+    "glazing_aperture_m": {
+      "y_m": 0.0,
+      "x_range_m": [-0.54, 0.54],
+      "z_range_m": [0.82, 1.88],
+      "width_m": 1.08,
+      "height_m": 1.06,
+      "area_m2": 1.1448
+    }
+  },
+  "material_assumptions": {
+    "explicit_disclaimer": "Preliminary neutral diffuse modeling assumptions, NOT measured architectural product or BSDF properties.",
+    "ceiling_reflectance": 0.8,
+    "wall_reflectance": 0.5,
+    "floor_reflectance": 0.2,
+    "frame_hardware_reflectance": 0.2,
+    "slat_reflectance": 0.5,
+    "glazing_visible_transmittance": 0.7,
+    "ground_reflectance": 0.2,
+    "specularity": 0.0,
+    "roughness": 0.0
+  },
+  "workplane_sensor_grid": {
+    "z_m": 0.8,
+    "wall_inset_m": 0.25,
+    "spacing_m": 0.25,
+    "x_count": 15,
+    "y_count": 19,
+    "total_sensors": 285,
+    "normal": [0.0, 0.0, 1.0]
+  },
+  "location": {
+    "city": "Los Angeles, CA",
+    "latitude_deg": 34.0522,
+    "longitude_east_deg": -118.2437,
+    "utc_offset_hours": -8.0,
+    "time_convention": "Pacific Standard Time (UTC-8, no daylight saving)",
+    "north_angle_deg": 0.0
+  },
+  "sky_cases": [
+    {
+      "case_id": "la_equinox_noon_pst",
+      "label": "Los Angeles Vernal Equinox Noon (Mar 21, 12:00 PST)",
+      "month": 3,
+      "day": 21,
+      "hour_pst": 12.0,
+      "sky_type": "CIE_clear_with_sun",
+      "sun_definition": "Single Ladybug Sunpath (altitude, azimuth) passed to Honeybee CIE(alt, az, sky_type=0) -> single gensky -ang +s source sun + skyfunc"
+    },
+    {
+      "case_id": "la_winter_noon_pst",
+      "label": "Los Angeles Winter Solstice Noon (Dec 21, 12:00 PST)",
+      "month": 12,
+      "day": 21,
+      "hour_pst": 12.0,
+      "sky_type": "CIE_clear_with_sun",
+      "sun_definition": "Single Ladybug Sunpath (altitude, azimuth) passed to Honeybee CIE(alt, az, sky_type=0) -> single gensky -ang +s source sun + skyfunc"
+    }
+  ],
+  "window_states": [
+    {"state_id": "slats_removed", "label": "Slats Removed (Frame + Glass Only)", "pose_step": "pose_000.step", "include_slats": false, "slat_angle_deg": null},
+    {"state_id": "pose_000", "label": "0 deg Horizontal Slats", "pose_step": "pose_000.step", "include_slats": true, "slat_angle_deg": 0.0},
+    {"state_id": "nominal_025", "label": "25 deg Nominal Tilt", "pose_step": "nominal_025.step", "include_slats": true, "slat_angle_deg": 25.0},
+    {"state_id": "pose_060", "label": "60 deg Steep Tilt", "pose_step": "pose_060.step", "include_slats": true, "slat_angle_deg": 60.0}
+  ],
+  "m1_direct_crosscheck": {
+    "source_pr": 49,
+    "source_commit": "48cbffd2ccf4bb0334643ac872d817f9c63eb152",
+    "results_csv_sha256": "110b15ba7203d65de43a769f9cac17bde847d9bdd30421a775d4b5870529fc91",
+    "alpha_deg": 45.0,
+    "gamma_deg": 0.0,
+    "azimuth_deg": 180.0,
+    "aperture_plane_y_m": -0.012,
+    "grid_nx": 71,
+    "grid_nz": 71,
+    "tolerance_pp": 1.0,
+    "pinned_reference": {
+      "slats_removed": {"passing_fraction": 0.963671, "blocked_fraction": 0.036329},
+      "pose_000": {"passing_fraction": 0.245885, "blocked_fraction": 0.754115},
+      "nominal_025": {"passing_fraction": 0.578023, "blocked_fraction": 0.421977},
+      "pose_060": {"passing_fraction": 0.655839, "blocked_fraction": 0.344161}
+    }
+  },
+  "solver_profiles": {
+    "direct_only": {
+      "args": ["-I+", "-h", "-ab", "0", "-dc", "1", "-dt", "0", "-dj", "0"],
+      "description": "Zero-bounce direct solar component only"
+    },
+    "standard": {
+      "args": ["-I+", "-h", "-n", "8", "-ab", "7", "-ad", "8192", "-aa", "0", "-lw", "5e-6", "-dc", "1", "-dt", "0", "-dj", "0"],
+      "description": "Converged unbiased Monte Carlo multi-bounce indoor daylight profile (avoids ambient-cache explosion on 27k CAD triangles and captures deep-room inter-reflections)"
+    },
+    "refined": {
+      "args": ["-I+", "-h", "-n", "8", "-ab", "8", "-ad", "16384", "-aa", "0", "-lw", "2e-6", "-dc", "1", "-dt", "0", "-dj", "0"],
+      "description": "Convergence check profile: higher bounce cap (-ab 8), 2x hemisphere divisions (-ad 16384), and 2.5x lower ray weight cutoff (-lw 2e-6)"
+    },
+    "convergence_max_aggregate_rel_delta": 0.05,
+    "near_zero_floor_lux": 10.0
+  },
+  "claims": {
+    "cad_derived_51_part_window": true,
+    "honeybee_native_room_model": true,
+    "calibrated_radiance_6_0_3": true,
+    "single_sun_definition_no_double_counting": true,
+    "bare_room_no_furnishings_in_physics": true,
+    "preliminary_assumed_materials_not_measured": true,
+    "point_in_time_clear_sky_only": true,
+    "annual_glare_thermal_or_cfd_claims": false
+  }
+}

@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LW-DAYLIGHT-001 | Living Room Daylight Laboratory</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23b58d63'/><rect x='7' y='9' width='18' height='3' fill='%23f7f2ea'/><rect x='7' y='15' width='18' height='3' fill='%23f7f2ea'/><rect x='7' y='21' width='18' height='3' fill='%23f7f2ea'/></svg>" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div id="app" data-mode="architectural" data-sky="la_equinox_noon_pst" data-date="mar21" data-minute-pst="720" data-state="nominal_025" data-layer="standard_total" data-units="metric" data-ready="false">
+      <header class="topbar">
+        <div class="brand">
+          <span class="eyebrow">Invention Lab · M3.5</span>
+          <h1>Living Room Daylight Laboratory</h1>
+        </div>
+
+        <div class="mode-tabs" role="tablist" aria-label="Viewing experience">
+          <button type="button" role="tab" id="tab-architectural" data-mode="architectural" aria-selected="true">
+            Architectural
+          </button>
+          <button type="button" role="tab" id="tab-engineering" data-mode="engineering" aria-selected="false" tabindex="-1">
+            Engineering
+          </button>
+          <button type="button" role="tab" id="tab-scientific" data-mode="scientific" aria-selected="false" tabindex="-1">
+            Scientific
+          </button>
+        </div>
+
+        <div class="status-pills">
+          <div class="unit-toggle" role="group" aria-label="Display measurement units">
+            <button type="button" class="unit-btn" data-units="metric" aria-pressed="true">Metric (SI)</button>
+            <button type="button" class="unit-btn" data-units="us" aria-pressed="false">US (ft·fc)</button>
+          </div>
+          <span id="physics-badge" class="pill pill-visual">Visual Interior Preview</span>
+          <span id="integrity-badge" class="pill pill-pending">Verifying SHA-256…</span>
+        </div>
+      </header>
+
+      <div id="error-banner" class="alert-banner" role="alert" hidden>
+        <strong id="error-title">Dataset Integrity Error</strong>
+        <p id="error-message"></p>
+      </div>
+
+      <div class="workspace">
+        <main class="stage" aria-label="Interactive 3D Living Room viewport">
+          <canvas id="scene-canvas" aria-label="Three.js Living Room daylight canvas"></canvas>
+
+          <div class="stage-overlay top-left">
+            <div id="mode-disclosure" class="disclosure-card">
+              <strong>Architectural Preview (Visual-Only)</strong>
+              <span>Japandi furniture &amp; real-time Three.js lighting are visual-only. Switch to <em>Scientific</em> for calculated Radiance lux.</span>
+            </div>
+          </div>
+
+          <div id="unmatched-banner" class="stage-overlay top-center" hidden>
+            <div class="unmatched-card" role="status">
+              <strong id="unmatched-title">Unmatched Configuration — Scientific Data Unavailable</strong>
+              <span id="unmatched-reason">No precomputed Radiance dataset for this angle. Scientific readings are never interpolated.</span>
+            </div>
+          </div>
+
+          <div id="lux-legend" class="stage-overlay bottom-left" hidden>
+            <div class="legend-card">
+              <div class="legend-header">
+                <span id="legend-title">Converged Illuminance (lux)</span>
+                <span id="legend-sub" class="legend-sub">Workplane Z = 0.80 m · 285 sensors</span>
+              </div>
+              <div class="legend-bar" aria-hidden="true"></div>
+              <div id="legend-ticks" class="legend-ticks">
+                <span>0</span>
+                <span>150</span>
+                <span>300</span>
+                <span>750</span>
+                <span>2,000+</span>
+              </div>
+              <div id="sensor-readout" class="sensor-readout" aria-live="polite">
+                Click or hover any workplane sensor to inspect exact lux.
+              </div>
+            </div>
+          </div>
+
+          <div class="camera-bar" role="group" aria-label="Camera views">
+            <button type="button" class="cam-btn" data-cam="living" aria-pressed="true">Living View</button>
+            <button type="button" class="cam-btn" data-cam="window" aria-pressed="false">Window Detail</button>
+            <button type="button" class="cam-btn" data-cam="exterior" aria-pressed="false">Exterior Terrace</button>
+            <button type="button" class="cam-btn" data-cam="plan" aria-pressed="false">Overhead Plan</button>
+            <button type="button" class="cam-btn" data-cam="observatory" aria-pressed="false">Observatory</button>
+          </div>
+        </main>
+
+        <aside class="inspector" aria-label="Experiment controls and scientific telemetry">
+          <section class="panel-section">
+            <div class="section-head-row">
+              <h2>Verified Solar Scenario</h2>
+              <span id="sky-source-pill" class="mini-tag tag-science">Radiance Verified</span>
+            </div>
+            <p class="section-hint">Los Angeles, CA (34.05° N, 118.24° W · UTC-8 PST · Single CIE clear-sky sun)</p>
+            <div class="btn-grid cols-2" role="group" aria-label="Calculated seasonal scenarios">
+              <button type="button" class="choice-btn" data-sky="la_equinox_noon_pst" aria-pressed="true">
+                <span class="choice-title">Equinox Noon</span>
+                <span class="choice-meta">Mar 21 · 56.5° alt</span>
+              </button>
+              <button type="button" class="choice-btn" data-sky="la_winter_noon_pst" aria-pressed="false">
+                <span class="choice-title">Winter Noon</span>
+                <span class="choice-meta">Dec 21 · 32.5° alt</span>
+              </button>
+            </div>
+          </section>
+
+          <section id="solar-observatory-section" class="panel-section observatory-section" aria-labelledby="observatory-heading">
+            <div class="section-head-row">
+              <h2 id="observatory-heading">Interactive Solar Observatory</h2>
+              <span id="obs-engine-tag" class="mini-tag tag-analytical">Ladybug · PST</span>
+            </div>
+            <div class="toggle-row">
+              <label for="toggle-solar-path">3D Solar Path &amp; Visible Sun</label>
+              <button type="button" id="toggle-solar-path" class="toggle-btn" aria-pressed="false">Off</button>
+            </div>
+            <div class="btn-grid cols-3" role="group" aria-label="Ephemeris date presets">
+              <button type="button" class="choice-btn compact" data-date="mar21" aria-pressed="true">
+                <span class="choice-title">Equinox</span>
+                <span class="choice-meta">Mar 21 ✓</span>
+              </button>
+              <button type="button" class="choice-btn compact" data-date="jun21" aria-pressed="false">
+                <span class="choice-title">Summer</span>
+                <span class="choice-meta">Jun 21 · ast</span>
+              </button>
+              <button type="button" class="choice-btn compact" data-date="dec21" aria-pressed="false">
+                <span class="choice-title">Winter</span>
+                <span class="choice-meta">Dec 21 ✓</span>
+              </button>
+            </div>
+            <div class="slider-block">
+              <div class="slider-head">
+                <label for="solar-time-slider">Time of Day (Fixed UTC-8 PST)</label>
+                <output id="solar-time-output" for="solar-time-slider">12:00 PST</output>
+              </div>
+              <input id="solar-time-slider" type="range" min="0" max="1435" step="5" value="720" />
+              <p id="obs-day-bounds" class="section-hint">Sunrise — · Solar Noon — · Sunset — (PST, no DST)</p>
+            </div>
+            <div class="obs-controls-row" role="group" aria-label="Time stepping and playback">
+              <button type="button" class="chip-btn" id="obs-btn-sunrise">Sunrise</button>
+              <button type="button" class="chip-btn" id="obs-btn-prev">−1h</button>
+              <button type="button" class="chip-btn" id="obs-btn-noon">12:00</button>
+              <button type="button" class="chip-btn" id="obs-btn-next">+1h</button>
+              <button type="button" class="chip-btn" id="obs-btn-sunset">Sunset</button>
+              <button type="button" class="chip-btn play-btn" id="obs-btn-play" aria-pressed="false">▶ Play</button>
+            </div>
+            <div id="obs-status-box" class="obs-status-box" aria-live="polite">
+              Verified Radiance Noon · Mar 21, 12:00 PST
+            </div>
+            <p class="section-hint">
+              Exact 5-min Ladybug samples (illustrative 5.6 m celestial sphere; non-occluding). Radiance lux is shown <strong>only</strong> for Mar 21 &amp; Dec 21 at 12:00 PST.
+            </p>
+          </section>
+
+          <section class="panel-section">
+            <h2>Verified CAD Window State</h2>
+            <p class="section-hint">Frozen 51-part CAD Living Window · 13 slats (−θ about +X)</p>
+            <div class="btn-grid cols-2" role="group" aria-label="Calculated window states">
+              <button type="button" class="choice-btn" data-state="slats_removed" aria-pressed="false">
+                <span class="choice-title">Slats Removed</span>
+                <span class="choice-meta">35 opaque parts + glass</span>
+              </button>
+              <button type="button" class="choice-btn" data-state="pose_000" aria-pressed="false">
+                <span class="choice-title">0° Horizontal</span>
+                <span class="choice-meta" data-gap-mm="76">76 mm clear gap</span>
+              </button>
+              <button type="button" class="choice-btn" data-state="nominal_025" aria-pressed="true">
+                <span class="choice-title">25° Nominal</span>
+                <span class="choice-meta" data-gap-mm="51">51 mm clear gap</span>
+              </button>
+              <button type="button" class="choice-btn" data-state="pose_060" aria-pressed="false">
+                <span class="choice-title">60° Steep</span>
+                <span class="choice-meta" data-gap-mm="26">26 mm clear gap</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Mode-specific tab panels (initial hidden state rendered in HTML per tabs guidance) -->
+          <div id="panel-architectural" role="tabpanel" aria-labelledby="tab-architectural">
+            <div class="panel-inner">
+              <section class="panel-section">
+                <h2>Architectural &amp; Shadow Controls</h2>
+                <div class="toggle-row">
+                  <label for="toggle-lamp">Washi Floor Lamp (visual-only)</label>
+                  <button type="button" id="toggle-lamp" class="toggle-btn" aria-pressed="true">On</button>
+                </div>
+                <div class="toggle-row">
+                  <label for="toggle-sun-preview">Visual Sunlight Shadows</label>
+                  <button type="button" id="toggle-sun-preview" class="toggle-btn" aria-pressed="true">On</button>
+                </div>
+                <div class="toggle-row">
+                  <label for="toggle-direct-only">Direct Sun Only (Isolate Fill)</label>
+                  <button type="button" id="toggle-direct-only" class="toggle-btn" aria-pressed="false">Off</button>
+                </div>
+                <div class="toggle-row">
+                  <label for="toggle-opaque-window">Opaque Window Shutter (Neg. Control)</label>
+                  <button type="button" id="toggle-opaque-window" class="toggle-btn" aria-pressed="false">Off</button>
+                </div>
+                <div class="toggle-row">
+                  <label for="toggle-analytical-3d">3D Analytical Footprint &amp; Rays</label>
+                  <button type="button" id="toggle-analytical-3d" class="toggle-btn" aria-pressed="false">Off</button>
+                </div>
+                <div class="toggle-row">
+                  <label for="toggle-arch-overlay">Preview Workplane Grid</label>
+                  <button type="button" id="toggle-arch-overlay" class="toggle-btn" aria-pressed="false">Off</button>
+                </div>
+                <p id="arch-disclaimer" class="disclaimer-box">
+                  Warm white oak, limewash plaster, linen furnishings, and real-time shadows are
+                  <strong>visual-only</strong> (not photometric lux). Opaque room walls &amp; ceiling always block direct sun, even in cutaway Plan view.
+                </p>
+              </section>
+            </div>
+          </div>
+
+          <div id="panel-engineering" role="tabpanel" aria-labelledby="tab-engineering" hidden="until-found">
+            <div class="panel-inner">
+              <section class="panel-section">
+                <h2>CAD Mechanism Inspection</h2>
+                <div class="slider-block">
+                  <div class="slider-head">
+                    <label for="free-angle-slider">Continuous Slat Angle (inspection)</label>
+                    <output id="free-angle-output" for="free-angle-slider">25.0°</output>
+                  </div>
+                  <input id="free-angle-slider" type="range" min="0" max="60" step="1" value="25" />
+                  <p class="section-hint">Moving off {0°, 25°, 60°} disables scientific overlays (no interpolation).</p>
+                </div>
+                <div class="toggle-row">
+                  <label for="toggle-exploded">Exploded CAD Assembly</label>
+                  <button type="button" id="toggle-exploded" class="toggle-btn" aria-pressed="false">Off</button>
+                </div>
+                <div class="toggle-row">
+                  <label for="toggle-axes">Coordinate Axes ([X, Z, −Y])</label>
+                  <button type="button" id="toggle-axes" class="toggle-btn" aria-pressed="true">On</button>
+                </div>
+                <dl class="kv-list">
+                  <div><dt>Frame Mount</dt><dd id="eng-spec-mount">Bottom Z = 0.60 m (centered Y = 0)</dd></div>
+                  <div><dt>Glazing Cutout</dt><dd id="eng-spec-aperture">1.08 × 1.06 m (Z 0.82–1.88 m)</dd></div>
+                  <div><dt>Slats</dt><dd id="eng-spec-slats">13 × (60 × 4 mm), 80 mm pitch</dd></div>
+                  <div><dt>Slats Removed</dt><dd>Hides 13 rotors; keeps 35 opaque parts</dd></div>
+                </dl>
+              </section>
+            </div>
+          </div>
+
+          <div id="panel-scientific" role="tabpanel" aria-labelledby="tab-scientific" hidden="until-found">
+            <div class="panel-inner">
+              <section class="panel-section">
+                <h2>Radiance Illuminance Layer</h2>
+                <div class="btn-grid cols-3" role="group" aria-label="Scientific illuminance layer">
+                  <button type="button" class="choice-btn compact" data-layer="standard_total" aria-pressed="true">
+                    <span class="choice-title">Total</span>
+                    <span class="choice-meta">-ab 7</span>
+                  </button>
+                  <button type="button" class="choice-btn compact" data-layer="direct_only" aria-pressed="false">
+                    <span class="choice-title">Direct</span>
+                    <span class="choice-meta">-ab 0</span>
+                  </button>
+                  <button type="button" class="choice-btn compact" data-layer="diffuse_reflected" aria-pressed="false">
+                    <span class="choice-title">Diffuse</span>
+                    <span class="choice-meta">Total−Dir</span>
+                  </button>
+                </div>
+                <div class="toggle-row">
+                  <label for="toggle-sci-direct-only">Direct Sun Only (Isolate Fill)</label>
+                  <button type="button" id="toggle-sci-direct-only" class="toggle-btn" aria-pressed="false">Off</button>
+                </div>
+                <div class="toggle-row">
+                  <label for="toggle-sci-opaque">Opaque Window Shutter (Neg. Control)</label>
+                  <button type="button" id="toggle-sci-opaque" class="toggle-btn" aria-pressed="false">Off</button>
+                </div>
+                <div class="toggle-row">
+                  <label for="toggle-sci-analytical-3d">3D Analytical Footprint &amp; Rays</label>
+                  <button type="button" id="toggle-sci-analytical-3d" class="toggle-btn" aria-pressed="false">Off</button>
+                </div>
+              </section>
+
+              <section class="panel-section">
+                <div class="section-head-row">
+                  <h2>Calculated Workplane Metrics</h2>
+                  <span id="sci-unit-note" class="mini-tag tag-science">SI · lux</span>
+                </div>
+                <div class="metric-cards" aria-live="polite">
+                  <div class="metric-card">
+                    <span class="metric-label">Mean</span>
+                    <strong id="metric-mean">—</strong>
+                  </div>
+                  <div class="metric-card">
+                    <span class="metric-label">Median</span>
+                    <strong id="metric-median">—</strong>
+                  </div>
+                  <div class="metric-card">
+                    <span class="metric-label">Max</span>
+                    <strong id="metric-max">—</strong>
+                  </div>
+                  <div class="metric-card">
+                    <span id="metric-gt300-label" class="metric-label">&ge; 300 lux</span>
+                    <strong id="metric-gt300">—</strong>
+                  </div>
+                </div>
+
+                <div class="comparison-box">
+                  <h3>Comparison vs. Slats Removed</h3>
+                  <dl class="kv-list">
+                    <div><dt>Baseline Mean</dt><dd id="cmp-base-mean">—</dd></div>
+                    <div><dt>Selected Ratio</dt><dd id="cmp-ratio">—</dd></div>
+                    <div><dt id="cmp-delta-label">Delta (lux)</dt><dd id="cmp-delta">—</dd></div>
+                    <div><dt>Direct vs. Total</dt><dd id="cmp-direct-share">—</dd></div>
+                  </dl>
+                </div>
+
+                <table class="mini-table">
+                  <caption id="comparison-table-caption">All 4 verified states (current sky, converged total, lux)</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">State</th>
+                      <th scope="col" id="th-mean">Mean</th>
+                      <th scope="col" id="th-median">Median</th>
+                      <th scope="col">vs Base</th>
+                    </tr>
+                  </thead>
+                  <tbody id="comparison-table-body"></tbody>
+                </table>
+
+                <p id="sci-disclaimer" class="disclaimer-box">
+                  <strong>Modeling assumptions:</strong> Bare 4.0 × 5.0 × 2.7 m room; assumed matte reflectances
+                  0.80 / 0.50 / 0.20 / 0.20 / 0.50; glazing T<sub>vis</sub> = 0.70. Point-in-time CIE clear-sky
+                  illuminance only — does not evaluate DGP glare, thermal gain, or annual metrics.
+                </p>
+              </section>
+            </div>
+          </div>
+
+          <!-- Interactive Educational Sunlight Reach Panel (shared across modes) -->
+          <section class="panel-section sunlight-edu-section" aria-labelledby="sunlight-edu-heading">
+            <div class="section-head-row">
+              <h2 id="sunlight-edu-heading">Analytical Sunlight Reach</h2>
+              <span id="edu-model-badge" class="mini-tag tag-analytical">Idealized Geometry</span>
+            </div>
+            <p class="section-hint">
+              1:1 side-section geometry derived from canonical SI aperture &amp; room dimensions. Compare idealized no-slat rays against CAD shadows and Radiance sensors.
+            </p>
+
+            <div class="btn-grid cols-2" role="group" aria-label="Analytical projection plane">
+              <button type="button" class="choice-btn compact" data-plane="floor" aria-pressed="true">
+                <span class="choice-title">Floor Plane</span>
+                <span id="plane-floor-meta" class="choice-meta">Z = 0.00 m</span>
+              </button>
+              <button type="button" class="choice-btn compact" data-plane="workplane" aria-pressed="false">
+                <span class="choice-title">Sensor Plane</span>
+                <span id="plane-work-meta" class="choice-meta">Z = 0.80 m</span>
+              </button>
+            </div>
+
+            <figure class="diagram-figure">
+              <svg id="sunlight-diagram-svg" class="sunlight-svg" viewBox="0 0 360 198" role="img" aria-label="Side-section sunlight geometry diagram"></svg>
+              <figcaption id="diagram-caption" class="diagram-caption">
+                1:1 room section (5.0 m deep × 2.7 m tall). Solid rays = verified Ladybug vector; dashed = custom analytical angle.
+              </figcaption>
+            </figure>
+
+            <div class="equation-box" aria-live="polite">
+              <div class="eq-title">Ray Reach Formula</div>
+              <code id="edu-eq-formula" class="eq-line">d = (z − z_p) / tan(α)</code>
+              <code id="edu-eq-sub" class="eq-sub">—</code>
+            </div>
+
+            <dl class="kv-list">
+              <div><dt>Solar Alt / Az</dt><dd id="edu-solar-angles">—</dd></div>
+              <div><dt>Glazing Aperture</dt><dd id="edu-aperture-dims">—</dd></div>
+              <div><dt>Near → Far Reach</dt><dd id="edu-reach-range">—</dd></div>
+              <div><dt>Sunlit Depth Span</dt><dd id="edu-reach-span">—</dd></div>
+              <div><dt>East/West Shift</dt><dd id="edu-x-shift">—</dd></div>
+              <div><dt>Room Bounds Status</dt><dd id="edu-wall-status">—</dd></div>
+            </dl>
+
+            <div class="trace-box">
+              <h3>Analytical vs. Radiance Direct (−ab 0, Z = <span id="trace-plane-z">0.80 m</span>)</h3>
+              <dl class="kv-list">
+                <div><dt>Ideal No-Slat Sensors</dt><dd id="trace-ideal-sensors">—</dd></div>
+                <div><dt>Radiance Direct Lit</dt><dd id="trace-rad-sensors">—</dd></div>
+                <div><dt>Grid Spatial Tolerance</dt><dd id="trace-tolerance">±0.125 m (0.25 m pitch)</dd></div>
+                <div><dt>Comparison Note</dt><dd id="trace-note">—</dd></div>
+              </dl>
+            </div>
+
+            <details id="custom-solar-details" class="sub-disclosure">
+              <summary>Explore Custom Sun Angle (Idealized Model Only)</summary>
+              <div class="sub-disclosure-body">
+                <p class="section-hint">
+                  Drag to explore how solar altitude &amp; azimuth shift sunlight reach. Off verified Los Angeles noons, Radiance data is marked <strong>Unavailable</strong> (never interpolated; expanded seasonal runs tracked in Issue #45).
+                </p>
+                <div class="slider-block">
+                  <div class="slider-head">
+                    <label for="analytical-alt-slider">Solar Altitude (α)</label>
+                    <output id="analytical-alt-output" for="analytical-alt-slider">56.5°</output>
+                  </div>
+                  <input id="analytical-alt-slider" type="range" min="10" max="80" step="0.5" value="56.5" />
+                </div>
+                <div class="slider-block">
+                  <div class="slider-head">
+                    <label for="analytical-az-slider">Solar Azimuth (ψ, 180° = South)</label>
+                    <output id="analytical-az-output" for="analytical-az-slider">180.0°</output>
+                  </div>
+                  <input id="analytical-az-slider" type="range" min="105" max="255" step="1" value="180" />
+                </div>
+                <div class="preset-chip-row" role="group" aria-label="Analytical angle presets">
+                  <button type="button" class="chip-btn" data-sun-preset="equinox">Equinox 56.5° ✓</button>
+                  <button type="button" class="chip-btn" data-sun-preset="winter">Winter 32.5° ✓</button>
+                  <button type="button" class="chip-btn" data-sun-preset="summer">Summer 79.4° (ideal)</button>
+                  <button type="button" class="chip-btn" data-sun-preset="low">Low 20° (ideal)</button>
+                </div>
+              </div>
+            </details>
+          </section>
+
+          <!-- Seven-Lesson + Observatory Plain-English Owner Walkthrough (Native <details> Accordion) -->
+          <section class="panel-section lessons-section" aria-labelledby="lessons-heading">
+            <div class="section-head-row">
+              <h2 id="lessons-heading">Science Walkthrough (7 + Observatory)</h2>
+              <span class="mini-tag tag-guide">Plain English</span>
+            </div>
+            <p class="section-hint">
+              Step through geometry, astronomy, optics, materials, data, tradeoffs, validation, and daily solar motion. Full linked reference in <code>docs/INVENTION-LAB-LW-DAYLIGHT-001-GUIDE.md</code>.
+            </p>
+            <div id="lessons-accordion" class="lessons-accordion"></div>
+          </section>
+
+          <section class="panel-section provenance-section">
+            <h2>Provenance &amp; Verification</h2>
+            <dl class="kv-list">
+              <div><dt>Bundle ID</dt><dd id="prov-bundle">—</dd></div>
+              <div><dt>Solver</dt><dd id="prov-solver">—</dd></div>
+              <div><dt>Ephemeris Engine</dt><dd id="prov-ephem-engine">—</dd></div>
+              <div><dt>Ephemeris SHA</dt><dd id="prov-ephem-sha">—</dd></div>
+              <div><dt>Sun Vector Error</dt><dd id="prov-sun-err">—</dd></div>
+              <div><dt>M1 Parity Gate</dt><dd id="prov-m1">—</dd></div>
+              <div><dt>Convergence (&lt;5%)</dt><dd id="prov-conv">—</dd></div>
+              <div><dt>Radiance Shutter Ctrl</dt><dd id="prov-shutter">—</dd></div>
+              <div><dt>Frozen GLB SHA</dt><dd id="prov-glb">—</dd></div>
+            </dl>
+          </section>
+        </aside>
+      </div>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
