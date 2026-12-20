@@ -1216,3 +1216,5 @@ input[type="range"] {
   white-space: nowrap;
 }
 #app[data-data-snap="true"] #solar-time-slider::-webkit-slider-thumb { background: var(--sci-accent); }
+.time-mark.minor { width: 4px; height: 4px; margin-left: -2px; top: 3px; opacity: 0.4; }
+.time-mark.minor.active { opacity: 1; transform: scale(1.8); }

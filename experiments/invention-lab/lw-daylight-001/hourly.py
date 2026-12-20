@@ -94,7 +94,7 @@ def finalize_existing() -> None:
     write_dataset(results)
 
 
-def run(work_dir: Path, start_hour: int, end_hour: int, cad_dir: Path | None) -> dict[str, Any]:
+def run(work_dir: Path, start_hour: int, end_hour: int, cad_dir: Path | None, step_min: int = 60) -> dict[str, Any]:
     import honeybee_radiance.config as hb_rad_cfg
 
     t0 = time.monotonic()
@@ -141,13 +141,13 @@ def run(work_dir: Path, start_hour: int, end_hour: int, cad_dir: Path | None) ->
     rows: list[list[Any]] = []
     sun_checks: list[dict[str, Any]] = []
     for date_id, (month, day) in DATE_MONTH_DAY.items():
-        for hour in range(start_hour, end_hour + 1):
-            minute = hour * 60
+        for minute in range(start_hour * 60, end_hour * 60 + 1, step_min):
+            hour = minute // 60
             cid = case_id(date_id, minute)
             try:
                 sun = dl.compute_ladybug_sun(
                     float(loc["latitude_deg"]), float(loc["longitude_east_deg"]), float(loc["utc_offset_hours"]),
-                    month, day, float(hour), float(loc["north_angle_deg"]),
+                    month, day, minute / 60.0, float(loc["north_angle_deg"]),
                 )
             except ValueError:
                 continue  # below horizon: nothing to simulate
@@ -181,7 +181,7 @@ def run(work_dir: Path, start_hour: int, end_hour: int, cad_dir: Path | None) ->
             cases[cid] = {
                 "date_id": date_id,
                 "minute_pst": minute,
-                "label": f"Los Angeles {month:02d}-{day:02d} {hour:02d}:00 PST · hourly pilot",
+                "label": f"Los Angeles {month:02d}-{day:02d} {hour:02d}:{minute % 60:02d} PST · {step_min}-min pilot",
                 "sun": sun,
                 "single_sun_verification": sky_verify,
                 "states": states,
@@ -228,6 +228,7 @@ def run(work_dir: Path, start_hour: int, end_hour: int, cad_dir: Path | None) ->
         "milestone": "M3.7 hourly pilot (issue #67)",
         "radiance_version": committed.get("radiance_version"),
         "window_hours_pst": [start_hour, end_hour],
+        "step_minutes": step_min,
         "sensor_count": len(sensors),
         "solver_profiles_used": {k: profiles[k]["args"] for k in ("direct_only", "standard", "refined")},
         "cad_manifest_sha256": cad_manifest.get("manifest_sha256") if isinstance(cad_manifest, dict) else None,
@@ -257,12 +258,13 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--cad-dir", type=Path, default=None)
     r.add_argument("--start", type=int, default=8)
     r.add_argument("--end", type=int, default=16)
+    r.add_argument("--step-min", type=int, default=60, choices=[15, 30, 60])
     sub.add_parser("finalize", help="re-derive comparison ratios and re-hash an existing dataset")
     args = ap.parse_args(argv)
     if args.cmd == "finalize":
         finalize_existing()
         return 0
-    run(args.work_dir, args.start, args.end, args.cad_dir)
+    run(args.work_dir, args.start, args.end, args.cad_dir, args.step_min)
     return 0
 
 

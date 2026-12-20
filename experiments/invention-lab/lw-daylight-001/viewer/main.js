@@ -1675,6 +1675,7 @@ function updateDataAvailabilityUI() {
       t.style.setProperty('--f', String(m / 1435));
       t.title = `${formatMinute(m)} · calculated light data`;
       if (i === 0 || i === vmins.length - 1 || m === 720) t.dataset.label = formatMinute(m);
+      if (m % 60 !== 0) t.classList.add('minor');
       if (m === state.minutePst && state.customSolar === null) t.classList.add('active');
       return t;
     }),
@@ -1815,7 +1816,8 @@ function dayCoverageText(day) {
   const mins = verifiedMinutesForDay(day);
   if (!mins.length) return 'no times';
   if (mins.length <= 2) return mins.map(formatMinute).join(' & ');
-  return `every hour ${formatMinute(mins[0])}–${formatMinute(mins[mins.length - 1])}`;
+  const step = mins[1] - mins[0];
+  return `every ${step % 60 === 0 ? (step === 60 ? 'hour' : `${step / 60} h`) : `${step} min`} ${formatMinute(mins[0])}–${formatMinute(mins[mins.length - 1])}`;
 }
 function radianceCoverageText() {
   const parts = Object.values(bundle?.ephemeris?.dates ?? {})

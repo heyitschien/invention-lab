@@ -444,9 +444,10 @@ test('M3.7 hourly pilot dataset: hashes, gates, coverage and shape are intact', 
     assert.ok(results.gates[g].checks.every((c) => c.passed !== false), `${g} checks`);
   }
   const [start, end] = results.window_hours_pst;
+  const step = results.step_minutes ?? 60;
   for (const dateId of REQUIRED_EPHEMERIS_DATES) {
     const mins = Object.values(results.cases).filter((c) => c.date_id === dateId).map((c) => c.minute_pst).sort((a, b) => a - b);
-    assert.deepEqual(mins, Array.from({ length: end - start + 1 }, (_, i) => (start + i) * 60), `${dateId} hours`);
+    assert.deepEqual(mins, Array.from({ length: ((end - start) * 60) / step + 1 }, (_, i) => start * 60 + i * step), `${dateId} times`);
   }
   for (const c of Object.values(results.cases)) {
     for (const sid of REQUIRED_WINDOW_STATES) {
