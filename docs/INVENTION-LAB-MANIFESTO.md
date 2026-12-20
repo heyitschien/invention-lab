@@ -26,7 +26,7 @@ We use artificial intelligence and specialized engineering tools to turn questio
 3. **Nature is a teacher.** Learn from living systems without assuming that a natural mechanism automatically makes a better product.
 4. **Borrow perspectives, not personalities.** Draw inspiration from Leonardo da Vinci's interdisciplinary curiosity, resource-efficient design, simplicity and other intellectual traditions. These are creative lenses, not claims about what historical thinkers would actually propose.
 5. **Design for humanity.** Favor usefulness, beauty, affordability, longevity, repairability and environmental responsibility over novelty for its own sake. Investigate tradeoffs rather than claiming benefits without evidence.
-6. **Imagination and evidence have different jobs.** Artistic renders communicate possibilities; CAD defines geometry; simulation investigates behavior under stated assumptions. None alone establishes real-world performance. Keep human judgment and independent review in the loop.
+6. **Imagination and evidence have different jobs.** Artistic renders communicate possibilities; CAD defines geometry; simulation investigates behavior under stated assumptions. **The visualization is an expression of the mathematical model, not an independent interpretation of it.** None alone establishes real-world performance. Keep human judgment and independent review in the loop.
 7. **Build upon what exists.** Research prior art, reuse suitable tools and respect licenses. Create new technology only when a meaningful gap warrants it.
 8. **Knowledge should compound.** Every experiment should leave behind a lesson, a reusable workflow, a better question or a technical capability.
 

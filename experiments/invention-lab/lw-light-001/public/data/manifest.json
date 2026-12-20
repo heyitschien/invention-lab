@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "id": "LW-LIGHT-001",
+  "milestone": "M1",
+  "passed": true,
+  "source_provenance": {
+    "repository": "heyitschien/threejs-experiment-animations",
+    "base_commit": "b1a2d6c79b5a74db34a0f0212d9888db55037448",
+    "roadmap_pr": 32,
+    "roadmap_commit": "7243e4356a8e4a5591217050559c53c05a4ddbeb",
+    "cad_source_experiment": "experiments/invention-lab/lw-shade-002",
+    "cad_manifest_sha256": "67c5c08922d874c30acd82d5492451cd5bdbec26966eac65560195e7942503db",
+    "cad_spec_sha256": "f77981fbd8ecc4da8ab254ff2e63371d03313ae4feb885f8a9ba6fafdc4193f2",
+    "cad_json_sha256": "88cffa9bad2659dcb3ebe1a8290ed8f37e60e6e3ec813c2adb077be4041fc475",
+    "glb_sha256": "35ade8f96658194da73e0feeb15bdc965d0b34c527546013e43f4f5d9a53b86f",
+    "step_poses": {
+      "0": {
+        "file": "experiments/invention-lab/lw-shade-002/public/assets/pose_000.step",
+        "sha256": "59a9d30231ac870574faec2535c55cc7f7aa0e4a6e12063c9a1198a8a22e8c62"
+      },
+      "25": {
+        "file": "experiments/invention-lab/lw-shade-002/public/assets/nominal_025.step",
+        "sha256": "3edc70ff428277844b7dafda050af087f9732d8bfc0e8e0657d389f6470dc499"
+      },
+      "60": {
+        "file": "experiments/invention-lab/lw-shade-002/public/assets/pose_060.step",
+        "sha256": "603a580b526a2349c9a8e618c77ae344650a5de96d54a0c9864586ccbf8e5be4"
+      }
+    }
+  },
+  "runtime": {
+    "python": "3.12.12",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "numpy": "2.5.5",
+    "ocp": "7.9.3.1",
+    "vtk": "9.6.2"
+  },
+  "files": {
+    "spec.json": "322ac91d5aa427712eabb0675e6467d116ae3dc28ac838ca25ed97768f4aff7e",
+    "scenario.json": "041e1eea9e7517e83e0dcc3140ec49f2c6560ed3185e369a2c5f381720be04f8",
+    "results.json": "26453fc41ab542a23142a4aa5167d9dd8d786463e18413b7f90f1527b29d2225",
+    "results.csv": "110b15ba7203d65de43a769f9cac17bde847d9bdd30421a775d4b5870529fc91",
+    "footprints.json": "69f3e3c45b9035e471a7249ec988297a9ae310bce050f9af4c6aa1d7af3aaf23"
+  }
+}

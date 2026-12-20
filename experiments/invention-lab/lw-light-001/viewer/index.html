@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LW-LIGHT-001 · Living Window Direct-Beam Geometric Optics</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b141c'/%3E%3Cline x1='4' y1='6' x2='28' y2='24' stroke='%2366dfd0' stroke-width='2.5'/%3E%3Crect x='11' y='12' width='12' height='4' rx='1' fill='%23f2a65a'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main id="app" data-state="loading">
+      <section class="workspace" aria-label="Interactive optics visualizations">
+        <section class="stage-card" aria-label="3D CAD window and direct-beam overlay">
+          <canvas id="model" aria-label="3D Living Window CAD assembly with direct solar beam overlay"></canvas>
+          <header class="hud-top">
+            <div class="badge">LW-LIGHT-001 · M1 · 51-Part CAD STEP + VTK Direct Beam</div>
+            <div class="hud-views" role="group" aria-label="3D camera views">
+              <button type="button" data-view="hero" aria-pressed="true">Hero 3/4</button>
+              <button type="button" data-view="side">Side Section</button>
+              <button type="button" data-view="interior">Interior</button>
+              <button type="button" data-view="front">Front</button>
+            </div>
+          </header>
+          <footer class="hud-bottom">
+            <span class="visual-tag" id="visual-tag">3D preview lighting is visual only · Ray colors &amp; metrics are CAD/VTK geometric optics</span>
+            <label class="toggle-chip"><input id="rays-3d-toggle" type="checkbox" checked disabled /> 3D Beam Rays</label>
+          </footer>
+        </section>
+
+        <section class="analytics-grid" aria-label="2D cross-section, comparative chart, and aperture footprint">
+          <article class="viz-card">
+            <div class="card-head">
+              <h2>Y–Z Cross-Section &amp; Direct Rays</h2>
+              <span class="mono micro" id="section-meta">c=60 · t=4 · p=80 mm · −θ about +X</span>
+            </div>
+            <svg id="section-svg" viewBox="0 0 360 320" role="img" aria-label="2D cross-section of window slats and direct solar rays"></svg>
+            <p class="micro legend-row">
+              <span><i class="dot pass"></i>Passing ray</span>
+              <span><i class="dot block"></i>Blocked by slat</span>
+              <span><i class="dot frame"></i>Blocked by frame/canopy</span>
+            </p>
+          </article>
+
+          <article class="viz-card">
+            <div class="card-head">
+              <h2>Blocked % vs Sun Elevation (γ = 0°)</h2>
+              <span class="mono micro">Solid: Finite CAD · Dashed: Periodic</span>
+            </div>
+            <svg id="chart-svg" viewBox="0 0 420 230" role="img" aria-label="Comparative direct blocked fraction chart across 0, 25, and 60 degree slat poses"></svg>
+            <p class="micro legend-row">
+              <span><i class="dot c0"></i>0° Flat</span>
+              <span><i class="dot c25"></i>25° Nominal</span>
+              <span><i class="dot c60"></i>60° Steep</span>
+              <span><i class="dot cbase"></i>No slats (frame reveal)</span>
+            </p>
+          </article>
+
+          <article class="viz-card footprint-card">
+            <div class="card-head">
+              <h2>Glazing Aperture Footprint (1080 × 1060 mm)</h2>
+              <span class="mono micro" id="footprint-status">Y = −12 mm · 54×53 CAD map</span>
+            </div>
+            <div class="footprint-wrap">
+              <canvas id="footprint-canvas" width="216" height="212" aria-label="2D glazing aperture direct-beam transmission footprint"></canvas>
+              <div class="footprint-stale" id="footprint-stale" hidden></div>
+            </div>
+            <p class="micro legend-row">
+              <span><i class="dot pass"></i>Passing</span>
+              <span><i class="dot block"></i>Slat</span>
+              <span><i class="dot frame"></i>Frame/Canopy</span>
+              <span><i class="dot both"></i>Both</span>
+            </p>
+          </article>
+        </section>
+      </section>
+
+      <aside class="panel" aria-label="Scenario controls and quantitative direct-beam metrics">
+        <div class="panel-head">
+          <p class="eyebrow">Invention Lab · Living Window · Milestone 1</p>
+          <h1>LW-LIGHT-001<br />Direct-Beam Optics</h1>
+          <div class="sync-pill" id="sync-pill" data-mode="loading">Loading verified CAD &amp; optics…</div>
+        </div>
+
+        <section class="nonclaims" aria-label="Scope and non-claims">
+          <strong>Bounded M1 Scope:</strong> Geometric direct-beam blockage only on the frozen 51-part CAD window.
+          <strong>Not claimed:</strong> lux/illuminance, diffuse sky, interreflection, thermal/SHGC, energy, airflow/CFD, or physical validation.
+        </section>
+
+        <section class="card metrics-card" aria-label="Direct-beam quantitative readouts">
+          <div class="row-between">
+            <span class="card-title">Direct Beam Readout</span>
+            <span class="mono micro" id="profile-angle-tag">αp = 25.0°</span>
+          </div>
+          <div id="non-incident-banner" class="non-incident-box" hidden></div>
+          <dl class="metric-table" id="metric-table">
+            <div class="metric-row">
+              <dt>Periodic Analytic <small>(∞ array)</small></dt>
+              <dd><strong id="m-per-block">–</strong> blocked · <span id="m-per-pass">–</span> pass</dd>
+            </div>
+            <div class="metric-row highlight">
+              <dt>Finite CAD Slats Only <small>(13 slats)</small></dt>
+              <dd><strong id="m-slat-block">–</strong> blocked · <span id="m-slat-pass">–</span> pass</dd>
+            </div>
+            <div class="metric-row">
+              <dt>Full CAD Window <small>(48 opaque)</small></dt>
+              <dd><strong id="m-full-block">–</strong> blocked · <span id="m-full-pass">–</span> pass</dd>
+            </div>
+            <div class="metric-row">
+              <dt>Same Window, Slats Removed</dt>
+              <dd><strong id="m-noslat-block">–</strong> blocked · <span id="m-noslat-pass">–</span> pass</dd>
+            </div>
+            <div class="metric-row">
+              <dt>Incremental Slat Blocking <small>(gross / cond.)</small></dt>
+              <dd><strong id="m-inc">–</strong></dd>
+            </div>
+            <div class="metric-row">
+              <dt>Finite − Periodic Edge Delta</dt>
+              <dd><strong id="m-edge-delta">–</strong> <small id="m-bypass-note"></small></dd>
+            </div>
+          </dl>
+          <p class="micro mono denom-line" id="denom-line">
+            Denominator: 1080 × 1060 mm (1.1448 m²) @ Y = −12 mm · 141,733 VTK rays
+          </p>
+        </section>
+
+        <section class="card">
+          <div class="row-between">
+            <label for="theta-slider">Slat Angle θ (0°–60°)</label>
+            <span class="mono" id="theta-value">25.0° (−25.0° about +X)</span>
+          </div>
+          <input id="theta-slider" type="range" min="0" max="60" step="1" value="25" disabled />
+          <div class="btn-row" role="group" aria-label="Verified CAD STEP slat poses">
+            <button type="button" data-theta="0" disabled>0° Flat (STEP)</button>
+            <button type="button" data-theta="25" aria-pressed="true" disabled>25° Nominal (STEP)</button>
+            <button type="button" data-theta="60" disabled>60° Steep (STEP)</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="row-between">
+            <label for="alpha-slider">Sun Elevation α (0°–85°)</label>
+            <span class="mono" id="alpha-value">45°</span>
+          </div>
+          <input id="alpha-slider" type="range" min="0" max="85" step="5" value="45" disabled />
+          <div class="btn-row six" role="group" aria-label="Representative sun elevations">
+            <button type="button" data-alpha="0" disabled>0°</button>
+            <button type="button" data-alpha="15" disabled>15°</button>
+            <button type="button" data-alpha="25" disabled>25°</button>
+            <button type="button" data-alpha="45" aria-pressed="true" disabled>45°</button>
+            <button type="button" data-alpha="60" disabled>60°</button>
+            <button type="button" data-alpha="75" disabled>75°</button>
+          </div>
+
+          <div class="row-between sub-head">
+            <span>Relative Azimuth γ (from −Y normal)</span>
+            <span class="mono" id="gamma-value">0° Normal</span>
+          </div>
+          <div class="btn-row" role="group" aria-label="Relative solar azimuth">
+            <button type="button" data-gamma="0" aria-pressed="true" disabled>0° Normal</button>
+            <button type="button" data-gamma="30" disabled>30° Oblique</button>
+            <button type="button" data-gamma="45" disabled>45° Oblique</button>
+          </div>
+
+          <div class="row-between sub-head">
+            <span>Boundary / Non-Incident Controls</span>
+          </div>
+          <div class="btn-row" role="group" aria-label="Non-incident edge cases">
+            <button type="button" data-edge="night" disabled>Night (−10°)</button>
+            <button type="button" data-edge="behind" disabled>Behind (γ=120°)</button>
+            <button type="button" data-edge="grazing" disabled>Grazing (90°)</button>
+          </div>
+        </section>
+
+        <section class="card verification-card">
+          <div class="row-between">
+            <span class="card-title">Verification &amp; Artifacts</span>
+            <button type="button" id="reset-btn" class="mini-btn" disabled>Reset</button>
+          </div>
+          <ul class="verif-list" id="verif-list">
+            <li>Loading verification receipts…</li>
+          </ul>
+          <div class="artifact-links">
+            <a href="./data/results.json" target="_blank" rel="noreferrer">results.json ↗</a>
+            <a href="./data/results.csv" target="_blank" rel="noreferrer">results.csv ↗</a>
+            <a href="./data/spec.json" target="_blank" rel="noreferrer">spec.json ↗</a>
+            <a href="./data/manifest.json" target="_blank" rel="noreferrer">manifest.json ↗</a>
+          </div>
+        </section>
+
+        <p id="status" role="status">Loading verified CAD GLB &amp; optical receipts…</p>
+      </aside>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

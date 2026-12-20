@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "record_id": "LW-M2-OPTICS-RUNTIME-PROVENANCE-20261130",
+  "target_platform": {
+    "os": "macOS",
+    "architecture": "arm64",
+    "python_version": "3.12.12",
+    "uv_version": "0.6.9"
+  },
+  "total_installed_footprint_mb_initial": 36,
+  "total_installed_footprint_mb_post_import": 41,
+  "footprint_note": "36 MB immediately after installation (22 MB Radiance + 14 MB optics venv); 41 MB after first Python import generates __pycache__ .pyc bytecode files (22 MB Radiance + 19 MB optics venv).",
+  "radiance": {
+    "release_name": "Radiance 6.0.3 (2026-11-20)",
+    "release_tag": "rad6R0P3",
+    "prerelease": false,
+    "published_at_utc": "2026-11-20T01:53:34Z",
+    "release_url": "https://github.com/LBNL-ETA/Radiance/releases/tag/rad6R0P3",
+    "asset_name": "Radiance_84f888ec_OSX_arm64.zip",
+    "asset_url": "https://github.com/LBNL-ETA/Radiance/releases/download/rad6R0P3/Radiance_84f888ec_OSX_arm64.zip",
+    "asset_bytes": 8298033,
+    "asset_sha256": "896467d15e3f3d36b83ca0b8f5b4a9cdcf03222b684e2dba16e6a9f8ae1d6e5f",
+    "license": "The Radiance Software License, Version 2.0 (LBNL License.txt at tag rad6R0P3)",
+    "rtrace_version_string": "RADIANCE 6.1a 2026-11-20 LBNL (6.1.84f888ec65)",
+    "version_string_note": "LBNL stable release tag rad6R0P3 (Radiance 6.0.3) is built from commit 84f888ec65 whose internal VERSION banner reports 6.1a.",
+    "installed_footprint_mb": 22,
+    "binary_architecture": "Mach-O 64-bit executable arm64",
+    "dynamic_libraries_otool": [
+      "/usr/lib/libSystem.B.dylib"
+    ],
+    "verified_lib_support_files": [
+      "lib/rayinit.cal",
+      "lib/skybright.cal",
+      "lib/perezlum.cal",
+      "lib/tregsamp.dat"
+    ],
+    "auxiliary_bundle_excluded": true,
+    "binary_sha256": {
+      "oconv": "20250576838b6a9f539951bb494f046ff784359d388dff76714c11d4eddb6494",
+      "rtrace": "5cd516355509cb165e34488811f66a57f9ae8abbb4105103eec50977f76e31ee",
+      "gensky": "7bb4355caffb35b5bd65541d7939ebe4c63a82caac3ecde241046961bf463c4b",
+      "gendaylit": "33b976cd777e8d81effb88651ea8c893e3e5d4495af796589141d106090c264e",
+      "rpict": "e6e0cf5777021d3f73e19b58648e7ad2038d7c9158d7c7ee89105235ff977d7f",
+      "rcalc": "8fefd800dbc561421ba6a5992aafd9eaa7e45aa84d75343357eb7adc03735886",
+      "rfluxmtx": "2192d88aed993612ddcf4450ffbe522c5e306a4330a7d7f38191a5ae225b41ea"
+    }
+  },
+  "python_optics_env": {
+    "lockfile": "experiments/invention-lab/lw-daylight-benchmark/requirements-optics-macos-arm64.lock",
+    "package_count": 16,
+    "compressed_wheels_bytes": 4144559,
+    "installed_footprint_mb_initial": 14,
+    "installed_footprint_mb_post_import": 19,
+    "sdist_allowed": false,
+    "packages": [
+      {
+        "name": "ladybug-core",
+        "version": "0.45.5",
+        "license": "AGPL-3.0",
+        "wheel": "ladybug_core-0.45.5-py3-none-any.whl",
+        "bytes": 282762,
+        "sha256": "8f30c9a8a39fed0a12e5b608991d1ba2e7a9be71afb9bd7b662570c9678e5ea6"
+      },
+      {
+        "name": "ladybug-geometry",
+        "version": "1.35.11",
+        "license": "AGPL-3.0",
+        "wheel": "ladybug_geometry-1.35.11-py3-none-any.whl",
+        "bytes": 207376,
+        "sha256": "804f4b34bc32f97da207ba9a01fd1b5d41d628c53d691a3108253f609b3483f8"
+      },
+      {
+        "name": "ladybug-geometry-polyskel",
+        "version": "1.7.59",
+        "license": "AGPL-3.0",
+        "wheel": "ladybug_geometry_polyskel-1.7.59-py3-none-any.whl",
+        "bytes": 38768,
+        "sha256": "e15f01b80ca98bb6d1247618999578385210d9f3978832180752b702e64499b7"
+      },
+      {
+        "name": "click",
+        "version": "8.3.3",
+        "license": "BSD-3-Clause",
+        "wheel": "click-8.3.3-py3-none-any.whl",
+        "bytes": 110502,
+        "sha256": "a2bf429bb3033c89fa4936ffb35d5cb471e3719e1f3c8a7c3fff0b8314305613"
+      },
+      {
+        "name": "honeybee-core",
+        "version": "1.64.90",
+        "license": "AGPL-3.0",
+        "wheel": "honeybee_core-1.64.90-py3-none-any.whl",
+        "bytes": 198368,
+        "sha256": "0786e157d54196f6a9c3bcb45ccbeb029bb95e7763d2150dfc7a24739e881974"
+      },
+      {
+        "name": "honeybee-radiance",
+        "version": "1.66.311",
+        "license": "AGPL-3.0",
+        "wheel": "honeybee_radiance-1.66.311-py3-none-any.whl",
+        "bytes": 360240,
+        "sha256": "ffd31686065d775177c50db0c66644956cb47bba16549d7dcc73a28a35091a01"
+      },
+      {
+        "name": "honeybee-radiance-command",
+        "version": "1.23.0",
+        "license": "AGPL-3.0",
+        "wheel": "honeybee_radiance_command-1.23.0-py3-none-any.whl",
+        "bytes": 134925,
+        "sha256": "aaa268741636dd809c1fc146bd5771fa12528a0bac2560e8a8323ac40eb0db75"
+      },
+      {
+        "name": "honeybee-radiance-folder",
+        "version": "2.11.17",
+        "license": "MIT",
+        "wheel": "honeybee_radiance_folder-2.11.17-py3-none-any.whl",
+        "bytes": 21954,
+        "sha256": "4e3583247f12059f3914d3dc36506d21188c7d0feb4046b2a4c40a6df8538454"
+      },
+      {
+        "name": "honeybee-schema",
+        "version": "2.4.1",
+        "license": "BSD-3-Clause",
+        "wheel": "honeybee_schema-2.4.1-py3-none-any.whl",
+        "bytes": 88409,
+        "sha256": "9816a9acea8bc0832d81edf7b68e24fce2effaa314d272db384cd376aea76b9c"
+      },
+      {
+        "name": "honeybee-standards",
+        "version": "2.0.7",
+        "license": "GPL-3.0",
+        "wheel": "honeybee_standards-2.0.7-py2.py3-none-any.whl",
+        "bytes": 11109,
+        "sha256": "194245b5bfa8f571c09b3ed8f40ee38b1a71c2c6a03b49701a19ffc3efe54679"
+      },
+      {
+        "name": "pydantic",
+        "version": "2.14.4",
+        "license": "MIT",
+        "wheel": "pydantic-2.14.4-py3-none-any.whl",
+        "bytes": 494865,
+        "sha256": "653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc"
+      },
+      {
+        "name": "pydantic-core",
+        "version": "2.50.5",
+        "license": "MIT",
+        "wheel": "pydantic_core-2.50.5-cp312-cp312-macosx_11_0_arm64.whl",
+        "bytes": 2111013,
+        "sha256": "a9bcf23628860d5a90cacdc188ee3b7d0547a38eb985214f03e7002a6ca0e558"
+      },
+      {
+        "name": "pydantic-openapi-helper",
+        "version": "1.0.5",
+        "license": "MIT",
+        "wheel": "pydantic_openapi_helper-1.0.5-py2.py3-none-any.whl",
+        "bytes": 10396,
+        "sha256": "5cefc7bb5f8ebcc722db63ceb2723e7b32c541048d9959d7815aeade3611ef04"
+      },
+      {
+        "name": "annotated-types",
+        "version": "0.8.0",
+        "license": "MIT",
+        "wheel": "annotated_types-0.8.0-py3-none-any.whl",
+        "bytes": 13427,
+        "sha256": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0"
+      },
+      {
+        "name": "typing-extensions",
+        "version": "4.16.0",
+        "license": "PSF-2.0",
+        "wheel": "typing_extensions-4.16.0-py3-none-any.whl",
+        "bytes": 45571,
+        "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"
+      },
+      {
+        "name": "typing-inspection",
+        "version": "0.4.5",
+        "license": "MIT",
+        "wheel": "typing_inspection-0.4.5-py3-none-any.whl",
+        "bytes": 14874,
+        "sha256": "bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39"
+      }
+    ]
+  },
+  "licensing_boundary": "Private local execution of unmodified AGPL-3.0 / GPL-3.0 Python packages and Radiance Software License 2.0 binaries. No third-party wheels, binaries, or library source are committed into Git or deployed to public previews."
+}

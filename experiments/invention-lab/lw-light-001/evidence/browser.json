@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "id": "LW-LIGHT-001",
+  "passed": true,
+  "chromium": "159.0.8154.6",
+  "cases": [
+    {
+      "profile": "desktop",
+      "passed": true,
+      "components": 51,
+      "verified_step_poses_checked": [
+        0,
+        25,
+        60
+      ],
+      "oblique_azimuth_checked": true,
+      "stale_pose_indicator_checked": true,
+      "non_incident_controls_checked": [
+        "night",
+        "behind",
+        "grazing"
+      ],
+      "browser_errors": 0
+    },
+    {
+      "profile": "mobile-emulation",
+      "passed": true,
+      "components": 51,
+      "verified_step_poses_checked": [
+        0,
+        25,
+        60
+      ],
+      "oblique_azimuth_checked": true,
+      "stale_pose_indicator_checked": true,
+      "non_incident_controls_checked": [
+        "night",
+        "behind",
+        "grazing"
+      ],
+      "browser_errors": 0
+    }
+  ],
+  "preview_package": {
+    "file_count": 12,
+    "total_bytes": 4290839,
+    "max_file": "frozen/shade_full.glb",
+    "max_file_bytes": 3391372,
+    "cloudflare_25mib_limit_ok": true,
+    "clean_dir_served": true,
+    "subpath_mount_verified": "/lw-light-001/"
+  },
+  "negative_controls": [
+    {
+      "name": "tampered data/results.json",
+      "passed": true
+    },
+    {
+      "name": "tampered data/manifest.json",
+      "passed": true
+    },
+    {
+      "name": "tampered frozen/shade_full.glb",
+      "passed": true
+    }
+  ],
+  "mobile_is_emulation": true
+}

@@ -1,0 +1,23 @@
+{
+  "cadence_minutes": 5,
+  "date_ids": [
+    "mar21",
+    "jun21",
+    "dec21"
+  ],
+  "ephemeris_bundle_id": "lw-daylight-001-ephemeris-221c93ba9ebed9c7",
+  "id": "LW-DAYLIGHT-001-EPHEMERIS",
+  "ladybug_core_version": "0.45.5",
+  "noon_crosscheck_passed": true,
+  "outputs": {
+    "solar_ephemeris.json": {
+      "bytes": 369327,
+      "sha256": "494de867b5947f15fe4d856c5bf2421bf7430a6b6f35de9448ddca29c11b1fc2"
+    }
+  },
+  "reference_results_bundle_id": "lw-daylight-001-0d6c7a24871a1269",
+  "reference_results_sha256": "5ec7304a9b2c04c94e655990fbf22606dfa352a3a251e1203acb9054d5644d3b",
+  "scenario_sha256": "47f42189f7a713fe5ff66652e314ecc52460e386575c81784f10b537f5447cae",
+  "schema_version": 1,
+  "status": "PASS"
+}

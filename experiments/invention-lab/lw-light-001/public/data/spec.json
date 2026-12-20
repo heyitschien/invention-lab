@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "id": "LW-LIGHT-001",
+  "milestone": "M1",
+  "title": "Living Window Direct-Beam Geometric Optics Study",
+  "question": "How much of a direct solar beam incident on the Living Window glazing aperture is geometrically blocked as slat angle and sun direction vary?",
+  "source_provenance": {
+    "repository": "heyitschien/threejs-experiment-animations",
+    "base_commit": "b1a2d6c79b5a74db34a0f0212d9888db55037448",
+    "roadmap_pr": 32,
+    "roadmap_commit": "7243e4356a8e4a5591217050559c53c05a4ddbeb",
+    "cad_source_experiment": "experiments/invention-lab/lw-shade-002",
+    "cad_manifest_sha256": "67c5c08922d874c30acd82d5492451cd5bdbec26966eac65560195e7942503db",
+    "cad_spec_sha256": "f77981fbd8ecc4da8ab254ff2e63371d03313ae4feb885f8a9ba6fafdc4193f2",
+    "cad_json_sha256": "88cffa9bad2659dcb3ebe1a8290ed8f37e60e6e3ec813c2adb077be4041fc475",
+    "glb_sha256": "35ade8f96658194da73e0feeb15bdc965d0b34c527546013e43f4f5d9a53b86f",
+    "step_poses": {
+      "0": {
+        "file": "experiments/invention-lab/lw-shade-002/public/assets/pose_000.step",
+        "sha256": "59a9d30231ac870574faec2535c55cc7f7aa0e4a6e12063c9a1198a8a22e8c62"
+      },
+      "25": {
+        "file": "experiments/invention-lab/lw-shade-002/public/assets/nominal_025.step",
+        "sha256": "3edc70ff428277844b7dafda050af087f9732d8bfc0e8e0657d389f6470dc499"
+      },
+      "60": {
+        "file": "experiments/invention-lab/lw-shade-002/public/assets/pose_060.step",
+        "sha256": "603a580b526a2349c9a8e618c77ae344650a5de96d54a0c9864586ccbf8e5be4"
+      }
+    }
+  },
+  "units": "mm",
+  "coordinate_convention": {
+    "frame": "Right-handed CAD: +X width (0..1200 mm), +Y depth (+Y indoors, -Y outdoors), +Z vertical up (0..1500 mm)",
+    "slat_rotation": "-theta about +X centered at (Y=-98 mm, Z=z_i), so indoor edge drops (-sin(theta)) and slat chord slope is dz/dy = -tan(theta)",
+    "slat_limits_deg": [0, 60],
+    "solar_elevation_alpha_deg": "Angle above horizontal (+Z); incoming beam dz/dy = -tan(alpha) for normal-horizontal incidence (gamma=0)",
+    "solar_relative_azimuth_gamma_deg": "Horizontal angle measured from outward window normal (-Y) toward +X; incident strictly when -90 < gamma < +90 and 0 <= alpha < 90",
+    "sun_vector_toward_sun": "[cos(alpha)*sin(gamma), -cos(alpha)*cos(gamma), sin(alpha)]",
+    "beam_propagation_vector": "[-cos(alpha)*sin(gamma), cos(alpha)*cos(gamma), -sin(alpha)]",
+    "profile_angle_formula": "atan(tan(alpha) / cos(gamma))",
+    "cad_to_glb": "[X, Z, -Y] / 1000 (m)"
+  },
+  "periodic_fixture": {
+    "chord_mm": 60.0,
+    "thickness_mm": 4.0,
+    "pitch_mm": 80.0,
+    "formula": "min(1, (c * abs(sin(alpha_p - theta)) + t * abs(cos(alpha_p - theta))) / (p * cos(alpha_p)))",
+    "domain": "0 <= alpha_p < 90 deg, 0 <= theta <= 60 deg"
+  },
+  "finite_aperture": {
+    "definition": "Outer face of window.glazing_outer (the unobstructed daylight glazing envelope before glazing-stop bite)",
+    "plane_y_mm": -12.0,
+    "x_range_mm": [60.0, 1140.0],
+    "z_range_mm": [220.0, 1280.0],
+    "width_mm": 1080.0,
+    "height_mm": 1060.0,
+    "gross_area_mm2": 1144800.0,
+    "gross_area_m2": 1.1448,
+    "slat_count": 13,
+    "slat_x_range_mm": [62.0, 1138.0],
+    "slat_pivot_y_mm": -98.0,
+    "slat_z_mm": [270.0, 350.0, 430.0, 510.0, 590.0, 670.0, 750.0, 830.0, 910.0, 990.0, 1070.0, 1150.0, 1230.0],
+    "endplay_gap_each_side_mm": 2.0,
+    "frame_exterior_y_mm": -50.0,
+    "frame_reveal_depth_mm": 38.0,
+    "slat_pivot_to_outer_glass_mm": 86.0,
+    "interior_periodic_band_x_mm": [100.0, 1100.0],
+    "excluded_transparent_parts": [
+      "window.glazing_outer",
+      "window.glazing_inner",
+      "window.glazing_spacer"
+    ],
+    "obstacle_sets": {
+      "finite_slats_only": "13 shade.slat_rotor_01..13 solids from frozen STEPCAF pose; no-slat baseline is 0.0% blocked on identical aperture",
+      "finite_full_window": "All 48 opaque non-glazing CAD solids (frame, timber trim, vents/canopies, supports, mounts, stops, slats, coupler, handle, washers)",
+      "finite_window_slats_removed": "Same 35 opaque non-glazing CAD solids with all 13 shade.slat_rotor_* removed",
+      "finite_frame_vents_only": "Window frame, timber trim, and upper/lower vent modules only (no shade hardware or slats)"
+    }
+  },
+  "acceptance": {
+    "periodic_formula_vs_ray_max_pp": 1.0,
+    "periodic_ray_convergence_levels": [64, 256, 1024, 4096],
+    "periodic_ray_convergence_max_delta_pp": 0.25,
+    "finite_cad_sweep_grid": [271, 523],
+    "finite_cad_convergence_grids": [[71, 131], [137, 263], [271, 523], [541, 1061]],
+    "finite_cad_convergence_max_delta_pp": 0.5,
+    "finite_cad_grid_note": "Prime non-commensurate cell counts avoid coherent periodic phase aliasing with the 80 mm slat pitch",
+    "tessellation_linear_deflection_mm": 0.25,
+    "tessellation_sensitivity_deflection_mm": 0.10,
+    "tessellation_sensitivity_max_delta_pp": 0.15,
+    "interior_band_vs_periodic_max_pp": 1.0,
+    "no_slat_control_max_blocked_pp": 0.0,
+    "wrong_sign_min_discrepancy_pp": 50.0,
+    "step_pose_matrix_tol": 1e-6,
+    "rejected_slat_angles_deg": [-1.0, 61.0, 90.0]
+  },
+  "reuse_decision": {
+    "finite_3d_intersection": "Adopt locked VTK 9.6.2 vtkStaticCellLocator over OCCT 7.9.3.1 STEPCAF tessellation (zero new dependencies, no custom general ray engine)",
+    "periodic_2d_oracle": "Build narrow 2D oriented-rectangle slab intersection in locked NumPy 2.5.5 solely as independent cross-check against closed-form periodic formula"
+  },
+  "claims": {
+    "geometric_direct_beam_only": true,
+    "finite_cad_step_derived": true,
+    "periodic_and_finite_distinguished": true,
+    "lux_or_illuminance_claims": false,
+    "diffuse_sky_or_interreflection_claims": false,
+    "thermal_shgc_or_energy_claims": false,
+    "airflow_or_cfd_claims": false,
+    "physical_measurement_validation": false
+  }
+}

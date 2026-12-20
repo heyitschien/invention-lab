@@ -1,0 +1,5840 @@
+{
+  "bundle_id": "lw-daylight-001-0d6c7a24871a1269",
+  "coordinate_contract": {
+    "cad_to_room_transform": {
+      "formula": "[X_cad*0.001 - 0.60, Y_cad*0.001, Z_cad*0.001 + 0.60]",
+      "units_scale_mm_to_m": 0.001,
+      "x_offset_m": -0.6,
+      "y_offset_m": 0.0,
+      "z_offset_m": 0.6
+    },
+    "optical_frame": "Right-handed meters: +X East (room width -2.0..+2.0 m), +Y North/Indoors (room depth 0.0..5.0 m), -Y South/Outdoors (window exterior normal), +Z Up (room height 0.0..2.7 m)",
+    "room_to_threejs_viewer": {
+      "formula": "[X_room, Z_room, -Y_room]",
+      "note": "LW-SHADE-002 shade_full.glb already maps CAD [X,Y,Z] mm -> Three.js [X,Z,-Y]/1000 m with origin at CAD (0,0,0); translating GLB by (-0.60, +0.60, 0.0) in Three.js places frame bottom at Z_room=0.60 m centered on Y_room=0.0 south wall.",
+      "shade_full_glb_position_threejs_m": [
+        -0.6,
+        0.6,
+        0.0
+      ],
+      "units": "m"
+    }
+  },
+  "id": "LW-DAYLIGHT-001",
+  "material_assumptions": {
+    "ceiling_reflectance": 0.8,
+    "explicit_disclaimer": "Preliminary neutral diffuse modeling assumptions, NOT measured architectural product or BSDF properties.",
+    "floor_reflectance": 0.2,
+    "frame_hardware_reflectance": 0.2,
+    "glazing_visible_transmittance": 0.7,
+    "ground_reflectance": 0.2,
+    "roughness": 0.0,
+    "slat_reflectance": 0.5,
+    "specularity": 0.0,
+    "wall_reflectance": 0.5
+  },
+  "room_bounds_optical_m": {
+    "dimensions_xyz_m": [
+      4.0,
+      5.0,
+      2.7
+    ],
+    "x": [
+      -2.0,
+      2.0
+    ],
+    "y": [
+      0.0,
+      5.0
+    ],
+    "z": [
+      0.0,
+      2.7
+    ]
+  },
+  "room_bounds_threejs_m": {
+    "x": [
+      -2.0,
+      2.0
+    ],
+    "y": [
+      0.0,
+      2.7
+    ],
+    "z": [
+      -5.0,
+      -0.0
+    ]
+  },
+  "scenario_sha256": "47f42189f7a713fe5ff66652e314ecc52460e386575c81784f10b537f5447cae",
+  "schema_version": 1,
+  "sensor_grid": {
+    "sensors": [
+      {
+        "ix": 0,
+        "iy": 0,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.75,
+          0.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.75,
+          0.8,
+          -0.25
+        ],
+        "sensor_id": "wp_001"
+      },
+      {
+        "ix": 1,
+        "iy": 0,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.5,
+          0.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.5,
+          0.8,
+          -0.25
+        ],
+        "sensor_id": "wp_002"
+      },
+      {
+        "ix": 2,
+        "iy": 0,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.25,
+          0.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.25,
+          0.8,
+          -0.25
+        ],
+        "sensor_id": "wp_003"
+      },
+      {
+        "ix": 3,
+        "iy": 0,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.0,
+          0.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.0,
+          0.8,
+          -0.25
+        ],
+        "sensor_id": "wp_004"
+      },
+      {
+        "ix": 4,
+        "iy": 0,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -0.75,
+          0.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          -0.75,
+          0.8,
+          -0.25
+        ],
+        "sensor_id": "wp_005"
+      },
+      {
+        "ix": 5,
+        "iy": 0,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -0.5,
+          0.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          -0.5,
+          0.8,
+          -0.25
+        ],
+        "sensor_id": "wp_006"
+      },
+      {
+        "ix": 6,
+        "iy": 0,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -0.25,
+          0.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          -0.25,
+          0.8,
+          -0.25
+        ],
+        "sensor_id": "wp_007"
+      },
+      {
+        "ix": 7,
+        "iy": 0,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.0,
+          0.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.0,
+          0.8,
+          -0.25
+        ],
+        "sensor_id": "wp_008"
+      },
+      {
+        "ix": 8,
+        "iy": 0,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.25,
+          0.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.25,
+          0.8,
+          -0.25
+        ],
+        "sensor_id": "wp_009"
+      },
+      {
+        "ix": 9,
+        "iy": 0,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.5,
+          0.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.5,
+          0.8,
+          -0.25
+        ],
+        "sensor_id": "wp_010"
+      },
+      {
+        "ix": 10,
+        "iy": 0,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.75,
+          0.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.75,
+          0.8,
+          -0.25
+        ],
+        "sensor_id": "wp_011"
+      },
+      {
+        "ix": 11,
+        "iy": 0,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.0,
+          0.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.0,
+          0.8,
+          -0.25
+        ],
+        "sensor_id": "wp_012"
+      },
+      {
+        "ix": 12,
+        "iy": 0,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.25,
+          0.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.25,
+          0.8,
+          -0.25
+        ],
+        "sensor_id": "wp_013"
+      },
+      {
+        "ix": 13,
+        "iy": 0,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.5,
+          0.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.5,
+          0.8,
+          -0.25
+        ],
+        "sensor_id": "wp_014"
+      },
+      {
+        "ix": 14,
+        "iy": 0,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.75,
+          0.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.75,
+          0.8,
+          -0.25
+        ],
+        "sensor_id": "wp_015"
+      },
+      {
+        "ix": 0,
+        "iy": 1,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.75,
+          0.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.75,
+          0.8,
+          -0.5
+        ],
+        "sensor_id": "wp_016"
+      },
+      {
+        "ix": 1,
+        "iy": 1,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.5,
+          0.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.5,
+          0.8,
+          -0.5
+        ],
+        "sensor_id": "wp_017"
+      },
+      {
+        "ix": 2,
+        "iy": 1,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.25,
+          0.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.25,
+          0.8,
+          -0.5
+        ],
+        "sensor_id": "wp_018"
+      },
+      {
+        "ix": 3,
+        "iy": 1,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.0,
+          0.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.0,
+          0.8,
+          -0.5
+        ],
+        "sensor_id": "wp_019"
+      },
+      {
+        "ix": 4,
+        "iy": 1,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -0.75,
+          0.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          -0.75,
+          0.8,
+          -0.5
+        ],
+        "sensor_id": "wp_020"
+      },
+      {
+        "ix": 5,
+        "iy": 1,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -0.5,
+          0.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          -0.5,
+          0.8,
+          -0.5
+        ],
+        "sensor_id": "wp_021"
+      },
+      {
+        "ix": 6,
+        "iy": 1,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -0.25,
+          0.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          -0.25,
+          0.8,
+          -0.5
+        ],
+        "sensor_id": "wp_022"
+      },
+      {
+        "ix": 7,
+        "iy": 1,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.0,
+          0.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.0,
+          0.8,
+          -0.5
+        ],
+        "sensor_id": "wp_023"
+      },
+      {
+        "ix": 8,
+        "iy": 1,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.25,
+          0.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.25,
+          0.8,
+          -0.5
+        ],
+        "sensor_id": "wp_024"
+      },
+      {
+        "ix": 9,
+        "iy": 1,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.5,
+          0.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.5,
+          0.8,
+          -0.5
+        ],
+        "sensor_id": "wp_025"
+      },
+      {
+        "ix": 10,
+        "iy": 1,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.75,
+          0.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.75,
+          0.8,
+          -0.5
+        ],
+        "sensor_id": "wp_026"
+      },
+      {
+        "ix": 11,
+        "iy": 1,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.0,
+          0.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.0,
+          0.8,
+          -0.5
+        ],
+        "sensor_id": "wp_027"
+      },
+      {
+        "ix": 12,
+        "iy": 1,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.25,
+          0.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.25,
+          0.8,
+          -0.5
+        ],
+        "sensor_id": "wp_028"
+      },
+      {
+        "ix": 13,
+        "iy": 1,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.5,
+          0.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.5,
+          0.8,
+          -0.5
+        ],
+        "sensor_id": "wp_029"
+      },
+      {
+        "ix": 14,
+        "iy": 1,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.75,
+          0.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.75,
+          0.8,
+          -0.5
+        ],
+        "sensor_id": "wp_030"
+      },
+      {
+        "ix": 0,
+        "iy": 2,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.75,
+          0.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.75,
+          0.8,
+          -0.75
+        ],
+        "sensor_id": "wp_031"
+      },
+      {
+        "ix": 1,
+        "iy": 2,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.5,
+          0.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.5,
+          0.8,
+          -0.75
+        ],
+        "sensor_id": "wp_032"
+      },
+      {
+        "ix": 2,
+        "iy": 2,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.25,
+          0.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.25,
+          0.8,
+          -0.75
+        ],
+        "sensor_id": "wp_033"
+      },
+      {
+        "ix": 3,
+        "iy": 2,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.0,
+          0.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.0,
+          0.8,
+          -0.75
+        ],
+        "sensor_id": "wp_034"
+      },
+      {
+        "ix": 4,
+        "iy": 2,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -0.75,
+          0.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          -0.75,
+          0.8,
+          -0.75
+        ],
+        "sensor_id": "wp_035"
+      },
+      {
+        "ix": 5,
+        "iy": 2,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -0.5,
+          0.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          -0.5,
+          0.8,
+          -0.75
+        ],
+        "sensor_id": "wp_036"
+      },
+      {
+        "ix": 6,
+        "iy": 2,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -0.25,
+          0.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          -0.25,
+          0.8,
+          -0.75
+        ],
+        "sensor_id": "wp_037"
+      },
+      {
+        "ix": 7,
+        "iy": 2,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.0,
+          0.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.0,
+          0.8,
+          -0.75
+        ],
+        "sensor_id": "wp_038"
+      },
+      {
+        "ix": 8,
+        "iy": 2,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.25,
+          0.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.25,
+          0.8,
+          -0.75
+        ],
+        "sensor_id": "wp_039"
+      },
+      {
+        "ix": 9,
+        "iy": 2,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.5,
+          0.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.5,
+          0.8,
+          -0.75
+        ],
+        "sensor_id": "wp_040"
+      },
+      {
+        "ix": 10,
+        "iy": 2,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.75,
+          0.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.75,
+          0.8,
+          -0.75
+        ],
+        "sensor_id": "wp_041"
+      },
+      {
+        "ix": 11,
+        "iy": 2,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.0,
+          0.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.0,
+          0.8,
+          -0.75
+        ],
+        "sensor_id": "wp_042"
+      },
+      {
+        "ix": 12,
+        "iy": 2,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.25,
+          0.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.25,
+          0.8,
+          -0.75
+        ],
+        "sensor_id": "wp_043"
+      },
+      {
+        "ix": 13,
+        "iy": 2,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.5,
+          0.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.5,
+          0.8,
+          -0.75
+        ],
+        "sensor_id": "wp_044"
+      },
+      {
+        "ix": 14,
+        "iy": 2,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.75,
+          0.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.75,
+          0.8,
+          -0.75
+        ],
+        "sensor_id": "wp_045"
+      },
+      {
+        "ix": 0,
+        "iy": 3,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.75,
+          1.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.75,
+          0.8,
+          -1.0
+        ],
+        "sensor_id": "wp_046"
+      },
+      {
+        "ix": 1,
+        "iy": 3,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.5,
+          1.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.5,
+          0.8,
+          -1.0
+        ],
+        "sensor_id": "wp_047"
+      },
+      {
+        "ix": 2,
+        "iy": 3,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.25,
+          1.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.25,
+          0.8,
+          -1.0
+        ],
+        "sensor_id": "wp_048"
+      },
+      {
+        "ix": 3,
+        "iy": 3,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.0,
+          1.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.0,
+          0.8,
+          -1.0
+        ],
+        "sensor_id": "wp_049"
+      },
+      {
+        "ix": 4,
+        "iy": 3,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -0.75,
+          1.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          -0.75,
+          0.8,
+          -1.0
+        ],
+        "sensor_id": "wp_050"
+      },
+      {
+        "ix": 5,
+        "iy": 3,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -0.5,
+          1.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          -0.5,
+          0.8,
+          -1.0
+        ],
+        "sensor_id": "wp_051"
+      },
+      {
+        "ix": 6,
+        "iy": 3,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -0.25,
+          1.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          -0.25,
+          0.8,
+          -1.0
+        ],
+        "sensor_id": "wp_052"
+      },
+      {
+        "ix": 7,
+        "iy": 3,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.0,
+          1.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.0,
+          0.8,
+          -1.0
+        ],
+        "sensor_id": "wp_053"
+      },
+      {
+        "ix": 8,
+        "iy": 3,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.25,
+          1.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.25,
+          0.8,
+          -1.0
+        ],
+        "sensor_id": "wp_054"
+      },
+      {
+        "ix": 9,
+        "iy": 3,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.5,
+          1.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.5,
+          0.8,
+          -1.0
+        ],
+        "sensor_id": "wp_055"
+      },
+      {
+        "ix": 10,
+        "iy": 3,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.75,
+          1.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.75,
+          0.8,
+          -1.0
+        ],
+        "sensor_id": "wp_056"
+      },
+      {
+        "ix": 11,
+        "iy": 3,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.0,
+          1.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.0,
+          0.8,
+          -1.0
+        ],
+        "sensor_id": "wp_057"
+      },
+      {
+        "ix": 12,
+        "iy": 3,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.25,
+          1.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.25,
+          0.8,
+          -1.0
+        ],
+        "sensor_id": "wp_058"
+      },
+      {
+        "ix": 13,
+        "iy": 3,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.5,
+          1.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.5,
+          0.8,
+          -1.0
+        ],
+        "sensor_id": "wp_059"
+      },
+      {
+        "ix": 14,
+        "iy": 3,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.75,
+          1.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.75,
+          0.8,
+          -1.0
+        ],
+        "sensor_id": "wp_060"
+      },
+      {
+        "ix": 0,
+        "iy": 4,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.75,
+          1.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.75,
+          0.8,
+          -1.25
+        ],
+        "sensor_id": "wp_061"
+      },
+      {
+        "ix": 1,
+        "iy": 4,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.5,
+          1.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.5,
+          0.8,
+          -1.25
+        ],
+        "sensor_id": "wp_062"
+      },
+      {
+        "ix": 2,
+        "iy": 4,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.25,
+          1.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.25,
+          0.8,
+          -1.25
+        ],
+        "sensor_id": "wp_063"
+      },
+      {
+        "ix": 3,
+        "iy": 4,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.0,
+          1.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.0,
+          0.8,
+          -1.25
+        ],
+        "sensor_id": "wp_064"
+      },
+      {
+        "ix": 4,
+        "iy": 4,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -0.75,
+          1.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          -0.75,
+          0.8,
+          -1.25
+        ],
+        "sensor_id": "wp_065"
+      },
+      {
+        "ix": 5,
+        "iy": 4,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -0.5,
+          1.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          -0.5,
+          0.8,
+          -1.25
+        ],
+        "sensor_id": "wp_066"
+      },
+      {
+        "ix": 6,
+        "iy": 4,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -0.25,
+          1.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          -0.25,
+          0.8,
+          -1.25
+        ],
+        "sensor_id": "wp_067"
+      },
+      {
+        "ix": 7,
+        "iy": 4,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.0,
+          1.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.0,
+          0.8,
+          -1.25
+        ],
+        "sensor_id": "wp_068"
+      },
+      {
+        "ix": 8,
+        "iy": 4,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.25,
+          1.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.25,
+          0.8,
+          -1.25
+        ],
+        "sensor_id": "wp_069"
+      },
+      {
+        "ix": 9,
+        "iy": 4,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.5,
+          1.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.5,
+          0.8,
+          -1.25
+        ],
+        "sensor_id": "wp_070"
+      },
+      {
+        "ix": 10,
+        "iy": 4,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.75,
+          1.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.75,
+          0.8,
+          -1.25
+        ],
+        "sensor_id": "wp_071"
+      },
+      {
+        "ix": 11,
+        "iy": 4,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.0,
+          1.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.0,
+          0.8,
+          -1.25
+        ],
+        "sensor_id": "wp_072"
+      },
+      {
+        "ix": 12,
+        "iy": 4,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.25,
+          1.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.25,
+          0.8,
+          -1.25
+        ],
+        "sensor_id": "wp_073"
+      },
+      {
+        "ix": 13,
+        "iy": 4,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.5,
+          1.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.5,
+          0.8,
+          -1.25
+        ],
+        "sensor_id": "wp_074"
+      },
+      {
+        "ix": 14,
+        "iy": 4,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.75,
+          1.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.75,
+          0.8,
+          -1.25
+        ],
+        "sensor_id": "wp_075"
+      },
+      {
+        "ix": 0,
+        "iy": 5,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.75,
+          1.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.75,
+          0.8,
+          -1.5
+        ],
+        "sensor_id": "wp_076"
+      },
+      {
+        "ix": 1,
+        "iy": 5,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.5,
+          1.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.5,
+          0.8,
+          -1.5
+        ],
+        "sensor_id": "wp_077"
+      },
+      {
+        "ix": 2,
+        "iy": 5,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.25,
+          1.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.25,
+          0.8,
+          -1.5
+        ],
+        "sensor_id": "wp_078"
+      },
+      {
+        "ix": 3,
+        "iy": 5,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.0,
+          1.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.0,
+          0.8,
+          -1.5
+        ],
+        "sensor_id": "wp_079"
+      },
+      {
+        "ix": 4,
+        "iy": 5,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -0.75,
+          1.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          -0.75,
+          0.8,
+          -1.5
+        ],
+        "sensor_id": "wp_080"
+      },
+      {
+        "ix": 5,
+        "iy": 5,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -0.5,
+          1.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          -0.5,
+          0.8,
+          -1.5
+        ],
+        "sensor_id": "wp_081"
+      },
+      {
+        "ix": 6,
+        "iy": 5,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -0.25,
+          1.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          -0.25,
+          0.8,
+          -1.5
+        ],
+        "sensor_id": "wp_082"
+      },
+      {
+        "ix": 7,
+        "iy": 5,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.0,
+          1.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.0,
+          0.8,
+          -1.5
+        ],
+        "sensor_id": "wp_083"
+      },
+      {
+        "ix": 8,
+        "iy": 5,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.25,
+          1.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.25,
+          0.8,
+          -1.5
+        ],
+        "sensor_id": "wp_084"
+      },
+      {
+        "ix": 9,
+        "iy": 5,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.5,
+          1.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.5,
+          0.8,
+          -1.5
+        ],
+        "sensor_id": "wp_085"
+      },
+      {
+        "ix": 10,
+        "iy": 5,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.75,
+          1.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.75,
+          0.8,
+          -1.5
+        ],
+        "sensor_id": "wp_086"
+      },
+      {
+        "ix": 11,
+        "iy": 5,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.0,
+          1.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.0,
+          0.8,
+          -1.5
+        ],
+        "sensor_id": "wp_087"
+      },
+      {
+        "ix": 12,
+        "iy": 5,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.25,
+          1.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.25,
+          0.8,
+          -1.5
+        ],
+        "sensor_id": "wp_088"
+      },
+      {
+        "ix": 13,
+        "iy": 5,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.5,
+          1.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.5,
+          0.8,
+          -1.5
+        ],
+        "sensor_id": "wp_089"
+      },
+      {
+        "ix": 14,
+        "iy": 5,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.75,
+          1.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.75,
+          0.8,
+          -1.5
+        ],
+        "sensor_id": "wp_090"
+      },
+      {
+        "ix": 0,
+        "iy": 6,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.75,
+          1.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.75,
+          0.8,
+          -1.75
+        ],
+        "sensor_id": "wp_091"
+      },
+      {
+        "ix": 1,
+        "iy": 6,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.5,
+          1.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.5,
+          0.8,
+          -1.75
+        ],
+        "sensor_id": "wp_092"
+      },
+      {
+        "ix": 2,
+        "iy": 6,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.25,
+          1.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.25,
+          0.8,
+          -1.75
+        ],
+        "sensor_id": "wp_093"
+      },
+      {
+        "ix": 3,
+        "iy": 6,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.0,
+          1.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.0,
+          0.8,
+          -1.75
+        ],
+        "sensor_id": "wp_094"
+      },
+      {
+        "ix": 4,
+        "iy": 6,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -0.75,
+          1.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          -0.75,
+          0.8,
+          -1.75
+        ],
+        "sensor_id": "wp_095"
+      },
+      {
+        "ix": 5,
+        "iy": 6,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -0.5,
+          1.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          -0.5,
+          0.8,
+          -1.75
+        ],
+        "sensor_id": "wp_096"
+      },
+      {
+        "ix": 6,
+        "iy": 6,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -0.25,
+          1.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          -0.25,
+          0.8,
+          -1.75
+        ],
+        "sensor_id": "wp_097"
+      },
+      {
+        "ix": 7,
+        "iy": 6,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.0,
+          1.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.0,
+          0.8,
+          -1.75
+        ],
+        "sensor_id": "wp_098"
+      },
+      {
+        "ix": 8,
+        "iy": 6,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.25,
+          1.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.25,
+          0.8,
+          -1.75
+        ],
+        "sensor_id": "wp_099"
+      },
+      {
+        "ix": 9,
+        "iy": 6,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.5,
+          1.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.5,
+          0.8,
+          -1.75
+        ],
+        "sensor_id": "wp_100"
+      },
+      {
+        "ix": 10,
+        "iy": 6,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.75,
+          1.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.75,
+          0.8,
+          -1.75
+        ],
+        "sensor_id": "wp_101"
+      },
+      {
+        "ix": 11,
+        "iy": 6,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.0,
+          1.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.0,
+          0.8,
+          -1.75
+        ],
+        "sensor_id": "wp_102"
+      },
+      {
+        "ix": 12,
+        "iy": 6,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.25,
+          1.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.25,
+          0.8,
+          -1.75
+        ],
+        "sensor_id": "wp_103"
+      },
+      {
+        "ix": 13,
+        "iy": 6,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.5,
+          1.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.5,
+          0.8,
+          -1.75
+        ],
+        "sensor_id": "wp_104"
+      },
+      {
+        "ix": 14,
+        "iy": 6,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.75,
+          1.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.75,
+          0.8,
+          -1.75
+        ],
+        "sensor_id": "wp_105"
+      },
+      {
+        "ix": 0,
+        "iy": 7,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.75,
+          2.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.75,
+          0.8,
+          -2.0
+        ],
+        "sensor_id": "wp_106"
+      },
+      {
+        "ix": 1,
+        "iy": 7,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.5,
+          2.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.5,
+          0.8,
+          -2.0
+        ],
+        "sensor_id": "wp_107"
+      },
+      {
+        "ix": 2,
+        "iy": 7,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.25,
+          2.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.25,
+          0.8,
+          -2.0
+        ],
+        "sensor_id": "wp_108"
+      },
+      {
+        "ix": 3,
+        "iy": 7,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.0,
+          2.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.0,
+          0.8,
+          -2.0
+        ],
+        "sensor_id": "wp_109"
+      },
+      {
+        "ix": 4,
+        "iy": 7,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -0.75,
+          2.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          -0.75,
+          0.8,
+          -2.0
+        ],
+        "sensor_id": "wp_110"
+      },
+      {
+        "ix": 5,
+        "iy": 7,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -0.5,
+          2.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          -0.5,
+          0.8,
+          -2.0
+        ],
+        "sensor_id": "wp_111"
+      },
+      {
+        "ix": 6,
+        "iy": 7,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -0.25,
+          2.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          -0.25,
+          0.8,
+          -2.0
+        ],
+        "sensor_id": "wp_112"
+      },
+      {
+        "ix": 7,
+        "iy": 7,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.0,
+          2.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.0,
+          0.8,
+          -2.0
+        ],
+        "sensor_id": "wp_113"
+      },
+      {
+        "ix": 8,
+        "iy": 7,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.25,
+          2.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.25,
+          0.8,
+          -2.0
+        ],
+        "sensor_id": "wp_114"
+      },
+      {
+        "ix": 9,
+        "iy": 7,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.5,
+          2.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.5,
+          0.8,
+          -2.0
+        ],
+        "sensor_id": "wp_115"
+      },
+      {
+        "ix": 10,
+        "iy": 7,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.75,
+          2.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.75,
+          0.8,
+          -2.0
+        ],
+        "sensor_id": "wp_116"
+      },
+      {
+        "ix": 11,
+        "iy": 7,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.0,
+          2.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.0,
+          0.8,
+          -2.0
+        ],
+        "sensor_id": "wp_117"
+      },
+      {
+        "ix": 12,
+        "iy": 7,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.25,
+          2.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.25,
+          0.8,
+          -2.0
+        ],
+        "sensor_id": "wp_118"
+      },
+      {
+        "ix": 13,
+        "iy": 7,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.5,
+          2.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.5,
+          0.8,
+          -2.0
+        ],
+        "sensor_id": "wp_119"
+      },
+      {
+        "ix": 14,
+        "iy": 7,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.75,
+          2.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.75,
+          0.8,
+          -2.0
+        ],
+        "sensor_id": "wp_120"
+      },
+      {
+        "ix": 0,
+        "iy": 8,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.75,
+          2.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.75,
+          0.8,
+          -2.25
+        ],
+        "sensor_id": "wp_121"
+      },
+      {
+        "ix": 1,
+        "iy": 8,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.5,
+          2.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.5,
+          0.8,
+          -2.25
+        ],
+        "sensor_id": "wp_122"
+      },
+      {
+        "ix": 2,
+        "iy": 8,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.25,
+          2.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.25,
+          0.8,
+          -2.25
+        ],
+        "sensor_id": "wp_123"
+      },
+      {
+        "ix": 3,
+        "iy": 8,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.0,
+          2.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.0,
+          0.8,
+          -2.25
+        ],
+        "sensor_id": "wp_124"
+      },
+      {
+        "ix": 4,
+        "iy": 8,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -0.75,
+          2.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          -0.75,
+          0.8,
+          -2.25
+        ],
+        "sensor_id": "wp_125"
+      },
+      {
+        "ix": 5,
+        "iy": 8,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -0.5,
+          2.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          -0.5,
+          0.8,
+          -2.25
+        ],
+        "sensor_id": "wp_126"
+      },
+      {
+        "ix": 6,
+        "iy": 8,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -0.25,
+          2.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          -0.25,
+          0.8,
+          -2.25
+        ],
+        "sensor_id": "wp_127"
+      },
+      {
+        "ix": 7,
+        "iy": 8,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.0,
+          2.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.0,
+          0.8,
+          -2.25
+        ],
+        "sensor_id": "wp_128"
+      },
+      {
+        "ix": 8,
+        "iy": 8,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.25,
+          2.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.25,
+          0.8,
+          -2.25
+        ],
+        "sensor_id": "wp_129"
+      },
+      {
+        "ix": 9,
+        "iy": 8,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.5,
+          2.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.5,
+          0.8,
+          -2.25
+        ],
+        "sensor_id": "wp_130"
+      },
+      {
+        "ix": 10,
+        "iy": 8,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.75,
+          2.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.75,
+          0.8,
+          -2.25
+        ],
+        "sensor_id": "wp_131"
+      },
+      {
+        "ix": 11,
+        "iy": 8,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.0,
+          2.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.0,
+          0.8,
+          -2.25
+        ],
+        "sensor_id": "wp_132"
+      },
+      {
+        "ix": 12,
+        "iy": 8,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.25,
+          2.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.25,
+          0.8,
+          -2.25
+        ],
+        "sensor_id": "wp_133"
+      },
+      {
+        "ix": 13,
+        "iy": 8,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.5,
+          2.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.5,
+          0.8,
+          -2.25
+        ],
+        "sensor_id": "wp_134"
+      },
+      {
+        "ix": 14,
+        "iy": 8,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.75,
+          2.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.75,
+          0.8,
+          -2.25
+        ],
+        "sensor_id": "wp_135"
+      },
+      {
+        "ix": 0,
+        "iy": 9,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.75,
+          2.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.75,
+          0.8,
+          -2.5
+        ],
+        "sensor_id": "wp_136"
+      },
+      {
+        "ix": 1,
+        "iy": 9,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.5,
+          2.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.5,
+          0.8,
+          -2.5
+        ],
+        "sensor_id": "wp_137"
+      },
+      {
+        "ix": 2,
+        "iy": 9,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.25,
+          2.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.25,
+          0.8,
+          -2.5
+        ],
+        "sensor_id": "wp_138"
+      },
+      {
+        "ix": 3,
+        "iy": 9,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.0,
+          2.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.0,
+          0.8,
+          -2.5
+        ],
+        "sensor_id": "wp_139"
+      },
+      {
+        "ix": 4,
+        "iy": 9,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -0.75,
+          2.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          -0.75,
+          0.8,
+          -2.5
+        ],
+        "sensor_id": "wp_140"
+      },
+      {
+        "ix": 5,
+        "iy": 9,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -0.5,
+          2.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          -0.5,
+          0.8,
+          -2.5
+        ],
+        "sensor_id": "wp_141"
+      },
+      {
+        "ix": 6,
+        "iy": 9,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -0.25,
+          2.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          -0.25,
+          0.8,
+          -2.5
+        ],
+        "sensor_id": "wp_142"
+      },
+      {
+        "ix": 7,
+        "iy": 9,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.0,
+          2.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.0,
+          0.8,
+          -2.5
+        ],
+        "sensor_id": "wp_143"
+      },
+      {
+        "ix": 8,
+        "iy": 9,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.25,
+          2.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.25,
+          0.8,
+          -2.5
+        ],
+        "sensor_id": "wp_144"
+      },
+      {
+        "ix": 9,
+        "iy": 9,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.5,
+          2.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.5,
+          0.8,
+          -2.5
+        ],
+        "sensor_id": "wp_145"
+      },
+      {
+        "ix": 10,
+        "iy": 9,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.75,
+          2.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.75,
+          0.8,
+          -2.5
+        ],
+        "sensor_id": "wp_146"
+      },
+      {
+        "ix": 11,
+        "iy": 9,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.0,
+          2.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.0,
+          0.8,
+          -2.5
+        ],
+        "sensor_id": "wp_147"
+      },
+      {
+        "ix": 12,
+        "iy": 9,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.25,
+          2.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.25,
+          0.8,
+          -2.5
+        ],
+        "sensor_id": "wp_148"
+      },
+      {
+        "ix": 13,
+        "iy": 9,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.5,
+          2.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.5,
+          0.8,
+          -2.5
+        ],
+        "sensor_id": "wp_149"
+      },
+      {
+        "ix": 14,
+        "iy": 9,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.75,
+          2.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.75,
+          0.8,
+          -2.5
+        ],
+        "sensor_id": "wp_150"
+      },
+      {
+        "ix": 0,
+        "iy": 10,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.75,
+          2.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.75,
+          0.8,
+          -2.75
+        ],
+        "sensor_id": "wp_151"
+      },
+      {
+        "ix": 1,
+        "iy": 10,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.5,
+          2.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.5,
+          0.8,
+          -2.75
+        ],
+        "sensor_id": "wp_152"
+      },
+      {
+        "ix": 2,
+        "iy": 10,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.25,
+          2.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.25,
+          0.8,
+          -2.75
+        ],
+        "sensor_id": "wp_153"
+      },
+      {
+        "ix": 3,
+        "iy": 10,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.0,
+          2.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.0,
+          0.8,
+          -2.75
+        ],
+        "sensor_id": "wp_154"
+      },
+      {
+        "ix": 4,
+        "iy": 10,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -0.75,
+          2.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          -0.75,
+          0.8,
+          -2.75
+        ],
+        "sensor_id": "wp_155"
+      },
+      {
+        "ix": 5,
+        "iy": 10,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -0.5,
+          2.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          -0.5,
+          0.8,
+          -2.75
+        ],
+        "sensor_id": "wp_156"
+      },
+      {
+        "ix": 6,
+        "iy": 10,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -0.25,
+          2.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          -0.25,
+          0.8,
+          -2.75
+        ],
+        "sensor_id": "wp_157"
+      },
+      {
+        "ix": 7,
+        "iy": 10,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.0,
+          2.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.0,
+          0.8,
+          -2.75
+        ],
+        "sensor_id": "wp_158"
+      },
+      {
+        "ix": 8,
+        "iy": 10,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.25,
+          2.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.25,
+          0.8,
+          -2.75
+        ],
+        "sensor_id": "wp_159"
+      },
+      {
+        "ix": 9,
+        "iy": 10,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.5,
+          2.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.5,
+          0.8,
+          -2.75
+        ],
+        "sensor_id": "wp_160"
+      },
+      {
+        "ix": 10,
+        "iy": 10,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.75,
+          2.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.75,
+          0.8,
+          -2.75
+        ],
+        "sensor_id": "wp_161"
+      },
+      {
+        "ix": 11,
+        "iy": 10,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.0,
+          2.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.0,
+          0.8,
+          -2.75
+        ],
+        "sensor_id": "wp_162"
+      },
+      {
+        "ix": 12,
+        "iy": 10,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.25,
+          2.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.25,
+          0.8,
+          -2.75
+        ],
+        "sensor_id": "wp_163"
+      },
+      {
+        "ix": 13,
+        "iy": 10,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.5,
+          2.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.5,
+          0.8,
+          -2.75
+        ],
+        "sensor_id": "wp_164"
+      },
+      {
+        "ix": 14,
+        "iy": 10,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.75,
+          2.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.75,
+          0.8,
+          -2.75
+        ],
+        "sensor_id": "wp_165"
+      },
+      {
+        "ix": 0,
+        "iy": 11,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.75,
+          3.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.75,
+          0.8,
+          -3.0
+        ],
+        "sensor_id": "wp_166"
+      },
+      {
+        "ix": 1,
+        "iy": 11,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.5,
+          3.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.5,
+          0.8,
+          -3.0
+        ],
+        "sensor_id": "wp_167"
+      },
+      {
+        "ix": 2,
+        "iy": 11,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.25,
+          3.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.25,
+          0.8,
+          -3.0
+        ],
+        "sensor_id": "wp_168"
+      },
+      {
+        "ix": 3,
+        "iy": 11,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.0,
+          3.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.0,
+          0.8,
+          -3.0
+        ],
+        "sensor_id": "wp_169"
+      },
+      {
+        "ix": 4,
+        "iy": 11,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -0.75,
+          3.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          -0.75,
+          0.8,
+          -3.0
+        ],
+        "sensor_id": "wp_170"
+      },
+      {
+        "ix": 5,
+        "iy": 11,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -0.5,
+          3.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          -0.5,
+          0.8,
+          -3.0
+        ],
+        "sensor_id": "wp_171"
+      },
+      {
+        "ix": 6,
+        "iy": 11,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -0.25,
+          3.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          -0.25,
+          0.8,
+          -3.0
+        ],
+        "sensor_id": "wp_172"
+      },
+      {
+        "ix": 7,
+        "iy": 11,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.0,
+          3.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.0,
+          0.8,
+          -3.0
+        ],
+        "sensor_id": "wp_173"
+      },
+      {
+        "ix": 8,
+        "iy": 11,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.25,
+          3.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.25,
+          0.8,
+          -3.0
+        ],
+        "sensor_id": "wp_174"
+      },
+      {
+        "ix": 9,
+        "iy": 11,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.5,
+          3.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.5,
+          0.8,
+          -3.0
+        ],
+        "sensor_id": "wp_175"
+      },
+      {
+        "ix": 10,
+        "iy": 11,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.75,
+          3.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.75,
+          0.8,
+          -3.0
+        ],
+        "sensor_id": "wp_176"
+      },
+      {
+        "ix": 11,
+        "iy": 11,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.0,
+          3.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.0,
+          0.8,
+          -3.0
+        ],
+        "sensor_id": "wp_177"
+      },
+      {
+        "ix": 12,
+        "iy": 11,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.25,
+          3.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.25,
+          0.8,
+          -3.0
+        ],
+        "sensor_id": "wp_178"
+      },
+      {
+        "ix": 13,
+        "iy": 11,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.5,
+          3.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.5,
+          0.8,
+          -3.0
+        ],
+        "sensor_id": "wp_179"
+      },
+      {
+        "ix": 14,
+        "iy": 11,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.75,
+          3.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.75,
+          0.8,
+          -3.0
+        ],
+        "sensor_id": "wp_180"
+      },
+      {
+        "ix": 0,
+        "iy": 12,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.75,
+          3.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.75,
+          0.8,
+          -3.25
+        ],
+        "sensor_id": "wp_181"
+      },
+      {
+        "ix": 1,
+        "iy": 12,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.5,
+          3.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.5,
+          0.8,
+          -3.25
+        ],
+        "sensor_id": "wp_182"
+      },
+      {
+        "ix": 2,
+        "iy": 12,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.25,
+          3.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.25,
+          0.8,
+          -3.25
+        ],
+        "sensor_id": "wp_183"
+      },
+      {
+        "ix": 3,
+        "iy": 12,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.0,
+          3.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.0,
+          0.8,
+          -3.25
+        ],
+        "sensor_id": "wp_184"
+      },
+      {
+        "ix": 4,
+        "iy": 12,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -0.75,
+          3.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          -0.75,
+          0.8,
+          -3.25
+        ],
+        "sensor_id": "wp_185"
+      },
+      {
+        "ix": 5,
+        "iy": 12,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -0.5,
+          3.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          -0.5,
+          0.8,
+          -3.25
+        ],
+        "sensor_id": "wp_186"
+      },
+      {
+        "ix": 6,
+        "iy": 12,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -0.25,
+          3.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          -0.25,
+          0.8,
+          -3.25
+        ],
+        "sensor_id": "wp_187"
+      },
+      {
+        "ix": 7,
+        "iy": 12,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.0,
+          3.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.0,
+          0.8,
+          -3.25
+        ],
+        "sensor_id": "wp_188"
+      },
+      {
+        "ix": 8,
+        "iy": 12,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.25,
+          3.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.25,
+          0.8,
+          -3.25
+        ],
+        "sensor_id": "wp_189"
+      },
+      {
+        "ix": 9,
+        "iy": 12,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.5,
+          3.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.5,
+          0.8,
+          -3.25
+        ],
+        "sensor_id": "wp_190"
+      },
+      {
+        "ix": 10,
+        "iy": 12,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.75,
+          3.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.75,
+          0.8,
+          -3.25
+        ],
+        "sensor_id": "wp_191"
+      },
+      {
+        "ix": 11,
+        "iy": 12,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.0,
+          3.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.0,
+          0.8,
+          -3.25
+        ],
+        "sensor_id": "wp_192"
+      },
+      {
+        "ix": 12,
+        "iy": 12,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.25,
+          3.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.25,
+          0.8,
+          -3.25
+        ],
+        "sensor_id": "wp_193"
+      },
+      {
+        "ix": 13,
+        "iy": 12,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.5,
+          3.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.5,
+          0.8,
+          -3.25
+        ],
+        "sensor_id": "wp_194"
+      },
+      {
+        "ix": 14,
+        "iy": 12,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.75,
+          3.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.75,
+          0.8,
+          -3.25
+        ],
+        "sensor_id": "wp_195"
+      },
+      {
+        "ix": 0,
+        "iy": 13,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.75,
+          3.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.75,
+          0.8,
+          -3.5
+        ],
+        "sensor_id": "wp_196"
+      },
+      {
+        "ix": 1,
+        "iy": 13,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.5,
+          3.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.5,
+          0.8,
+          -3.5
+        ],
+        "sensor_id": "wp_197"
+      },
+      {
+        "ix": 2,
+        "iy": 13,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.25,
+          3.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.25,
+          0.8,
+          -3.5
+        ],
+        "sensor_id": "wp_198"
+      },
+      {
+        "ix": 3,
+        "iy": 13,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.0,
+          3.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.0,
+          0.8,
+          -3.5
+        ],
+        "sensor_id": "wp_199"
+      },
+      {
+        "ix": 4,
+        "iy": 13,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -0.75,
+          3.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          -0.75,
+          0.8,
+          -3.5
+        ],
+        "sensor_id": "wp_200"
+      },
+      {
+        "ix": 5,
+        "iy": 13,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -0.5,
+          3.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          -0.5,
+          0.8,
+          -3.5
+        ],
+        "sensor_id": "wp_201"
+      },
+      {
+        "ix": 6,
+        "iy": 13,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -0.25,
+          3.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          -0.25,
+          0.8,
+          -3.5
+        ],
+        "sensor_id": "wp_202"
+      },
+      {
+        "ix": 7,
+        "iy": 13,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.0,
+          3.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.0,
+          0.8,
+          -3.5
+        ],
+        "sensor_id": "wp_203"
+      },
+      {
+        "ix": 8,
+        "iy": 13,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.25,
+          3.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.25,
+          0.8,
+          -3.5
+        ],
+        "sensor_id": "wp_204"
+      },
+      {
+        "ix": 9,
+        "iy": 13,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.5,
+          3.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.5,
+          0.8,
+          -3.5
+        ],
+        "sensor_id": "wp_205"
+      },
+      {
+        "ix": 10,
+        "iy": 13,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.75,
+          3.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.75,
+          0.8,
+          -3.5
+        ],
+        "sensor_id": "wp_206"
+      },
+      {
+        "ix": 11,
+        "iy": 13,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.0,
+          3.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.0,
+          0.8,
+          -3.5
+        ],
+        "sensor_id": "wp_207"
+      },
+      {
+        "ix": 12,
+        "iy": 13,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.25,
+          3.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.25,
+          0.8,
+          -3.5
+        ],
+        "sensor_id": "wp_208"
+      },
+      {
+        "ix": 13,
+        "iy": 13,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.5,
+          3.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.5,
+          0.8,
+          -3.5
+        ],
+        "sensor_id": "wp_209"
+      },
+      {
+        "ix": 14,
+        "iy": 13,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.75,
+          3.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.75,
+          0.8,
+          -3.5
+        ],
+        "sensor_id": "wp_210"
+      },
+      {
+        "ix": 0,
+        "iy": 14,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.75,
+          3.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.75,
+          0.8,
+          -3.75
+        ],
+        "sensor_id": "wp_211"
+      },
+      {
+        "ix": 1,
+        "iy": 14,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.5,
+          3.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.5,
+          0.8,
+          -3.75
+        ],
+        "sensor_id": "wp_212"
+      },
+      {
+        "ix": 2,
+        "iy": 14,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.25,
+          3.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.25,
+          0.8,
+          -3.75
+        ],
+        "sensor_id": "wp_213"
+      },
+      {
+        "ix": 3,
+        "iy": 14,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.0,
+          3.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.0,
+          0.8,
+          -3.75
+        ],
+        "sensor_id": "wp_214"
+      },
+      {
+        "ix": 4,
+        "iy": 14,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -0.75,
+          3.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          -0.75,
+          0.8,
+          -3.75
+        ],
+        "sensor_id": "wp_215"
+      },
+      {
+        "ix": 5,
+        "iy": 14,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -0.5,
+          3.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          -0.5,
+          0.8,
+          -3.75
+        ],
+        "sensor_id": "wp_216"
+      },
+      {
+        "ix": 6,
+        "iy": 14,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -0.25,
+          3.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          -0.25,
+          0.8,
+          -3.75
+        ],
+        "sensor_id": "wp_217"
+      },
+      {
+        "ix": 7,
+        "iy": 14,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.0,
+          3.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.0,
+          0.8,
+          -3.75
+        ],
+        "sensor_id": "wp_218"
+      },
+      {
+        "ix": 8,
+        "iy": 14,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.25,
+          3.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.25,
+          0.8,
+          -3.75
+        ],
+        "sensor_id": "wp_219"
+      },
+      {
+        "ix": 9,
+        "iy": 14,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.5,
+          3.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.5,
+          0.8,
+          -3.75
+        ],
+        "sensor_id": "wp_220"
+      },
+      {
+        "ix": 10,
+        "iy": 14,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.75,
+          3.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.75,
+          0.8,
+          -3.75
+        ],
+        "sensor_id": "wp_221"
+      },
+      {
+        "ix": 11,
+        "iy": 14,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.0,
+          3.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.0,
+          0.8,
+          -3.75
+        ],
+        "sensor_id": "wp_222"
+      },
+      {
+        "ix": 12,
+        "iy": 14,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.25,
+          3.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.25,
+          0.8,
+          -3.75
+        ],
+        "sensor_id": "wp_223"
+      },
+      {
+        "ix": 13,
+        "iy": 14,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.5,
+          3.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.5,
+          0.8,
+          -3.75
+        ],
+        "sensor_id": "wp_224"
+      },
+      {
+        "ix": 14,
+        "iy": 14,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.75,
+          3.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.75,
+          0.8,
+          -3.75
+        ],
+        "sensor_id": "wp_225"
+      },
+      {
+        "ix": 0,
+        "iy": 15,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.75,
+          4.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.75,
+          0.8,
+          -4.0
+        ],
+        "sensor_id": "wp_226"
+      },
+      {
+        "ix": 1,
+        "iy": 15,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.5,
+          4.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.5,
+          0.8,
+          -4.0
+        ],
+        "sensor_id": "wp_227"
+      },
+      {
+        "ix": 2,
+        "iy": 15,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.25,
+          4.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.25,
+          0.8,
+          -4.0
+        ],
+        "sensor_id": "wp_228"
+      },
+      {
+        "ix": 3,
+        "iy": 15,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.0,
+          4.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.0,
+          0.8,
+          -4.0
+        ],
+        "sensor_id": "wp_229"
+      },
+      {
+        "ix": 4,
+        "iy": 15,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -0.75,
+          4.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          -0.75,
+          0.8,
+          -4.0
+        ],
+        "sensor_id": "wp_230"
+      },
+      {
+        "ix": 5,
+        "iy": 15,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -0.5,
+          4.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          -0.5,
+          0.8,
+          -4.0
+        ],
+        "sensor_id": "wp_231"
+      },
+      {
+        "ix": 6,
+        "iy": 15,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -0.25,
+          4.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          -0.25,
+          0.8,
+          -4.0
+        ],
+        "sensor_id": "wp_232"
+      },
+      {
+        "ix": 7,
+        "iy": 15,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.0,
+          4.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.0,
+          0.8,
+          -4.0
+        ],
+        "sensor_id": "wp_233"
+      },
+      {
+        "ix": 8,
+        "iy": 15,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.25,
+          4.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.25,
+          0.8,
+          -4.0
+        ],
+        "sensor_id": "wp_234"
+      },
+      {
+        "ix": 9,
+        "iy": 15,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.5,
+          4.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.5,
+          0.8,
+          -4.0
+        ],
+        "sensor_id": "wp_235"
+      },
+      {
+        "ix": 10,
+        "iy": 15,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.75,
+          4.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.75,
+          0.8,
+          -4.0
+        ],
+        "sensor_id": "wp_236"
+      },
+      {
+        "ix": 11,
+        "iy": 15,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.0,
+          4.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.0,
+          0.8,
+          -4.0
+        ],
+        "sensor_id": "wp_237"
+      },
+      {
+        "ix": 12,
+        "iy": 15,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.25,
+          4.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.25,
+          0.8,
+          -4.0
+        ],
+        "sensor_id": "wp_238"
+      },
+      {
+        "ix": 13,
+        "iy": 15,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.5,
+          4.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.5,
+          0.8,
+          -4.0
+        ],
+        "sensor_id": "wp_239"
+      },
+      {
+        "ix": 14,
+        "iy": 15,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.75,
+          4.0,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.75,
+          0.8,
+          -4.0
+        ],
+        "sensor_id": "wp_240"
+      },
+      {
+        "ix": 0,
+        "iy": 16,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.75,
+          4.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.75,
+          0.8,
+          -4.25
+        ],
+        "sensor_id": "wp_241"
+      },
+      {
+        "ix": 1,
+        "iy": 16,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.5,
+          4.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.5,
+          0.8,
+          -4.25
+        ],
+        "sensor_id": "wp_242"
+      },
+      {
+        "ix": 2,
+        "iy": 16,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.25,
+          4.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.25,
+          0.8,
+          -4.25
+        ],
+        "sensor_id": "wp_243"
+      },
+      {
+        "ix": 3,
+        "iy": 16,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.0,
+          4.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.0,
+          0.8,
+          -4.25
+        ],
+        "sensor_id": "wp_244"
+      },
+      {
+        "ix": 4,
+        "iy": 16,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -0.75,
+          4.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          -0.75,
+          0.8,
+          -4.25
+        ],
+        "sensor_id": "wp_245"
+      },
+      {
+        "ix": 5,
+        "iy": 16,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -0.5,
+          4.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          -0.5,
+          0.8,
+          -4.25
+        ],
+        "sensor_id": "wp_246"
+      },
+      {
+        "ix": 6,
+        "iy": 16,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -0.25,
+          4.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          -0.25,
+          0.8,
+          -4.25
+        ],
+        "sensor_id": "wp_247"
+      },
+      {
+        "ix": 7,
+        "iy": 16,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.0,
+          4.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.0,
+          0.8,
+          -4.25
+        ],
+        "sensor_id": "wp_248"
+      },
+      {
+        "ix": 8,
+        "iy": 16,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.25,
+          4.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.25,
+          0.8,
+          -4.25
+        ],
+        "sensor_id": "wp_249"
+      },
+      {
+        "ix": 9,
+        "iy": 16,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.5,
+          4.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.5,
+          0.8,
+          -4.25
+        ],
+        "sensor_id": "wp_250"
+      },
+      {
+        "ix": 10,
+        "iy": 16,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.75,
+          4.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.75,
+          0.8,
+          -4.25
+        ],
+        "sensor_id": "wp_251"
+      },
+      {
+        "ix": 11,
+        "iy": 16,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.0,
+          4.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.0,
+          0.8,
+          -4.25
+        ],
+        "sensor_id": "wp_252"
+      },
+      {
+        "ix": 12,
+        "iy": 16,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.25,
+          4.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.25,
+          0.8,
+          -4.25
+        ],
+        "sensor_id": "wp_253"
+      },
+      {
+        "ix": 13,
+        "iy": 16,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.5,
+          4.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.5,
+          0.8,
+          -4.25
+        ],
+        "sensor_id": "wp_254"
+      },
+      {
+        "ix": 14,
+        "iy": 16,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.75,
+          4.25,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.75,
+          0.8,
+          -4.25
+        ],
+        "sensor_id": "wp_255"
+      },
+      {
+        "ix": 0,
+        "iy": 17,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.75,
+          4.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.75,
+          0.8,
+          -4.5
+        ],
+        "sensor_id": "wp_256"
+      },
+      {
+        "ix": 1,
+        "iy": 17,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.5,
+          4.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.5,
+          0.8,
+          -4.5
+        ],
+        "sensor_id": "wp_257"
+      },
+      {
+        "ix": 2,
+        "iy": 17,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.25,
+          4.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.25,
+          0.8,
+          -4.5
+        ],
+        "sensor_id": "wp_258"
+      },
+      {
+        "ix": 3,
+        "iy": 17,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.0,
+          4.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.0,
+          0.8,
+          -4.5
+        ],
+        "sensor_id": "wp_259"
+      },
+      {
+        "ix": 4,
+        "iy": 17,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -0.75,
+          4.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          -0.75,
+          0.8,
+          -4.5
+        ],
+        "sensor_id": "wp_260"
+      },
+      {
+        "ix": 5,
+        "iy": 17,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -0.5,
+          4.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          -0.5,
+          0.8,
+          -4.5
+        ],
+        "sensor_id": "wp_261"
+      },
+      {
+        "ix": 6,
+        "iy": 17,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -0.25,
+          4.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          -0.25,
+          0.8,
+          -4.5
+        ],
+        "sensor_id": "wp_262"
+      },
+      {
+        "ix": 7,
+        "iy": 17,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.0,
+          4.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.0,
+          0.8,
+          -4.5
+        ],
+        "sensor_id": "wp_263"
+      },
+      {
+        "ix": 8,
+        "iy": 17,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.25,
+          4.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.25,
+          0.8,
+          -4.5
+        ],
+        "sensor_id": "wp_264"
+      },
+      {
+        "ix": 9,
+        "iy": 17,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.5,
+          4.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.5,
+          0.8,
+          -4.5
+        ],
+        "sensor_id": "wp_265"
+      },
+      {
+        "ix": 10,
+        "iy": 17,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.75,
+          4.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.75,
+          0.8,
+          -4.5
+        ],
+        "sensor_id": "wp_266"
+      },
+      {
+        "ix": 11,
+        "iy": 17,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.0,
+          4.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.0,
+          0.8,
+          -4.5
+        ],
+        "sensor_id": "wp_267"
+      },
+      {
+        "ix": 12,
+        "iy": 17,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.25,
+          4.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.25,
+          0.8,
+          -4.5
+        ],
+        "sensor_id": "wp_268"
+      },
+      {
+        "ix": 13,
+        "iy": 17,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.5,
+          4.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.5,
+          0.8,
+          -4.5
+        ],
+        "sensor_id": "wp_269"
+      },
+      {
+        "ix": 14,
+        "iy": 17,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.75,
+          4.5,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.75,
+          0.8,
+          -4.5
+        ],
+        "sensor_id": "wp_270"
+      },
+      {
+        "ix": 0,
+        "iy": 18,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.75,
+          4.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.75,
+          0.8,
+          -4.75
+        ],
+        "sensor_id": "wp_271"
+      },
+      {
+        "ix": 1,
+        "iy": 18,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.5,
+          4.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.5,
+          0.8,
+          -4.75
+        ],
+        "sensor_id": "wp_272"
+      },
+      {
+        "ix": 2,
+        "iy": 18,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.25,
+          4.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.25,
+          0.8,
+          -4.75
+        ],
+        "sensor_id": "wp_273"
+      },
+      {
+        "ix": 3,
+        "iy": 18,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -1.0,
+          4.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          -1.0,
+          0.8,
+          -4.75
+        ],
+        "sensor_id": "wp_274"
+      },
+      {
+        "ix": 4,
+        "iy": 18,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -0.75,
+          4.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          -0.75,
+          0.8,
+          -4.75
+        ],
+        "sensor_id": "wp_275"
+      },
+      {
+        "ix": 5,
+        "iy": 18,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -0.5,
+          4.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          -0.5,
+          0.8,
+          -4.75
+        ],
+        "sensor_id": "wp_276"
+      },
+      {
+        "ix": 6,
+        "iy": 18,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          -0.25,
+          4.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          -0.25,
+          0.8,
+          -4.75
+        ],
+        "sensor_id": "wp_277"
+      },
+      {
+        "ix": 7,
+        "iy": 18,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.0,
+          4.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.0,
+          0.8,
+          -4.75
+        ],
+        "sensor_id": "wp_278"
+      },
+      {
+        "ix": 8,
+        "iy": 18,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.25,
+          4.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.25,
+          0.8,
+          -4.75
+        ],
+        "sensor_id": "wp_279"
+      },
+      {
+        "ix": 9,
+        "iy": 18,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.5,
+          4.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.5,
+          0.8,
+          -4.75
+        ],
+        "sensor_id": "wp_280"
+      },
+      {
+        "ix": 10,
+        "iy": 18,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          0.75,
+          4.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          0.75,
+          0.8,
+          -4.75
+        ],
+        "sensor_id": "wp_281"
+      },
+      {
+        "ix": 11,
+        "iy": 18,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.0,
+          4.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.0,
+          0.8,
+          -4.75
+        ],
+        "sensor_id": "wp_282"
+      },
+      {
+        "ix": 12,
+        "iy": 18,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.25,
+          4.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.25,
+          0.8,
+          -4.75
+        ],
+        "sensor_id": "wp_283"
+      },
+      {
+        "ix": 13,
+        "iy": 18,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.5,
+          4.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.5,
+          0.8,
+          -4.75
+        ],
+        "sensor_id": "wp_284"
+      },
+      {
+        "ix": 14,
+        "iy": 18,
+        "normal_room": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_room_m": [
+          1.75,
+          4.75,
+          0.8
+        ],
+        "position_threejs_m": [
+          1.75,
+          0.8,
+          -4.75
+        ],
+        "sensor_id": "wp_285"
+      }
+    ],
+    "spacing_m": 0.25,
+    "x_count": 15,
+    "y_count": 19,
+    "y_threejs_m": 0.8,
+    "z_optical_m": 0.8
+  },
+  "simulation_component_contract": {
+    "excluded_glazing_parts": [
+      "window.glazing_outer",
+      "window.glazing_inner",
+      "window.glazing_spacer"
+    ],
+    "note": "In slats_removed, ONLY the 13 shade.slat_rotor_01..13 solids are omitted from the Radiance octree; all 35 non-slat opaque CAD solids (frame, timber trim, vents, supports, mounts, stops, coupler, handle, washers) remain present alongside the single T_vis=0.70 glass aperture.",
+    "slats_removed_hidden_part_ids": [
+      "shade.slat_rotor_01",
+      "shade.slat_rotor_02",
+      "shade.slat_rotor_03",
+      "shade.slat_rotor_04",
+      "shade.slat_rotor_05",
+      "shade.slat_rotor_06",
+      "shade.slat_rotor_07",
+      "shade.slat_rotor_08",
+      "shade.slat_rotor_09",
+      "shade.slat_rotor_10",
+      "shade.slat_rotor_11",
+      "shade.slat_rotor_12",
+      "shade.slat_rotor_13"
+    ],
+    "slats_removed_retained_opaque_count": 35,
+    "total_cad_solids": 51
+  },
+  "window_mount": {
+    "frame_bounds_optical_m": {
+      "max_m": [
+        0.6,
+        0.035,
+        2.1
+      ],
+      "min_m": [
+        -0.6,
+        -0.05,
+        0.6
+      ]
+    },
+    "glazing_aperture_optical_m": {
+      "area_m2": 1.1448,
+      "height_m": 1.06,
+      "width_m": 1.08,
+      "x_range_m": [
+        -0.54,
+        0.54
+      ],
+      "y_m": 0.0,
+      "z_range_m": [
+        0.82,
+        1.88
+      ]
+    },
+    "glb_asset": "experiments/invention-lab/lw-shade-002/public/assets/shade_full.glb",
+    "glb_position_threejs_m": [
+      -0.6,
+      0.6,
+      0.0
+    ],
+    "glb_sha256": "35ade8f96658194da73e0feeb15bdc965d0b34c527546013e43f4f5d9a53b86f"
+  }
+}
